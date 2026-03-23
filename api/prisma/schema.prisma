@@ -1,14 +1,213 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
-  // output   = "../src/generated/prisma"
 }
 
 datasource db {
   provider = "postgresql"
+}
+
+// ─── Statistiques globales ────────────────────────────────────────────────────
+
+model AgentStat {
+  agent_name        String   @id @db.VarChar(50)
+  total_utilization Decimal  @db.Decimal(5, 1)
+  map_utilizations  String?
+
+  @@map("agents_stats")
+}
+
+model MapStat {
+  map_name            String  @id @db.VarChar(50)
+  times_played        Int     @default(0)
+  attack_win_percent  String? @db.VarChar(10)
+  defense_win_percent String? @db.VarChar(10)
+
+  @@map("maps_stats")
+}
+
+model EventInfo {
+  id         Int     @id @default(autoincrement())
+  url        String?
+  title      String  @db.VarChar(200)
+  subtitle   String? @db.VarChar(200)
+  dates      String? @db.VarChar(100)
+  prize_pool String? @db.VarChar(50)
+  location   String? @db.VarChar(500)
+
+  @@map("event_info")
+}
+
+model PlayerStat {
+  player_id    Int      @id
+  player       String   @db.VarChar(100)
+  player_name  String   @db.VarChar(100)
+  team         String?  @db.VarChar(20)
+  agents       String?
+  agents_count Int?     @db.SmallInt
+  rounds       Int      @default(0)
+  rating       Decimal? @db.Decimal(5, 2)
+  acs          Decimal? @db.Decimal(7, 1)
+  kd_ratio     Decimal? @db.Decimal(5, 2)
+  kast         String?  @db.VarChar(10)
+  adr          Decimal? @db.Decimal(6, 1)
+  kpr          Decimal? @db.Decimal(5, 3)
+  apr          Decimal? @db.Decimal(5, 3)
+  fkpr         Decimal? @db.Decimal(5, 3)
+  fdpr         Decimal? @db.Decimal(5, 3)
+  hs_percent   String?  @db.VarChar(10)
+  cl_percent   String?  @db.VarChar(10)
+  clutches     String?  @db.VarChar(20)
+  k_max        Int?     @db.SmallInt
+  kills        Int?
+  deaths       Int?
+  assists      Int?
+  first_kills  Int?     @db.SmallInt
+  first_deaths Int?     @db.SmallInt
+
+  @@map("player_stats")
+}
+
+// ─── Matchs ───────────────────────────────────────────────────────────────────
+
+model Match {
+  match_id Int     @id
+  date     String  @db.VarChar(30)
+  time     String? @db.VarChar(8)
+  team1    String  @db.VarChar(100)
+  score1   Int     @default(0) @db.SmallInt
+  team2    String  @db.VarChar(100)
+  score2   Int     @default(0) @db.SmallInt
+  score    String? @db.VarChar(10)
+  winner   String? @db.VarChar(100)
+  status   String? @default("Completed") @db.VarChar(20)
+  week     String? @db.VarChar(50)
+  stage    String? @db.VarChar(200)
+
+  overview    DetailedMatchOverview?
+  maps        DetailedMatchMap[]
+  playerStats DetailedMatchPlayerStat[]
+  economy     EconomyData[]
+  performance PerformanceData[]
+
+  @@map("matches")
+}
+
+model DetailedMatchOverview {
+  match_id      Int       @id
+  match_title   String?   @db.VarChar(300)
+  event         String?   @db.VarChar(200)
+  date          DateTime?
+  format        String?   @db.VarChar(5)
+  teams         String?   @db.VarChar(200)
+  score         String?   @db.VarChar(10)
+  maps_played   Int?      @db.SmallInt
+  patch         String?   @db.VarChar(20)
+  pick_ban_info String?
+
+  match Match @relation(fields: [match_id], references: [match_id])
+
+  @@map("detailed_matches_overview")
+}
+
+model DetailedMatchMap {
+  match_id  Int
+  map_name  String  @db.VarChar(50)
+  map_order Int     @db.SmallInt
+  score     String? @db.VarChar(10)
+  winner    String? @db.VarChar(100)
+  duration  String? @db.VarChar(10)
+  picked_by String? @db.VarChar(100)
+
+  match Match @relation(fields: [match_id], references: [match_id])
+
+  @@id([match_id, map_order])
+  @@map("detailed_matches_maps")
+}
+
+model DetailedMatchPlayerStat {
+  id            BigInt    @id @default(autoincrement())
+  match_id      Int
+  event_name    String?   @db.VarChar(200)
+  event_stage   String?
+  match_date    DateTime?
+  team1         String?   @db.VarChar(100)
+  team2         String?   @db.VarChar(100)
+  score_overall String?   @db.VarChar(10)
+  player_name   String?   @db.VarChar(100)
+  player_id     Int?
+  player_team   String?   @db.VarChar(100)
+  stat_type     String    @db.VarChar(10)
+  agent         String?   @db.VarChar(200)
+  rating        Decimal?  @db.Decimal(4, 2)
+  acs           Decimal?  @db.Decimal(7, 1)
+  k             Int?      @db.SmallInt
+  d             Int?      @db.SmallInt
+  a             Int?      @db.SmallInt
+  kd_diff       Int?      @db.SmallInt
+  kast          String?   @db.VarChar(10)
+  adr           Decimal?  @db.Decimal(6, 1)
+  hs_percent    String?   @db.VarChar(10)
+  fk            Int?      @db.SmallInt
+  fd            Int?      @db.SmallInt
+  fk_fd_diff    Int?      @db.SmallInt
+  map_name      String?   @db.VarChar(50)
+  map_winner    String?   @db.VarChar(100)
+
+  match Match @relation(fields: [match_id], references: [match_id])
+
+  @@map("detailed_matches_player_stats")
+}
+
+model EconomyData {
+  match_id     Int
+  map          String  @db.VarChar(50)
+  team         String  @db.VarChar(100)
+  pistol_won   Int?    @default(0) @db.SmallInt
+  eco_won      String? @db.VarChar(20)
+  semi_eco_won String? @db.VarChar(20)
+  semi_buy_won String? @db.VarChar(20)
+  full_buy_won String? @db.VarChar(20)
+
+  match Match @relation(fields: [match_id], references: [match_id])
+
+  @@id([match_id, map, team])
+  @@map("economy_data")
+}
+
+model PerformanceData {
+  match_id      Int
+  map           String  @db.VarChar(50)
+  player        String  @db.VarChar(100)
+  team          String? @db.VarChar(10)
+  agent         String? @db.VarChar(50)
+  multi_kill_2k Int?    @default(0) @db.SmallInt
+  multi_kill_3k Int?    @default(0) @db.SmallInt
+  multi_kill_4k Int?    @default(0) @db.SmallInt
+  multi_kill_5k Int?    @default(0) @db.SmallInt
+  clutch_1v1    Int?    @default(0) @db.SmallInt
+  clutch_1v2    Int?    @default(0) @db.SmallInt
+  clutch_1v3    Int?    @default(0) @db.SmallInt
+  clutch_1v4    Int?    @default(0) @db.SmallInt
+  clutch_1v5    Int?    @default(0) @db.SmallInt
+  econ          Int?    @db.SmallInt
+  pl            Int?    @db.SmallInt
+  de            Int?    @db.SmallInt
+
+  match Match @relation(fields: [match_id], references: [match_id])
+
+  @@id([match_id, map, player])
+  @@map("performance_data")
+}
+
+// ─── Authentification ─────────────────────────────────────────────────────────
+
+model User {
+  id         Int      @id @default(autoincrement())
+  username   String   @unique @db.VarChar(100)
+  email      String   @unique @db.VarChar(100)
+  password   String
+  token      String?  @unique
+  created_at DateTime @default(now())
+
+  @@map("users")
 }
