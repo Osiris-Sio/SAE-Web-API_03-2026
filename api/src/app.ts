@@ -1,0 +1,22 @@
+// api/src/app.ts
+
+// Importation des modules nécessaires
+import express from 'express'
+import type { Request, Response } from 'express'
+import { prisma } from './client.js'
+
+// Création de l'application Express
+export const app = express()
+
+// Middleware pour parser le JSON dans les requêtes
+app.use(express.json())
+
+// Route de santé pour vérifier la connectivité à la base de données
+app.get('/api/health', async (_req: Request, res: Response) => {
+  try {
+    await prisma.$queryRaw`SELECT 1`
+    res.status(200).json({ status: 'ok', api: 'up', database: 'up' })
+  } catch {
+    res.status(503).json({ status: 'error', api: 'up', database: 'down' })
+  }
+})
