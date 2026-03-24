@@ -5,12 +5,15 @@ import express from 'express'
 import type { Request, Response } from 'express'
 import { prisma } from './client.js'
 import { errorHandler } from './middleware/errorHandler.js'
+import authRouter from './routes/auth.js'
 
 // Création de l'application Express
 export const app = express()
 
 // Middleware pour parser le JSON dans les requêtes
 app.use(express.json())
+
+app.use('/api/auth', authRouter)
 
 // Route de santé pour vérifier la connectivité à la base de données
 app.get('/api/health', async (_req: Request, res: Response) => {

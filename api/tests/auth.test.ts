@@ -1,0 +1,107 @@
+// api/tests/auth.test.ts
+
+import { vi, describe, it, expect, beforeEach } from 'vitest'
+import request from 'supertest'
+import { createHash } from 'crypto'
+
+// Mock du client Prisma
+vi.mock('../src/client.js', () => ({
+  prisma: {
+    $queryRaw: vi.fn(),
+    user: {
+      findUnique: vi.fn(),
+      findFirst: vi.fn(),
+      create: vi.fn(),
+    },
+  },
+}))
+
+import { app } from '../src/app.js'
+import { prisma } from '../src/client.js'
+
+function hash(password: string) {
+  return createHash('sha256').update(password).digest('hex')
+}
+
+// ─── POST /api/auth/register ──────────────────────────────────────────────────
+
+describe('POST /api/auth/register', () => {
+  beforeEach(() => { vi.clearAllMocks() })
+
+  it('retourne 400 si un champ est manquant', async () => {
+    const res = await request(app).post('/api/auth/register').send({ email: 'a@b.com', password: 'secret' })
+    expect(res.status).toBe(400)
+    expect(res.body).toEqual({ error: 'username, email and password are required' })
+  })
+
+  it('retourne 409 si le username/email est déjà utilisé', async () => {
+    vi.mocked(prisma.user.findFirst).mockResolvedValueOnce({
+      id: 1, username: 'alice', email: 'alice@example.com',
+      password: hash('secret'), token: 'tok', created_at: new Date(),
+    })
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ username: 'alice', email: 'alice@example.com', password: 'secret' })
+    expect(res.status).toBe(409)
+    expect(res.body).toEqual({ error: 'Username or email already in use' })
+  })
+
+  it('retourne 201 avec un token si les données sont valides', async () => {
+    vi.mocked(prisma.user.findFirst).mockResolvedValueOnce(null)
+    vi.mocked(prisma.user.create).mockResolvedValueOnce({
+      id: 1, username: 'bob', email: 'bob@example.com',
+      password: hash('secret'), token: 'generated-token', created_at: new Date(),
+    })
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ username: 'bob', email: 'bob@example.com', password: 'secret' })
+    expect(res.status).toBe(201)
+    expect(res.body).toHaveProperty('token')
+    expect(typeof res.body.token).toBe('string')
+  })
+})
+
+// ─── POST /api/auth/login ─────────────────────────────────────────────────────
+
+describe('POST /api/auth/login', () => {
+  beforeEach(() => { vi.clearAllMocks() })
+
+  it('retourne 400 si un champ est manquant', async () => {
+    const res = await request(app).post('/api/auth/login').send({ email: 'a@b.com' })
+    expect(res.status).toBe(400)
+    expect(res.body).toEqual({ error: 'email and password are required' })
+  })
+
+  it('retourne 401 si l\'email est inconnu', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(null)
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'unknown@example.com', password: 'secret' })
+    expect(res.status).toBe(401)
+    expect(res.body).toEqual({ error: 'Invalid credentials' })
+  })
+
+  it('retourne 401 si le mot de passe est incorrect', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce({
+      id: 1, username: 'alice', email: 'alice@example.com',
+      password: hash('correct'), token: 'tok', created_at: new Date(),
+    })
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'alice@example.com', password: 'wrong' })
+    expect(res.status).toBe(401)
+    expect(res.body).toEqual({ error: 'Invalid credentials' })
+  })
+
+  it('retourne 200 avec le token si les credentials sont valides', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce({
+      id: 1, username: 'alice', email: 'alice@example.com',
+      password: hash('secret'), token: 'my-bearer-token', created_at: new Date(),
+    })
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'alice@example.com', password: 'secret' })
+    expect(res.status).toBe(200)
+    expect(res.body).toEqual({ token: 'my-bearer-token' })
+  })
+})
