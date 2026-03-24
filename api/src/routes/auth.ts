@@ -27,7 +27,7 @@ router.post('/register', async (req: Request, res: Response, next: NextFunction)
 
     const token = randomUUID()
     await prisma.user.create({
-      data: { username, email, password: hashPassword(password), token },
+      data: { username, email, password_hash: hashPassword(password), token },
     })
 
     res.status(201).json({ token })
@@ -45,7 +45,7 @@ router.post('/login', async (req: Request, res: Response, next: NextFunction) =>
     }
 
     const user = await prisma.user.findUnique({ where: { email } })
-    if (!user || user.password !== hashPassword(password)) {
+    if (!user || user.password_hash !== hashPassword(password)) {
       throw new AppError(401, 'Invalid credentials')
     }
 

@@ -86,10 +86,10 @@ describe('requireAuth', () => {
 
   it('appelle next() et retourne 200 si le token est valide', async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce({
-      id: 1,
+      user_id: 1,
       username: 'alice',
       email: 'alice@example.com',
-      password: 'hashed',
+      password_hash: 'hashed',
       token: 'valid-token',
       created_at: new Date(),
     })

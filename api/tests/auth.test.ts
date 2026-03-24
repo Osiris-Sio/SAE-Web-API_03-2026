@@ -36,8 +36,8 @@ describe('POST /api/auth/register', () => {
 
   it('retourne 409 si le username/email est déjà utilisé', async () => {
     vi.mocked(prisma.user.findFirst).mockResolvedValueOnce({
-      id: 1, username: 'alice', email: 'alice@example.com',
-      password: hash('secret'), token: 'tok', created_at: new Date(),
+      user_id: 1, username: 'alice', email: 'alice@example.com',
+      password_hash: hash('secret'), token: 'tok', created_at: new Date(),
     })
     const res = await request(app)
       .post('/api/auth/register')
@@ -49,8 +49,8 @@ describe('POST /api/auth/register', () => {
   it('retourne 201 avec un token si les données sont valides', async () => {
     vi.mocked(prisma.user.findFirst).mockResolvedValueOnce(null)
     vi.mocked(prisma.user.create).mockResolvedValueOnce({
-      id: 1, username: 'bob', email: 'bob@example.com',
-      password: hash('secret'), token: 'generated-token', created_at: new Date(),
+      user_id: 1, username: 'bob', email: 'bob@example.com',
+      password_hash: hash('secret'), token: 'generated-token', created_at: new Date(),
     })
     const res = await request(app)
       .post('/api/auth/register')
@@ -83,8 +83,8 @@ describe('POST /api/auth/login', () => {
 
   it('retourne 401 si le mot de passe est incorrect', async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce({
-      id: 1, username: 'alice', email: 'alice@example.com',
-      password: hash('correct'), token: 'tok', created_at: new Date(),
+      user_id: 1, username: 'alice', email: 'alice@example.com',
+      password_hash: hash('correct'), token: 'tok', created_at: new Date(),
     })
     const res = await request(app)
       .post('/api/auth/login')
@@ -95,8 +95,8 @@ describe('POST /api/auth/login', () => {
 
   it('retourne 200 avec le token si les credentials sont valides', async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce({
-      id: 1, username: 'alice', email: 'alice@example.com',
-      password: hash('secret'), token: 'my-bearer-token', created_at: new Date(),
+      user_id: 1, username: 'alice', email: 'alice@example.com',
+      password_hash: hash('secret'), token: 'my-bearer-token', created_at: new Date(),
     })
     const res = await request(app)
       .post('/api/auth/login')
