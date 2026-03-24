@@ -1,0 +1,19 @@
+/* Style pour le logo dans le header */
+.header-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none !important;
+}
+
+.header-logo-image {
+    width: 2.4rem;
+    height: 2.4rem;
+    display: flex;
+    align-items: center;
+}
+
+.header-logo-image svg {
+    width: 100%;
+    height: auto;
+}

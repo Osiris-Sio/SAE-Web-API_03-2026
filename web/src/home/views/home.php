@@ -1,5 +1,7 @@
 <?php include dirname(__FILE__) . "/../../inc/head.php"; ?>
 
+<link rel="stylesheet" href="css/home.css">
+
 <main class="container">
     <article>
         <header>
@@ -14,17 +16,16 @@
             </ul>
         </div>
     </article>
+    
     <article>
-        <div>
-            <header>
-                <h2>Présentation de l'équipe :</h2>
-            </header>
-            <ul>
-                <li>Louis AMEDRO, développeur PHP</li>
-                <li>Lysandre PACE-BOULNOIS, développeur Node.js</li>
-                <li>Enzo CIUFFA, concepteur de la base de données</li>
-            </ul>
-        </div>
+        <header>
+            <h2>Présentation de l'équipe :</h2>
+        </header>
+        <ul>
+            <li>Louis AMEDRO, développeur PHP</li>
+            <li>Lysandre PACE-BOULNOIS, développeur Node.js</li>
+            <li>Enzo CIUFFA, concepteur de la base de données</li>
+        </ul>
     </article>
 </main>
 

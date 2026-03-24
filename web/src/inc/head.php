@@ -4,7 +4,9 @@
     <meta charset="utf-8">
     <title>ValOracle - Projet SAE</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
     <link rel="stylesheet" href="css/pico.css">
+    <link rel="stylesheet" href="css/logo.css">
     
     <script>
         const savedTheme = localStorage.getItem('theme') || 'light';
@@ -15,7 +17,16 @@
     <header>
         <nav>
             <ul>
-                <li><strong><a href="index.php">ValOracle</a></strong></li>
+                <li>
+                    <strong>
+                        <a href="index.php" class="header-logo-container">
+                            <div class="header-logo-image">
+                                <?php echo file_get_contents(dirname(__FILE__) . '/../img/logo.svg'); ?>
+                            </div>
+                            ValOracle
+                        </a>
+                    </strong>
+                </li>
             </ul>
             <ul>
                 <li><a href="index.php">Accueil</a></li>
