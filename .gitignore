@@ -1,3 +1,5 @@
 .env
 .devcontainer
 web/src/vendor/
+api/dist/
+api/coverage/

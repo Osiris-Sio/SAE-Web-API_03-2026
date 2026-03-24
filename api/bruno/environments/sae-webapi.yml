@@ -1,0 +1,6 @@
+name: sae-webapi
+variables:
+  - name: Urlweb
+    value: http://localhost:8080/
+  - name: Urlapi
+    value: http://localhost:3070/api
