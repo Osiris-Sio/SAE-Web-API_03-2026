@@ -4,6 +4,7 @@
 import express from 'express'
 import type { Request, Response } from 'express'
 import { prisma } from './client.js'
+import { errorHandler } from './middleware/errorHandler.js'
 
 // Création de l'application Express
 export const app = express()
@@ -20,3 +21,5 @@ app.get('/api/health', async (_req: Request, res: Response) => {
     res.status(503).json({ status: 'error', api: 'up', database: 'down' })
   }
 })
+
+app.use(errorHandler)
