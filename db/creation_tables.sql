@@ -174,5 +174,13 @@ CREATE TABLE performance_data(
    PRIMARY KEY(match_id, map, player)
 );
 
+CREATE TABLE users(
+   user_id SERIAL PRIMARY KEY,
+   username VARCHAR(50) UNIQUE NOT NULL,
+   email VARCHAR(100) UNIQUE NOT NULL,
+   password_hash TEXT NOT NULL,
+   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
 -- TRÈS IMPORTANT : Créer l'event avant d'insérer les matchs
 INSERT INTO event_info (event_id, title) VALUES (1, 'Valorant Champions 2024') ON CONFLICT DO NOTHING;
