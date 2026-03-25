@@ -1,6 +1,5 @@
 <?php
 
-require_once(dirname(__FILE__) . '/../vendor/autoload.php');
 
 // Fonction pour récupérer une valeur passée en GET ou POST
 function GETPOST($paramName)

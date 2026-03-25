@@ -7,6 +7,9 @@
     <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
     <link rel="stylesheet" href="css/pico.css">
     <link rel="stylesheet" href="css/logo.css">
+    <link rel="stylesheet" href="css/toast.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/predictions.css">
     
     <script>
         const savedTheme = localStorage.getItem('theme') || 'light';
@@ -15,7 +18,7 @@
 </head>
 <body>
     <header>
-        <nav>
+        <nav class="container">
             <ul>
                 <li>
                     <strong>
@@ -28,10 +31,19 @@
                     </strong>
                 </li>
             </ul>
-            <ul>
+
+            <!-- Bouton Hamburger mobile -->
+            <button id="hamburger-toggle" class="hamburger" aria-label="Menu Principal" type="button">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </button>
+
+            <!-- Menu de navigation (Normal sur desktop, Drawer sur mobile) -->
+            <ul id="nav-menu" class="nav-menu-mobile">
                 <li><a href="index.php">Accueil</a></li>
                 <?php if (isset($isAuthorized) && $isAuthorized) { ?>
-                    <li><a href="#" >Prédictions</a></li>
+                    <li><a href="index.php?action=predictions" >Prédictions</a></li>
                     <li><a href="index.php?action=logout" role="button" class="secondary">Déconnexion</a></li>
                 <?php } else { ?>
                     <li><a href="index.php?action=login" role="button">Connexion</a></li>
@@ -43,5 +55,10 @@
         </nav>
     </header>
 
+    <div id="nav-overlay" class="nav-overlay"></div>
+
     <script src="js/theme.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/password-toggle.js"></script>
+    <script src="js/nav.js"></script>
 

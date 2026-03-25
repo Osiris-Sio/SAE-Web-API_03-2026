@@ -17,13 +17,15 @@ class Login {
                 
                 if ($currentUser && isset($currentUser["username"])) {
                     // Si l'API renvoie les données utilisateur, on authentifie la session
-                    $_SESSION['messages']['confirm'][] = 'Connexion réussie via API pour l\'utilisateur ' . $currentUser['username'];
+                    unset($_SESSION['form_data']); // On nettoie les anciennes données
+                    $_SESSION['messages']['confirm'][] = 'Ravi de vous revoir, ' . $currentUser['username'] . ' !';
                     $_SESSION['login'] = $currentUser['username'];
                     $_SESSION['user'] = $currentUser;
                     header('Location: index.php');
                     exit();
                 } else {
-                    $_SESSION['messages']['errors'][] = 'L\'identification a échoué (réponse API négative)';
+                    $_SESSION['form_data']['email'] = $email;
+                    $_SESSION['messages']['errors'][] = 'L\'adresse e-mail ou le mot de passe est incorrect.'; // A revoir avec l'api directement !
                     header('Location: index.php?action=login');
                     exit();
                 }
