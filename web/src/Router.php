@@ -20,6 +20,10 @@ class Router {
                 require_once dirname(__FILE__) . '/legal/controllers/legal.php';
                 Legal::handleRequest();
                 break;
+            case 'predictions':
+                require_once dirname(__FILE__) . '/predictions/controllers/predictions.php';
+                Predictions::handleRequest();
+                break;
             case 'home':
             default:
                 require_once dirname(__FILE__) . '/home/controllers/home.php';

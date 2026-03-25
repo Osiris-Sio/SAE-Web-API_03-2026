@@ -6,7 +6,7 @@
             <a href="#" title="Osiris Corporation">
                 <img src="img/logo_osiris-corporation.svg" alt="Osiris Corporation" class="footer-logo-item">
             </a>
-            <a href="https://jrcandev.com" target="_blank" title="JrCanDev">
+            <a href="https://www.jrcan.dev/" target="_blank" title="JrCanDev">
                 <img src="img/logo_JrCanDev.png" alt="JrCanDev" class="footer-logo-item jrcandev-logo">
             </a>
         </div>
