@@ -19,12 +19,17 @@
 
                 <label for="password">
                     Mot de passe
-                    <input type="password" placeholder="Mot de passe" name="password" required>
+                    <input type="password" placeholder="Mot de passe" name="password" minlength="8" required>
                 </label>
 
                 <label for="verify_password">
                     Vérifier le mot de passe
-                    <input type="password" placeholder="Vérifier le mot de passe" name="verify_password" required>
+                    <input type="password" placeholder="Vérifier le mot de passe" name="verify_password" minlength="8" required>
+                </label>
+
+                <label>
+                    <input type="checkbox" class="password-toggle">
+                    Afficher les mots de passe
                 </label>
                 
                 <input type="submit" name="register" value="Créer un compte" />

@@ -14,7 +14,12 @@
 
                 <label for="password">
                     Mot de passe
-                    <input type="password" placeholder="Mot de passe" name="password" required>
+                    <input type="password" placeholder="Mot de passe" name="password" minlength="8" required>
+                </label>
+
+                <label>
+                    <input type="checkbox" class="password-toggle">
+                    Afficher le mot de passe
                 </label>
                 
                 <input type="submit" name="connect" value="Se connecter" />

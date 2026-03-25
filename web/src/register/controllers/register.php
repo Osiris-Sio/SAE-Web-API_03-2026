@@ -15,6 +15,20 @@ class Register {
                 $verify_password = $_POST['verify_password'];
                 
                 // Vérifications de base côté PHP
+                if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+                    $_SESSION['form_data'] = ['username' => $username, 'email' => $email];
+                    $_SESSION['messages']['errors'][] = 'Le format de l\'adresse e-mail est invalide.';
+                    header('Location: index.php?action=register');
+                    exit();
+                }
+
+                if (strlen($password) < 8) {
+                    $_SESSION['form_data'] = ['username' => $username, 'email' => $email];
+                    $_SESSION['messages']['errors'][] = 'Le mot de passe doit contenir au moins 8 caractères.';
+                    header('Location: index.php?action=register');
+                    exit();
+                }
+
                 if ($password !== $verify_password) {
                     $_SESSION['form_data'] = ['username' => $username, 'email' => $email];
                     $_SESSION['messages']['errors'][] = 'Les mots de passe ne correspondent pas.'; // A revoir avec l'api directement !

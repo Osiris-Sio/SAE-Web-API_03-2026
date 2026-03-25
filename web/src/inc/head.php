@@ -46,4 +46,5 @@
 
     <script src="js/theme.js"></script>
     <script src="js/toast.js"></script>
+    <script src="js/password-toggle.js"></script>
 
