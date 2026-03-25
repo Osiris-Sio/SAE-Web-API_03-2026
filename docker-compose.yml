@@ -6,7 +6,9 @@ services:
     env_file:
       - .env
     volumes:
-      - postgres_data:/var/lib/postgresql
+      - postgres_data:/var/lib/postgresql/data
+      - ./db/creation_tables.sql:/docker-entrypoint-initdb.d/01_creation_tables.sql
+      - ./db/insert_infos.sql:/docker-entrypoint-initdb.d/02_insert_infos.sql
     ports:
       - "5432:5432"
     networks:
