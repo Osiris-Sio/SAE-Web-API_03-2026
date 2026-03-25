@@ -9,7 +9,7 @@ require_once(dirname(__FILE__) . '/class/ApiClient.php');
 // Vérification de l'état de l'API au démarrage du site
 $system_status = ApiClient::get('/health');
 
-if (!$system_status || $system_status['api'] !== 'up') {
+if (!$system_status['success'] || $system_status['data']['api'] !== 'up') {
     $_SESSION['messages']['errors'][] = "Le service est temporairement indisponible. Veuillez réessayer plus tard."; // A revoir avec l'api directement !
 }
 

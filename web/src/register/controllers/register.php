@@ -37,16 +37,16 @@ class Register {
                 }
 
                 // Inscription via l'API
-                $newUser = myAuthClass::register($username, $email, $password);
+                $result = myAuthClass::register($username, $email, $password);
                 
-                if ($newUser) {
+                if ($result['success']) {
                     unset($_SESSION['form_data']); // On vide la mémoire tampon
                     $_SESSION['messages']['confirm'][] = 'Votre compte a été créé avec succès ! Vous pouvez maintenant vous connecter.';
                     header('Location: index.php?action=login');
                     exit();
                 } else {
                     $_SESSION['form_data'] = ['username' => $username, 'email' => $email];
-                    $_SESSION['messages']['errors'][] = 'Impossible de créer le compte. L\'identifiant ou l\'adresse e-mail est peut-être déjà utilisé.'; // A revoir avec l'api directement !
+                    $_SESSION['messages']['errors'][] = $result['message'] ?? 'Impossible de créer le compte. L\'identifiant ou l\'adresse e-mail est peut-être déjà utilisé.';
                     header('Location: index.php?action=register');
                     exit();
                 }

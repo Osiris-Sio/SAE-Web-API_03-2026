@@ -30,11 +30,14 @@ class ApiClient {
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE); // On récupère le code HTTP
         curl_close($ch); // On ferme la ressource cURL
         
-        // Si le code HTTP est entre 200 et 300, on retourne le résultat
-        if ($status >= 200 && $status < 300) {
-            return json_decode($response, true); // On décode le résultat JSON
-        }
-        return false; // Sinon on retourne false
+        $decoded = json_decode($response, true);
+
+        // On retourne à la fois le code de statut et les données
+        return [
+            'status' => $status,
+            'success' => ($status >= 200 && $status < 300),
+            'data' => $decoded
+        ];
     }
 
     /**
@@ -55,10 +58,12 @@ class ApiClient {
         $status = curl_getinfo($ch, CURLINFO_HTTP_CODE); // On récupère le code HTTP
         curl_close($ch); // On ferme la ressource cURL
 
-        // Si le code HTTP est entre 200 et 300, on retourne le résultat
-        if ($status >= 200 && $status < 300) {
-            return json_decode($response, true); // On décode le résultat JSON
-        }
-        return false; // Sinon on retourne false
+        $decoded = json_decode($response, true);
+
+        return [
+            'status' => $status,
+            'success' => ($status >= 200 && $status < 300),
+            'data' => $decoded
+        ];
     }
 }

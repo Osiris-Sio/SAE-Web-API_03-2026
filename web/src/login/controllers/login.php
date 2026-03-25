@@ -12,10 +12,11 @@ class Login {
                 $email = $_POST['email'];
                 $password = $_POST['password'];
                 
-                // Authentification (appel API via myAuthClass)
-                $currentUser = myAuthClass::authenticate($email, $password);
+                // Authentification via l'API
+                $result = myAuthClass::authenticate($email, $password);
                 
-                if ($currentUser && isset($currentUser["username"])) {
+                if ($result['success']) {
+                    $currentUser = $result['user'];
                     // Si l'API renvoie les données utilisateur, on authentifie la session
                     unset($_SESSION['form_data']); // On nettoie les anciennes données
                     $_SESSION['messages']['confirm'][] = 'Ravi de vous revoir, ' . $currentUser['username'] . ' !';
@@ -25,7 +26,7 @@ class Login {
                     exit();
                 } else {
                     $_SESSION['form_data']['email'] = $email;
-                    $_SESSION['messages']['errors'][] = 'L\'adresse e-mail ou le mot de passe est incorrect.'; // A revoir avec l'api directement !
+                    $_SESSION['messages']['errors'][] = $result['message'] ?? 'L\'adresse e-mail ou le mot de passe est incorrect.';
                     header('Location: index.php?action=login');
                     exit();
                 }

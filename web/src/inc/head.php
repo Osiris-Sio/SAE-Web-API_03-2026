@@ -9,7 +9,7 @@
     <link rel="stylesheet" href="css/logo.css">
     <link rel="stylesheet" href="css/toast.css">
     <link rel="stylesheet" href="css/nav.css">
-    <link rel="stylesheet" href="css/predictions.css">
+    <link rel="stylesheet" href="css/analyses.css">
     
     <script>
         const savedTheme = localStorage.getItem('theme') || 'light';
@@ -43,13 +43,23 @@
             <ul id="nav-menu" class="nav-menu-mobile">
                 <li><a href="index.php">Accueil</a></li>
                 <?php if (isset($isAuthorized) && $isAuthorized) { ?>
-                    <li><a href="index.php?action=predictions" >Prédictions</a></li>
+                    <li>
+                        <details class="dropdown">
+                            <summary>Analyses</summary>
+                            <ul>
+                                <li><a href="index.php?action=data_agents">Agents</a></li>
+                                <li><a href="index.php?action=data_maps">Maps</a></li>
+                                <li><a href="index.php?action=data_matches">Matchs</a></li>
+                                <li><a href="index.php?action=data_players">Joueurs</a></li>
+                            </ul>
+                        </details>
+                    </li>
                     <li><a href="index.php?action=logout" role="button" class="secondary">Déconnexion</a></li>
                 <?php } else { ?>
                     <li><a href="index.php?action=login" role="button">Connexion</a></li>
                 <?php } ?>
-                <li>
-                    <a href="#" id="theme-toggle" class="secondary" style="text-decoration: none; display: flex; align-items: center; margin-left: 10px;" aria-label="Changer de thème" title="Changer de thème"></a>
+                <li class="nav-theme-item">
+                    <a href="#" id="theme-toggle" class="secondary theme-toggle-btn" aria-label="Changer de thème" title="Changer de thème"></a>
                 </li>
             </ul>
         </nav>
@@ -61,4 +71,5 @@
     <script src="js/toast.js"></script>
     <script src="js/password-toggle.js"></script>
     <script src="js/nav.js"></script>
-
+</body>
+</html>

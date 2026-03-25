@@ -22,16 +22,21 @@ class myAuthClass {
         // Appel de l'endpoint d'authentification (Endpoint à créer sur Node.js)
         $response = ApiClient::post('/auth/login', $data);
 
-        // L'API renvoie { "token": "...", "username": "...", "email": "..." }
-        if ($response && isset($response['token'])) {
+        if ($response['success'] && isset($response['data']['token'])) {
             return [
-                'username' => $response['username'],
-                'email' => $response['email'],
-                'token' => $response['token']
+                'success' => true,
+                'user' => [
+                    'username' => $response['data']['username'],
+                    'email' => $response['data']['email'],
+                    'token' => $response['data']['token']
+                ]
             ];
         }
 
-        return false;
+        return [
+            'success' => false,
+            'message' => isset($response['data']['message']) ? $response['data']['message'] : null
+        ];
     }
 
     /**
@@ -40,7 +45,7 @@ class myAuthClass {
      * @param string $username Le nom d'utilisateur
      * @param string $email L'adresse e-mail
      * @param string $password Le mot de passe
-     * @return array|bool Les données de l'utilisateur créé ou faux
+     * @return array Les résultats de l'inscription ['success' => bool, 'message' => string]
      */
     public static function register($username, $email, $password) {
         $data = [
@@ -53,15 +58,21 @@ class myAuthClass {
         $response = ApiClient::post('/auth/register', $data);
 
         // L'API renvoie { "token": "..." } en cas de succès
-        if ($response && isset($response['token'])) {
+        if ($response['success'] && isset($response['data']['token'])) {
             return [
-                'username' => $username,
-                'email' => $email,
-                'token' => $response['token']
+                'success' => true,
+                'user' => [
+                    'username' => $username,
+                    'email' => $email,
+                    'token' => $response['data']['token']
+                ]
             ];
         }
 
-        return false;
+        return [
+            'success' => false,
+            'message' => isset($response['data']['message']) ? $response['data']['message'] : null
+        ];
     }
 
     /**

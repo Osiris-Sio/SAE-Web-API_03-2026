@@ -21,8 +21,12 @@ class Router {
                 Legal::handleRequest();
                 break;
             case 'predictions':
-                require_once dirname(__FILE__) . '/predictions/controllers/predictions.php';
-                Predictions::handleRequest();
+            case 'data_agents':
+            case 'data_maps':
+            case 'data_matches':
+            case 'data_players':
+                require_once dirname(__FILE__) . '/analyses/controllers/analyses.php';
+                Analyses::handleRequest();
                 break;
             case 'home':
             default:
