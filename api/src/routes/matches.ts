@@ -157,8 +157,15 @@ router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunc
     })
 
     res.status(201).json({ message: 'Match créé avec succès', ...newMatch })
-  } catch (err) {
-    next(err)
+  } catch (err: unknown) {
+    if (
+      typeof err === 'object' && err !== null &&
+      'code' in err && (err as { code: string }).code === 'P2003'
+    ) {
+      next(new AppError(400, 'L\'event_id fourni ne correspond à aucun événement existant'))
+    } else {
+      next(err)
+    }
   }
 })
 

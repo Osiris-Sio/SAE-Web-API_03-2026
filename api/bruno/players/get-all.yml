@@ -1,0 +1,27 @@
+info:
+  name: Liste tous les joueurs
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{Urlapi}}/players"
+  params:
+    - name: team
+      value: SEN
+      enabled: false
+    - name: agent
+      value: Jett
+      enabled: false
+    - name: sort
+      value: rating
+      enabled: false
+  body:
+    type: none
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

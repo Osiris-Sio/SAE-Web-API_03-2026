@@ -1,0 +1,30 @@
+info:
+  name: Liste tous les matchs
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{Urlapi}}/matches"
+  params:
+    - name: team
+      value: SEN
+      enabled: false
+    - name: stage
+      value: Regular
+      enabled: false
+    - name: status
+      value: Completed
+      enabled: false
+    - name: event_id
+      value: "42"
+      enabled: false
+  body:
+    type: none
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -51,7 +51,7 @@ router.post('/register', async (req: Request, res: Response, next: NextFunction)
  * Body params :
  *   email: string (obligatoire)
  *   password: string (obligatoire)
- */
+ */ 
 router.post('/login', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { email, password } = req.body

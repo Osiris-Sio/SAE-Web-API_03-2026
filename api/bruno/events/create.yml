@@ -1,0 +1,29 @@
+info:
+  name: Creer un evenement
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{Urlapi}}/events"
+  headers:
+    - name: Authorization
+      value: "Bearer {{token}}"
+      enabled: true
+  body:
+    type: json
+    data: |
+      {
+        "event_id": 9999,
+        "title": "VCT Test Event",
+        "subtitle": "Test Stage",
+        "location": "Paris, France"
+      }
+
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

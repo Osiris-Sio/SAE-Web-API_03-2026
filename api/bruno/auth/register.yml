@@ -1,5 +1,5 @@
 info:
-  name: api/auth/register
+  name: register
   type: http
   seq: 1
 
@@ -15,6 +15,14 @@ http:
         "password": "password123"
       }
   auth: inherit
+
+script:
+  res: |
+    var data = res.body;
+    if (typeof data === 'string') { data = JSON.parse(data); }
+    if (data && data.token) {
+      bru.setEnvVar("token", data.token);
+    }
 
 settings:
   encodeUrl: true
