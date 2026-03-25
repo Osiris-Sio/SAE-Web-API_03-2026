@@ -1,0 +1,22 @@
+info:
+  name: api/auth/login
+  type: http
+  seq: 2
+
+http:
+  method: POST
+  url: "{{Urlapi}}/auth/login"
+  body:
+    type: json
+    data: |
+      {
+        "email": "test@example.com",
+        "password": "password123"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

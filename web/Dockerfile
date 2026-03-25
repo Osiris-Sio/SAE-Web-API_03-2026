@@ -11,7 +11,11 @@ RUN apt-get update \
 COPY --from=composer:latest /usr/bin/composer /usr/bin/composer
 
 WORKDIR /var/www/html
+
+# Le code est monté en volume dans docker-compose pour le dev, 
+# mais copié ici pour la portabilité de l'image.
 COPY ./src /var/www/html
 
-# On exécute l'installation de composer au démarrage du conteneur
-CMD bash -c "composer install && apache2-foreground"
+EXPOSE 80
+
+CMD ["apache2-foreground"]

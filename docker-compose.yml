@@ -11,6 +11,11 @@ services:
       - "5432:5432"
     networks:
       - lan
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
 
   api:
     container_name: ${NAME}_api
@@ -23,8 +28,10 @@ services:
       - /app/node_modules
     ports:
       - "3070:3070"
+    command: sh -c "npx prisma generate && npx prisma db push && npm run dev"
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
       - lan
       - web
