@@ -30,7 +30,7 @@ router.post('/register', async (req: Request, res: Response, next: NextFunction)
       data: { username, email, password_hash: hashPassword(password), token },
     })
 
-    res.status(201).json({ token })
+    res.status(201).json({ token, username, email })
   } catch (err) {
     next(err)
   }
@@ -49,7 +49,7 @@ router.post('/login', async (req: Request, res: Response, next: NextFunction) =>
       throw new AppError(401, 'Invalid credentials')
     }
 
-    res.status(200).json({ token: user.token })
+    res.status(200).json({ token: user.token, username: user.username, email: user.email })
   } catch (err) {
     next(err)
   }

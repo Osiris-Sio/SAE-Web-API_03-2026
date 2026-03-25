@@ -5,8 +5,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "nodemon --exec tsx ./src/index.ts",
-    "build-windows": "tsc",
-    "build-linux": "rm -rf dist && tsc",
+    "build": "tsc",
     "start": "node dist/index.js",
     "test": "vitest",
     "test:coverage": "vitest run --coverage"
