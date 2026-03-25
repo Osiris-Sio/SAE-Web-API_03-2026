@@ -79,7 +79,7 @@ router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunc
       },
     })
 
-    res.status(201).json(newEvent)
+    res.status(201).json({ message: 'Événement créé avec succès', ...newEvent })
   } catch (err) {
     next(err)
   }

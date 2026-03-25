@@ -68,13 +68,13 @@ describe('requireAuth', () => {
   it('retourne 401 si le header Authorization est absent', async () => {
     const res = await request(buildApp()).get('/protected')
     expect(res.status).toBe(401)
-    expect(res.body).toEqual({ error: 'En-tête Authorization manquant ou invalide (format attendu : Bearer <token>)' })
+    expect(res.body).toEqual({ error: 'Token d\'authentification manquant ou mal formaté, veuillez vous reconnecter' })
   })
 
   it('retourne 401 si le header ne commence pas par Bearer', async () => {
     const res = await request(buildApp()).get('/protected').set('Authorization', 'Basic abc')
     expect(res.status).toBe(401)
-    expect(res.body).toEqual({ error: 'En-tête Authorization manquant ou invalide (format attendu : Bearer <token>)' })
+    expect(res.body).toEqual({ error: 'Token d\'authentification manquant ou mal formaté, veuillez vous reconnecter' })
   })
 
   it('retourne 401 si le token est invalide (pas en DB)', async () => {

@@ -156,7 +156,7 @@ router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunc
       },
     })
 
-    res.status(201).json(newMatch)
+    res.status(201).json({ message: 'Match créé avec succès', ...newMatch })
   } catch (err) {
     next(err)
   }
