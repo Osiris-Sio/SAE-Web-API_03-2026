@@ -22,14 +22,13 @@ class myAuthClass {
         // Appel de l'endpoint d'authentification (Endpoint à créer sur Node.js)
         $response = ApiClient::post('/auth/login', $data);
 
-        /**
-         * A ajouter ! : L'API Node.js doit recevoir le username/password,
-         * vérifier en base de données PostgreSQL via Prisma,
-         * et retourner un objet JSON contenant les infos de l'utilisateur.
-         */
-
-        if ($response && isset($response['user'])) {
-            return $response['user'];
+        // L'API renvoie { "token": "...", "username": "...", "email": "..." }
+        if ($response && isset($response['token'])) {
+            return [
+                'username' => $response['username'],
+                'email' => $response['email'],
+                'token' => $response['token']
+            ];
         }
 
         return false;
@@ -53,13 +52,13 @@ class myAuthClass {
         // Appel de l'endpoint d'inscription (à créer sur Node.js)
         $response = ApiClient::post('/auth/register', $data);
 
-        /**
-         * A ajouter ! : L'API Node.js doit recevoir les infos,
-         * créer l'utilisateur via Prisma, et retourner un objet JSON. 
-         */
-
-        if ($response && isset($response['user'])) {
-            return $response['user'];
+        // L'API renvoie { "token": "..." } en cas de succès
+        if ($response && isset($response['token'])) {
+            return [
+                'username' => $username,
+                'email' => $email,
+                'token' => $response['token']
+            ];
         }
 
         return false;

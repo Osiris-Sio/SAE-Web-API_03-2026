@@ -10,7 +10,7 @@ require_once(dirname(__FILE__) . '/class/ApiClient.php');
 $system_status = ApiClient::get('/health');
 
 if (!$system_status || $system_status['api'] !== 'up') {
-    $_SESSION['messages']['errors'][] = "Erreur : L'API n'est pas joignable.";
+    $_SESSION['messages']['errors'][] = "Le service est temporairement indisponible. Veuillez réessayer plus tard."; // A revoir avec l'api directement !
 }
 
 // Routage global via le Routeur

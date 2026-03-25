@@ -7,6 +7,7 @@
     <link rel="icon" type="image/svg+xml" href="img/favicon.svg">
     <link rel="stylesheet" href="css/pico.css">
     <link rel="stylesheet" href="css/logo.css">
+    <link rel="stylesheet" href="css/toast.css">
     
     <script>
         const savedTheme = localStorage.getItem('theme') || 'light';
@@ -44,4 +45,5 @@
     </header>
 
     <script src="js/theme.js"></script>
+    <script src="js/toast.js"></script>
 

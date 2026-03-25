@@ -8,8 +8,9 @@
             <form action="index.php?action=login" method="post">
                 <label for="email">
                     Adresse e-mail
-                    <input type="email" placeholder="votre@email.com" name="email" required>
+                    <input type="email" placeholder="votre@email.com" name="email" value="<?= isset($_SESSION['form_data']['email']) ? htmlspecialchars($_SESSION['form_data']['email']) : '' ?>" required>
                 </label>
+<?php unset($_SESSION['form_data']['email']); ?>
 
                 <label for="password">
                     Mot de passe
@@ -23,10 +24,5 @@
                 <p>Nouveau sur ValOracle ? <a href="index.php?action=register">Créez votre compte ici</a>.</p>
             </footer>
         </article>
-        
-        <?php
-        // Inclusion du contrôleur de messages interactif
-        require_once dirname(__FILE__) . '/../../inc/message.php';
-        ?>
     </main>
     <?php include(dirname(__FILE__) . '/../../inc/footer.php'); ?>
