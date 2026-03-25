@@ -33,7 +33,7 @@ router.get('/:name', async (req: Request, res: Response, next: NextFunction) => 
       where: { map_name: { equals: req.params.name, mode: 'insensitive' } },
     })
     if (!map) {
-      throw new AppError(404, `Map '${req.params.name}' not found`)
+      throw new AppError(404, `Aucune map nommée "${req.params.name}" n'a été trouvée`)
     }
     res.status(200).json(map)
   } catch (err) {

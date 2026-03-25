@@ -31,7 +31,7 @@ describe('POST /api/auth/register', () => {
   it('retourne 400 si un champ est manquant', async () => {
     const res = await request(app).post('/api/auth/register').send({ email: 'a@b.com', password: 'secret' })
     expect(res.status).toBe(400)
-    expect(res.body).toEqual({ error: 'username, email and password are required' })
+    expect(res.body).toEqual({ error: 'Les champs username, email et password sont obligatoires' })
   })
 
   it('retourne 409 si le username/email est déjà utilisé', async () => {
@@ -43,7 +43,7 @@ describe('POST /api/auth/register', () => {
       .post('/api/auth/register')
       .send({ username: 'alice', email: 'alice@example.com', password: 'secret' })
     expect(res.status).toBe(409)
-    expect(res.body).toEqual({ error: 'Username or email already in use' })
+    expect(res.body).toEqual({ error: 'Ce nom d\'utilisateur ou cette adresse email est déjà utilisé(e)' })
   })
 
   it('retourne 201 avec un token si les données sont valides', async () => {
@@ -69,7 +69,7 @@ describe('POST /api/auth/login', () => {
   it('retourne 400 si un champ est manquant', async () => {
     const res = await request(app).post('/api/auth/login').send({ email: 'a@b.com' })
     expect(res.status).toBe(400)
-    expect(res.body).toEqual({ error: 'email and password are required' })
+    expect(res.body).toEqual({ error: 'Les champs email et password sont obligatoires' })
   })
 
   it('retourne 401 si l\'email est inconnu', async () => {
@@ -78,7 +78,7 @@ describe('POST /api/auth/login', () => {
       .post('/api/auth/login')
       .send({ email: 'unknown@example.com', password: 'secret' })
     expect(res.status).toBe(401)
-    expect(res.body).toEqual({ error: 'Invalid credentials' })
+    expect(res.body).toEqual({ error: 'Email ou mot de passe incorrect' })
   })
 
   it('retourne 401 si le mot de passe est incorrect', async () => {
@@ -90,7 +90,7 @@ describe('POST /api/auth/login', () => {
       .post('/api/auth/login')
       .send({ email: 'alice@example.com', password: 'wrong' })
     expect(res.status).toBe(401)
-    expect(res.body).toEqual({ error: 'Invalid credentials' })
+    expect(res.body).toEqual({ error: 'Email ou mot de passe incorrect' })
   })
 
   it('retourne 200 avec le token si les credentials sont valides', async () => {

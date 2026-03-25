@@ -116,12 +116,12 @@ describe('GET /api/players/:id', () => {
     vi.mocked(prisma.playerStat.findUnique).mockResolvedValueOnce(null)
     const res = await request(app).get('/api/players/9999')
     expect(res.status).toBe(404)
-    expect(res.body).toEqual({ error: 'Player with id 9999 not found' })
+    expect(res.body).toEqual({ error: 'Aucun joueur trouvé avec l\'identifiant 9999' })
   })
 
   it('retourne 400 si l\'id n\'est pas un nombre', async () => {
     const res = await request(app).get('/api/players/abc')
     expect(res.status).toBe(400)
-    expect(res.body).toEqual({ error: 'Player id must be a number' })
+    expect(res.body).toEqual({ error: 'L\'identifiant du joueur doit être un entier valide' })
   })
 })

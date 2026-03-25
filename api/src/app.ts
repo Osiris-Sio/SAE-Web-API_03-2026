@@ -9,6 +9,8 @@ import authRouter from './routes/auth.js'
 import agentsRouter from './routes/agents.js'
 import mapsRouter from './routes/maps.js'
 import playersRouter from './routes/players.js'
+import matchesRouter from './routes/matches.js'
+import eventsRouter from './routes/events.js'
 
 // Création de l'application Express
 export const app = express()
@@ -20,6 +22,8 @@ app.use('/api/auth', authRouter)
 app.use('/api/agents', agentsRouter)
 app.use('/api/maps', mapsRouter)
 app.use('/api/players', playersRouter)
+app.use('/api/matches', matchesRouter)
+app.use('/api/events', eventsRouter)
 
 // Route de santé pour vérifier la connectivité à la base de données
 app.get('/api/health', async (_req: Request, res: Response) => {

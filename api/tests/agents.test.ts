@@ -84,6 +84,6 @@ describe('GET /api/agents/:name', () => {
     vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce(null)
     const res = await request(app).get('/api/agents/Unknown')
     expect(res.status).toBe(404)
-    expect(res.body).toEqual({ error: "Agent 'Unknown' not found" })
+    expect(res.body).toEqual({ error: 'Aucun agent nommé "Unknown" n\'a été trouvé' })
   })
 })

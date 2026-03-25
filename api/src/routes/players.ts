@@ -45,13 +45,13 @@ router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const id = parseInt(req.params.id, 10)
     if (isNaN(id)) {
-      throw new AppError(400, 'Player id must be a number')
+      throw new AppError(400, 'L\'identifiant du joueur doit être un entier valide')
     }
     const player = await prisma.playerStat.findUnique({
       where: { player_id: id },
     })
     if (!player) {
-      throw new AppError(404, `Player with id ${id} not found`)
+      throw new AppError(404, `Aucun joueur trouvé avec l'identifiant ${id}`)
     }
     res.status(200).json(player)
   } catch (err) {

@@ -84,6 +84,6 @@ describe('GET /api/maps/:name', () => {
     vi.mocked(prisma.mapStat.findFirst).mockResolvedValueOnce(null)
     const res = await request(app).get('/api/maps/Unknown')
     expect(res.status).toBe(404)
-    expect(res.body).toEqual({ error: "Map 'Unknown' not found" })
+    expect(res.body).toEqual({ error: 'Aucune map nommée "Unknown" n\'a été trouvée' })
   })
 })

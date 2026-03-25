@@ -34,7 +34,7 @@ router.get('/:name', async (req: Request, res: Response, next: NextFunction) => 
       where: { agent_name: { equals: req.params.name, mode: 'insensitive' } },
     })
     if (!agent) {
-      throw new AppError(404, `Agent '${req.params.name}' not found`)
+      throw new AppError(404, `Aucun agent nommé "${req.params.name}" n'a été trouvé`)
     }
     res.status(200).json(agent)
   } catch (err) {
