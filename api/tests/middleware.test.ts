@@ -49,7 +49,7 @@ describe('errorHandler', () => {
   it('retourne 500 pour une erreur inconnue', async () => {
     const res = await request(buildApp(new Error('Boom'))).get('/test')
     expect(res.status).toBe(500)
-    expect(res.body).toEqual({ error: 'Internal server error' })
+    expect(res.body).toEqual({ error: 'Une erreur interne est survenue, veuillez réessayer plus tard' })
   })
 })
 
@@ -68,20 +68,20 @@ describe('requireAuth', () => {
   it('retourne 401 si le header Authorization est absent', async () => {
     const res = await request(buildApp()).get('/protected')
     expect(res.status).toBe(401)
-    expect(res.body).toEqual({ error: 'Missing or invalid Authorization header' })
+    expect(res.body).toEqual({ error: 'Token d\'authentification manquant ou mal formaté, veuillez vous reconnecter' })
   })
 
   it('retourne 401 si le header ne commence pas par Bearer', async () => {
     const res = await request(buildApp()).get('/protected').set('Authorization', 'Basic abc')
     expect(res.status).toBe(401)
-    expect(res.body).toEqual({ error: 'Missing or invalid Authorization header' })
+    expect(res.body).toEqual({ error: 'Token d\'authentification manquant ou mal formaté, veuillez vous reconnecter' })
   })
 
   it('retourne 401 si le token est invalide (pas en DB)', async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(null)
     const res = await request(buildApp()).get('/protected').set('Authorization', 'Bearer invalid-token')
     expect(res.status).toBe(401)
-    expect(res.body).toEqual({ error: 'Invalid token' })
+    expect(res.body).toEqual({ error: 'Token invalide ou expiré, veuillez vous reconnecter' })
   })
 
   it('appelle next() et retourne 200 si le token est valide', async () => {

@@ -10,19 +10,27 @@ function hashPassword(password: string): string {
   return createHash('sha256').update(password).digest('hex')
 }
 
-// POST /api/auth/register
+/**
+ * POST /api/auth/register
+ * Enregistre un nouvel utilisateur avec un username, email et password.
+ * Retourne un token d'authentification à utiliser pour les requêtes authentifiées.
+ * Body params :
+ *   username: string (obligatoire)
+ *   email: string (obligatoire)
+ *   password: string (obligatoire)
+ */
 router.post('/register', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { username, email, password } = req.body
     if (!username || !email || !password) {
-      throw new AppError(400, 'username, email and password are required')
+      throw new AppError(400, 'Les champs username, email et password sont obligatoires')
     }
 
     const existing = await prisma.user.findFirst({
       where: { OR: [{ email }, { username }] },
     })
     if (existing) {
-      throw new AppError(409, 'Username or email already in use')
+      throw new AppError(409, 'Ce nom d\'utilisateur ou cette adresse email est déjà utilisé(e)')
     }
 
     const token = randomUUID()
@@ -30,26 +38,33 @@ router.post('/register', async (req: Request, res: Response, next: NextFunction)
       data: { username, email, password_hash: hashPassword(password), token },
     })
 
-    res.status(201).json({ token, username, email })
+    res.status(201).json({ message: 'Compte créé avec succès, bienvenue !', token, username, email })
   } catch (err) {
     next(err)
   }
 })
 
-// POST /api/auth/login
+/**
+ * POST /api/auth/login
+ * Authentifie un utilisateur avec son email et son password.
+ * Retourne un token d'authentification à utiliser pour les requêtes authentifiées.
+ * Body params :
+ *   email: string (obligatoire)
+ *   password: string (obligatoire)
+ */
 router.post('/login', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { email, password } = req.body
     if (!email || !password) {
-      throw new AppError(400, 'email and password are required')
+      throw new AppError(400, 'Les champs email et password sont obligatoires')
     }
 
     const user = await prisma.user.findUnique({ where: { email } })
     if (!user || user.password_hash !== hashPassword(password)) {
-      throw new AppError(401, 'Invalid credentials')
+      throw new AppError(401, 'Email ou mot de passe incorrect')
     }
 
-    res.status(200).json({ token: user.token, username: user.username, email: user.email })
+    res.status(200).json({ message: 'Connexion réussie', token: user.token, username: user.username, email: user.email })
   } catch (err) {
     next(err)
   }

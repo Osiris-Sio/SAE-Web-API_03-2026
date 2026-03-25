@@ -18,5 +18,5 @@ export function errorHandler(
     return
   }
   console.log(err)
-  res.status(500).json({ error: 'Internal server error' })
+  res.status(500).json({ error: 'Une erreur interne est survenue, veuillez réessayer plus tard' })
 }
