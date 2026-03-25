@@ -10,7 +10,15 @@ function hashPassword(password: string): string {
   return createHash('sha256').update(password).digest('hex')
 }
 
-// POST /api/auth/register
+/**
+ * POST /api/auth/register
+ * Enregistre un nouvel utilisateur avec un username, email et password.
+ * Retourne un token d'authentification à utiliser pour les requêtes authentifiées.
+ * Body params :
+ *   username: string (obligatoire)
+ *   email: string (obligatoire)
+ *   password: string (obligatoire)
+ */
 router.post('/register', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { username, email, password } = req.body
@@ -36,7 +44,14 @@ router.post('/register', async (req: Request, res: Response, next: NextFunction)
   }
 })
 
-// POST /api/auth/login
+/**
+ * POST /api/auth/login
+ * Authentifie un utilisateur avec son email et son password.
+ * Retourne un token d'authentification à utiliser pour les requêtes authentifiées.
+ * Body params :
+ *   email: string (obligatoire)
+ *   password: string (obligatoire)
+ */
 router.post('/login', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { email, password } = req.body
