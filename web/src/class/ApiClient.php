@@ -20,8 +20,12 @@ class ApiClient {
         // On envoie les données au format JSON
         curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
         
-        // On définit le header pour indiquer que l'on envoie du JSON
-        curl_setopt($ch, CURLOPT_HTTPHEADER, array('Content-Type:application/json'));
+        // On définit les headers
+        $headers = array('Content-Type:application/json');
+        if (isset($_SESSION['token'])) {
+            $headers[] = 'Authorization: Bearer ' . $_SESSION['token'];
+        }
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
 
         // On définit le timeout de la requête
         curl_setopt($ch, CURLOPT_TIMEOUT, 5);
@@ -51,6 +55,13 @@ class ApiClient {
         // On demande à cURL de retourner le résultat de la requête
         curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
         
+        // On définit les headers
+        $headers = array('Content-Type:application/json');
+        if (isset($_SESSION['token'])) {
+            $headers[] = 'Authorization: Bearer ' . $_SESSION['token'];
+        }
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+
         // On définit le timeout de la requête
         curl_setopt($ch, CURLOPT_TIMEOUT, 5);
         
