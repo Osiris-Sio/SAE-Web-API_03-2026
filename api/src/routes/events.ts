@@ -1,5 +1,3 @@
-// api/src/routes/events.ts
-
 import { Router } from 'express'
 import type { Request, Response, NextFunction } from 'express'
 import { prisma } from '../client.js'
@@ -17,7 +15,6 @@ router.get('/', async (_req: Request, res: Response, next: NextFunction) => {
     const events = await prisma.eventInfo.findMany({
       orderBy: { event_id: 'desc' },
     })
-
     res.json(events)
   } catch (err) {
     next(err)
@@ -34,16 +31,13 @@ router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
     if (isNaN(id)) {
       throw new AppError(400, 'L\'identifiant de l\'événement doit être un entier valide')
     }
-
     const eventItem = await prisma.eventInfo.findUnique({
       where: { event_id: id },
       include: { matches: true },
     })
-
     if (!eventItem) {
       throw new AppError(404, 'Aucun événement trouvé avec cet identifiant')
     }
-
     res.json(eventItem)
   } catch (err) {
     next(err)
@@ -51,25 +45,21 @@ router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
 })
 
 /**
- * POST /api/events  🔒 (token requis)
- * Crée un nouvel événement.
- * Body requis : event_id (Int), title (String)
+ * POST /api/events
+ * Crée un nouvel événement (event_id auto-incrémenté).
+ * Body requis : title
  * Body optionnel : url, subtitle, dates, prize_pool, location
  */
 router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { event_id, title, url, subtitle, dates, prize_pool, location } = req.body
+    const { title, url, subtitle, dates, prize_pool, location } = req.body
 
-    if (event_id === undefined || event_id === null) {
-      throw new AppError(400, 'Le champ event_id est obligatoire')
-    }
     if (!title || String(title).trim() === '') {
       throw new AppError(400, 'Le champ title est obligatoire')
     }
 
     const newEvent = await prisma.eventInfo.create({
       data: {
-        event_id: Number(event_id),
         title: String(title),
         url: url ? String(url) : undefined,
         subtitle: subtitle ? String(subtitle) : undefined,

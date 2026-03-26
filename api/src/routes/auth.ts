@@ -38,7 +38,7 @@ router.post('/register', async (req: Request, res: Response, next: NextFunction)
       data: { username, email, password_hash: hashPassword(password), token },
     })
 
-    res.status(201).json({ message: 'Compte créé avec succès, bienvenue !', token, username, email })
+    res.status(201).json({ message: 'Compte créé avec succès, bienvenue !', token, username, email, is_admin: false })
   } catch (err) {
     next(err)
   }
@@ -64,7 +64,7 @@ router.post('/login', async (req: Request, res: Response, next: NextFunction) =>
       throw new AppError(401, 'Email ou mot de passe incorrect')
     }
 
-    res.status(200).json({ message: 'Connexion réussie', token: user.token, username: user.username, email: user.email })
+    res.status(200).json({ message: 'Connexion réussie', token: user.token, username: user.username, email: user.email, is_admin: user.is_admin })
   } catch (err) {
     next(err)
   }

@@ -14,7 +14,6 @@ http:
     type: json
     data: |
       {
-        "event_id": 9999,
         "title": "VCT Test Event",
         "subtitle": "Test Stage",
         "location": "Paris, France"
