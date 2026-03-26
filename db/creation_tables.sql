@@ -183,4 +183,8 @@ CREATE TABLE users(
 );
 
 -- TRÈS IMPORTANT : Créer l'event avant d'insérer les matchs
-INSERT INTO event_info (event_id, title) VALUES (1, 'Valorant Champions 2024') ON CONFLICT DO NOTHING;
+INSERT INTO event_info (event_id, title) VALUES (1, 'Valorant Champions 2024') ON CONFLICT DO NOTHING;   
+
+ALTER TABLE users ADD COLUMN admin BOOLEAN DEFAULT FALSE;
+INSERT INTO users (username, email, password_hash, admin) VALUES ('Admin', 'admin@valOracle.com', 'GesUi1@dmInù', TRUE);q
+
