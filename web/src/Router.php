@@ -25,6 +25,12 @@ class Router {
             case 'data_maps':
             case 'data_matches':
             case 'data_players':
+            case 'data_events':
+            case 'add_agent':
+            case 'add_map':
+            case 'add_match':
+            case 'add_player':
+            case 'add_event':
                 require_once dirname(__FILE__) . '/analyses/controllers/analyses.php';
                 Analyses::handleRequest();
                 break;

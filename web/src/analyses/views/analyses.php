@@ -9,6 +9,7 @@
                     if (isset($data['current_view']) && $data['current_view'] === 'data_maps') $title = "Analyses : Cartes";
                     if (isset($data['current_view']) && $data['current_view'] === 'data_matches') $title = "Analyses : Matchs";
                     if (isset($data['current_view']) && $data['current_view'] === 'data_players') $title = "Analyses : Joueurs";
+                    if (isset($data['current_view']) && $data['current_view'] === 'data_events') $title = "Analyses : Événements";
                 ?>
                 <h1><?= $title; ?></h1>
                 <p>Consultez les statistiques récupérées directement depuis l'API</p>
@@ -18,8 +19,9 @@
         <!-- Section Statistiques des Agents -->
         <?php if (isset($data['current_view']) && ($data['current_view'] === 'data_agents' || $data['current_view'] === 'analyses')) { ?>
         <article>
-            <header>
-                <h2>Popularité des Agents</h2>
+            <header style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin: 0;">Popularité des Agents</h2>
+                <a href="index.php?action=add_agent" role="button" class="contrast outline" style="padding: 5px 15px; font-size: 0.8rem;">+ Ajouter un Agent</a>
             </header>
             
             <?php if (empty($data['agents'])) { ?>
@@ -66,8 +68,9 @@
         <!-- Section Statistiques des Maps -->
         <?php if (isset($data['current_view']) && ($data['current_view'] === 'data_maps' || $data['current_view'] === 'analyses')) { ?>
         <article>
-            <header>
-                <h2>Statistiques des Cartes (Maps)</h2>
+            <header style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin: 0;">Statistiques des Cartes (Maps)</h2>
+                <a href="index.php?action=add_map" role="button" class="contrast outline" style="padding: 5px 15px; font-size: 0.8rem;">+ Ajouter une Map</a>
             </header>
             
             <?php if (empty($data['maps'])) { ?>
@@ -104,8 +107,9 @@
         <!-- Section Statistiques des Joueurs -->
         <?php if (isset($data['current_view']) && ($data['current_view'] === 'data_players' || $data['current_view'] === 'analyses')) { ?>
         <article>
-            <header>
-                <h2>Performances des Joueurs</h2>
+            <header style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin: 0;">Performances des Joueurs</h2>
+                <a href="index.php?action=add_player" role="button" class="contrast outline" style="padding: 5px 15px; font-size: 0.8rem;">+ Ajouter un Joueur</a>
             </header>
             
             <?php if (empty($data['players'])) { ?>
@@ -144,8 +148,9 @@
         <!-- Section Matchs -->
         <?php if (isset($data['current_view']) && ($data['current_view'] === 'data_matches' || $data['current_view'] === 'analyses')) { ?>
         <article>
-            <header>
-                <h2>Historique des Matchs</h2>
+            <header style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin: 0;">Historique des Matchs</h2>
+                <a href="index.php?action=add_match" role="button" class="contrast outline" style="padding: 5px 15px; font-size: 0.8rem;">+ Ajouter un Match</a>
             </header>
             
             <?php if (empty($data['matches'])) { ?>
@@ -172,6 +177,47 @@
                                     <td><?= htmlspecialchars($match['score'] ?? 'vs'); ?></td>
                                     <td><strong><?= htmlspecialchars($match['team2'] ?? ''); ?></strong></td>
                                     <td><small><?= htmlspecialchars($match['match_title'] ?? ''); ?></small></td>
+                                </tr>
+                            <?php } ?>
+                        </tbody>
+                    </table>
+                </figure>
+            <?php } ?>
+        </article>
+        <?php } ?>
+
+        <!-- Section Événements -->
+        <?php if (isset($data['current_view']) && ($data['current_view'] === 'data_events' || $data['current_view'] === 'analyses')) { ?>
+        <article>
+            <header style="display: flex; justify-content: space-between; align-items: center;">
+                <h2 style="margin: 0;">Liste des Événements</h2>
+                <a href="index.php?action=add_event" role="button" class="contrast outline" style="padding: 5px 15px; font-size: 0.8rem;">+ Ajouter un Événement</a>
+            </header>
+            
+            <?php if (empty($data['events'])) { ?>
+                <div class="analyses-empty-state">
+                    <p><i>Aucun événement disponible.</i></p>
+                </div>
+            <?php } else { ?>
+                <figure>
+                    <table class="striped">
+                        <thead>
+                            <tr>
+                                <th scope="col">ID</th>
+                                <th scope="col">Titre</th>
+                                <th scope="col">Dates</th>
+                                <th scope="col">Lieu</th>
+                                <th scope="col">Prize Pool</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach ($data['events'] as $event) { ?>
+                                <tr>
+                                    <td><small>#<?= htmlspecialchars($event['event_id'] ?? ''); ?></small></td>
+                                    <td><strong><?= htmlspecialchars($event['title'] ?? ''); ?></strong></td>
+                                    <td><?= htmlspecialchars($event['dates'] ?? 'N/A'); ?></td>
+                                    <td><?= htmlspecialchars($event['location'] ?? 'N/A'); ?></td>
+                                    <td><mark><?= htmlspecialchars($event['prize_pool'] ?? 'N/A'); ?></mark></td>
                                 </tr>
                             <?php } ?>
                         </tbody>

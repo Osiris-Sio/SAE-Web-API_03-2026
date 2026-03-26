@@ -51,6 +51,7 @@
                                 <li><a href="index.php?action=data_maps">Maps</a></li>
                                 <li><a href="index.php?action=data_matches">Matchs</a></li>
                                 <li><a href="index.php?action=data_players">Joueurs</a></li>
+                                <li><a href="index.php?action=data_events">Événements</a></li>
                             </ul>
                         </details>
                     </li>
@@ -66,6 +67,35 @@
     </header>
 
     <div id="nav-overlay" class="nav-overlay"></div>
+
+    <!-- Système de notifications -->
+    <div id="toast-container">
+        <?php if (isset($_SESSION['flash_error'])) { ?>
+            <article class="toast toast-error">
+                <header>
+                    <strong>Erreur</strong>
+                    <span class="closebtn">&times;</span>
+                </header>
+                <div class="toast-content">
+                    <?= htmlspecialchars($_SESSION['flash_error']); ?>
+                </div>
+            </article>
+            <?php unset($_SESSION['flash_error']); ?>
+        <?php } ?>
+
+        <?php if (isset($_SESSION['flash_success'])) { ?>
+            <article class="toast toast-success">
+                <header>
+                    <strong>Succès</strong>
+                    <span class="closebtn">&times;</span>
+                </header>
+                <div class="toast-content">
+                    <?= htmlspecialchars($_SESSION['flash_success']); ?>
+                </div>
+            </article>
+            <?php unset($_SESSION['flash_success']); ?>
+        <?php } ?>
+    </div>
 
     <script src="js/theme.js"></script>
     <script src="js/toast.js"></script>
