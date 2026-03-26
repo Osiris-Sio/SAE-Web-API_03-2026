@@ -26,6 +26,7 @@ class Router {
             case 'data_matches':
             case 'data_players':
             case 'data_events':
+            case 'data_predictions':
             case 'add_agent':
             case 'add_map':
             case 'add_match':

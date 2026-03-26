@@ -37,36 +37,22 @@
                     <label for="times_played">Nombre de fois jouée</label>
                     <input type="number" id="times_played" name="times_played" placeholder="Ex: 120" value="<?= htmlspecialchars($data['values']['times_played'] ?? ''); ?>" required>
 
-                    <div class="grid">
-                        <div>
-                            <label for="attack_win_percent">Victoire Attaque (%)</label>
-                            <input type="text" id="attack_win_percent" name="attack_win_percent" placeholder="Ex: 52%" value="<?= htmlspecialchars($data['values']['attack_win_percent'] ?? ''); ?>" required>
-                        </div>
-                        <div>
-                            <label for="defense_win_percent">Victoire Défense (%)</label>
-                            <input type="text" id="defense_win_percent" name="defense_win_percent" placeholder="Ex: 48%" value="<?= htmlspecialchars($data['values']['defense_win_percent'] ?? ''); ?>" required>
-                        </div>
-                    </div>
+                    <label for="attack_win_percent">Victoire Attaque (%)</label>
+                    <input type="text" id="attack_win_percent" name="attack_win_percent" placeholder="Ex: 52%" value="<?= htmlspecialchars($data['values']['attack_win_percent'] ?? ''); ?>" required>
                 <?php } ?>
 
                 <!-- MATCHS -->
                 <?php if ($data['current_view'] === 'add_match') { ?>
-                    <div class="grid">
-                        <div>
-                            <label for="match_id">ID du Match (Unique)</label>
-                            <input type="number" id="match_id" name="match_id" placeholder="Ex: 12345" value="<?= htmlspecialchars($data['values']['match_id'] ?? ''); ?>" required>
-                        </div>
-                        <div>
-                            <label for="event_id">Événement associé</label>
-                            <select id="event_id" name="event_id" required>
-                                <option value="" disabled selected>Choisir un événement...</option>
-                                <?php foreach ($data['events'] as $event) { ?>
-                                    <option value="<?= $event['event_id']; ?>" <?= (isset($data['values']['event_id']) && $data['values']['event_id'] == $event['event_id']) ? 'selected' : ''; ?>>
-                                        #<?= $event['event_id']; ?> - <?= htmlspecialchars($event['title']); ?>
-                                    </option>
-                                <?php } ?>
-                            </select>
-                        </div>
+                    <div>
+                        <label for="event_id">Événement associé</label>
+                        <select id="event_id" name="event_id" required>
+                            <option value="" disabled selected>Choisir un événement...</option>
+                            <?php foreach ($data['events'] as $event) { ?>
+                                <option value="<?= $event['event_id']; ?>" <?= (isset($data['values']['event_id']) && $data['values']['event_id'] == $event['event_id']) ? 'selected' : ''; ?>>
+                                    #<?= $event['event_id']; ?> - <?= htmlspecialchars($event['title']); ?>
+                                </option>
+                            <?php } ?>
+                        </select>
                     </div>
 
                     <label for="match_title">Titre du Match (Tournoi)</label>
@@ -92,9 +78,6 @@
 
                 <!-- JOUEURS -->
                 <?php if ($data['current_view'] === 'add_player') { ?>
-                    <label for="player_id">ID du Joueur (Unique)</label>
-                    <input type="number" id="player_id" name="player_id" placeholder="Ex: 1" value="<?= htmlspecialchars($data['values']['player_id'] ?? ''); ?>" required>
-
                     <label for="player">Nom du Joueur</label>
                     <input type="text" id="player" name="player" placeholder="Ex: TenZ" value="<?= htmlspecialchars($data['values']['player'] ?? ''); ?>" required>
 
@@ -119,9 +102,6 @@
 
                 <!-- ÉVÉNEMENTS -->
                 <?php if ($data['current_view'] === 'add_event') { ?>
-                    <label for="event_id">ID de l'Événement (Unique)</label>
-                    <input type="number" id="event_id" name="event_id" placeholder="Ex: 42" value="<?= htmlspecialchars($data['values']['event_id'] ?? ''); ?>" required>
-
                     <label for="title">Titre de l'Événement</label>
                     <input type="text" id="title" name="title" placeholder="Ex: VCT Champions 2024" value="<?= htmlspecialchars($data['values']['title'] ?? ''); ?>" required>
 
@@ -147,8 +127,8 @@
                 <?php } ?>
 
                 <div style="display: flex; gap: 1rem; margin-top: 2rem;">
-                    <button type="submit" style="margin-bottom: 0; flex: 1;">Confirmer l'ajout</button>
                     <a href="index.php?action=<?= htmlspecialchars($back_action); ?>" role="button" class="secondary" style="margin-bottom: 0; flex: 1;">Annuler</a>
+                    <button type="submit" style="margin-bottom: 0; flex: 1;">Confirmer l'ajout</button>
                 </div>
             </form>
         </article>

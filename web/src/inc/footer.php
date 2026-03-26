@@ -12,6 +12,10 @@
         </div>
         <p><small>© 2026 Osiris Corporation - <a href="index.php?action=mentions_legales">Mentions Légales</a></small></p>
     </footer>
+    <script src="js/theme.js"></script>
+    <script src="js/toast.js"></script>
+    <script src="js/password-toggle.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/charts.js"></script>
 </body>
 </html>
-
