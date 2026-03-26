@@ -29,7 +29,8 @@ INSERT INTO "agents_stats" ("agent_name","total_utilization","map_utilizations")
 ('Reyna','0.0','{''Lotus'': 0.0, ''Bind'': 0.0, ''Sunset'': 0.0, ''Abyss'': 0.0, ''Icebox'': 0.0, ''Haven'': 0.0, ''Ascent'': 0.0}'),
 ('Tejo','0.0','{''Lotus'': 0.0, ''Bind'': 0.0, ''Sunset'': 0.0, ''Abyss'': 0.0, ''Icebox'': 0.0, ''Haven'': 0.0, ''Ascent'': 0.0}'),
 ('Vyse','0.0','{''Lotus'': 0.0, ''Bind'': 0.0, ''Sunset'': 0.0, ''Abyss'': 0.0, ''Icebox'': 0.0, ''Haven'': 0.0, ''Ascent'': 0.0}'),
-('Waylay','0.0','{''Lotus'': 0.0, ''Bind'': 0.0, ''Sunset'': 0.0, ''Abyss'': 0.0, ''Icebox'': 0.0, ''Haven'': 0.0, ''Ascent'': 0.0}');
+('Waylay','0.0','{''Lotus'': 0.0, ''Bind'': 0.0, ''Sunset'': 0.0, ''Abyss'': 0.0, ''Icebox'': 0.0, ''Haven'': 0.0, ''Ascent'': 0.0}')
+ON CONFLICT DO NOTHING;
 
 INSERT INTO "maps_stats" ("map_name","times_played","attack_win_percent","defense_win_percent") VALUES
 ('Lotus','20','55%','45%'),
@@ -38,7 +39,8 @@ INSERT INTO "maps_stats" ("map_name","times_played","attack_win_percent","defens
 ('Abyss','12','51%','49%'),
 ('Icebox','12','52%','48%'),
 ('Haven','9','48%','52%'),
-('Ascent','4','47%','53%');
+('Ascent','4','47%','53%')
+ON CONFLICT DO NOTHING;
 
 -- Remplissage de player_id via jointure sur le nom : performance_data.player = player_stats.player
 INSERT INTO "player_stats" ("player","player_name","team","player_id","agents","agents_count","rounds","rating","acs","kd_ratio","kast","adr","kpr","apr","fkpr","fdpr","hs_percent","cl_percent","clutches","k_max","kills","deaths","assists","first_kills","first_deaths") VALUES
@@ -121,7 +123,8 @@ INSERT INTO "player_stats" ("player","player_name","team","player_id","agents","
 ('Life','Life','FPX','3028','[''Yoru'', ''Raze'', ''Viper'']','3','115','0.71','175.8','0.78','61%','116.3','0.6','0.14','0.13','0.22','32%','13%','1/8','18','69','89','16','15','25'),
 ('Lakia','Lakia','GEN','773','[''Skye'', ''Sova'', ''Fade'', ''Gekko'']','4','153','0.61','118.3','0.56','69%','79.5','0.39','0.3','0.05','0.09','23%','25%','3/12','16','60','108','46','8','14'),
 ('yosemite','yosemite','BLG','6022','[''Viper'', ''Cypher'', ''Killjoy'']','3','78','0.61','127.0','0.52','55%','84.8','0.4','0.23','0.05','0.1','25%','0%','0/13','12','31','60','18','4','8'),
-('Crws','Crws','TLN','3977','[''Omen'', ''Kayo'', ''Fade'']','3','85','0.51','133.8','0.57','61%','91.2','0.45','0.24','0.05','0.14','19%','17%','1/6','11','38','67','20','4','12');
+('Crws','Crws','TLN','3977','[''Omen'', ''Kayo'', ''Fade'']','3','85','0.51','133.8','0.57','61%','91.2','0.45','0.24','0.05','0.14','19%','17%','1/6','11','38','67','20','4','12')
+ON CONFLICT DO NOTHING;
 
 -- event_id est NOT NULL mais absent des valeurs : on lève temporairement la contrainte
 ALTER TABLE matches ALTER COLUMN event_id DROP NOT NULL;
@@ -160,7 +163,8 @@ INSERT INTO "matches" ("date_matches","match_id","time_matches","team1","score1"
 ('Fri, August 23, 2024','378828','12:30 PM','EDward Gaming','2','LEVIATÁN','1','2-1','EDward Gaming','Completed','Upper Final','Playoffs','EDward Gaming vs LEVIATÁN','Valorant Champions 2024','2024-08-23 03:00:00','Bo3','EDward Gaming vs LEVIATÁN','3','Patch 9.02','LEV ban Bind; EDG ban Ascent; LEV pick Icebox; EDG pick Lotus; LEV ban Haven; EDG ban Sunset; Abyss remains'),
 ('Fri, August 23, 2024','378835','4:15 PM','Team Heretics','2','Sentinels','1','2-1','Team Heretics','Completed','Lower Round 3','Playoffs','Team Heretics vs Sentinels','Valorant Champions 2024','2024-08-23 06:45:00','Bo3','Team Heretics vs Sentinels','3','Patch 9.02','SEN ban Sunset; TH ban Lotus; SEN pick Haven; TH pick Icebox; SEN ban Bind; TH ban Ascent; Abyss remains'),
 ('Sat, August 24, 2024','378836','12:30 PM','LEVIATÁN','1','Team Heretics','3','1-3','Team Heretics','Completed','Lower Final','Playoffs','LEVIATÁN vs Team Heretics','Valorant Champions 2024','2024-08-24 03:00:00','Bo5','LEVIATÁN vs Team Heretics','4','Patch 9.02','LEV ban Bind; TH ban Ascent; LEV pick Icebox; TH pick Sunset; LEV pick Abyss; TH pick Lotus; Haven remains'),
-('Sun, August 25, 2024','378829','12:30 PM','EDward Gaming','3','Team Heretics','2','3-2','EDward Gaming','Completed','Grand Final','Playoffs','EDward Gaming vs Team Heretics','Valorant Champions 2024','2024-08-25 03:00:00','Bo5','EDward Gaming vs Team Heretics','5','Patch 9.02','EDG ban Ascent; EDG ban Icebox; EDG pick Haven; TH pick Sunset; EDG pick Lotus; TH pick Bind; Abyss remains');
+('Sun, August 25, 2024','378829','12:30 PM','EDward Gaming','3','Team Heretics','2','3-2','EDward Gaming','Completed','Grand Final','Playoffs','EDward Gaming vs Team Heretics','Valorant Champions 2024','2024-08-25 03:00:00','Bo5','EDward Gaming vs Team Heretics','5','Patch 9.02','EDG ban Ascent; EDG ban Icebox; EDG pick Haven; TH pick Sunset; EDG pick Lotus; TH pick Bind; Abyss remains')
+ON CONFLICT DO NOTHING;
 
 -- Tous les matchs appartiennent à l'event_id = 1 (Valorant Champions 2024)
 UPDATE matches SET event_id = 1;
@@ -252,7 +256,8 @@ INSERT INTO "detailed_matches_maps" ("match_id","map_name","map_order","score","
 ('378829','Sunset','2','13 - 4','EDward Gaming','45:11','Team Heretics'),
 ('378829','Lotus','3','13 - 9','EDward Gaming','55:30','EDward Gaming'),
 ('378829','Bind','4','11 - 13','Team Heretics','1:01:45','Team Heretics'),
-('378829','Abyss','5','13 - 9','EDward Gaming','51:55','Decider');
+('378829','Abyss','5','13 - 9','EDward Gaming','51:55','Decider')
+ON CONFLICT DO NOTHING;
 
 
 INSERT INTO "detailed_matches_player_stats" ("match_id","event_name","event_stage","match_date","team1","team2","score_overall","player_name","player_id","player_team","stat_type","agent","rating","acs","k","d","a","kd_diff","kast","adr","hs_percent","fk","fd","fk_fd_diff","map_name","map_winner") VALUES
@@ -2655,7 +2660,8 @@ INSERT INTO "detailed_matches_player_stats" ("match_id","event_name","event_stag
 ('378829','Valorant Champions 2024','Playoffs: 
                         Grand Final','2024-08-25 03:00:00','EDward Gaming','Team Heretics','3 - 2','MiniBoo','18350','Team Heretics','map','Jett','0.55','143','10','19','3','-9','50%','93','21%','1','4','-3','Abyss','EDward Gaming'),
 ('378829','Valorant Champions 2024','Playoffs: 
-                        Grand Final','2024-08-25 03:00:00','EDward Gaming','Team Heretics','3 - 2','Boo','1144','Team Heretics','map','Astra','0.46','131','10','18','5','-8','68%','78','22%','0','0','0','Abyss','EDward Gaming');
+                        Grand Final','2024-08-25 03:00:00','EDward Gaming','Team Heretics','3 - 2','Boo','1144','Team Heretics','map','Astra','0.46','131','10','18','5','-8','68%','78','22%','0','0','0','Abyss','EDward Gaming')
+ON CONFLICT DO NOTHING;
 
 
 INSERT INTO "economy_data" ("map","team","pistol_won","eco_won","semi_eco_won","semi_buy_won","full_buy_won","match_id") VALUES
@@ -2874,7 +2880,8 @@ INSERT INTO "economy_data" ("map","team","pistol_won","eco_won","semi_eco_won","
 ('Bind','EDG','0','4 (0)','1 (0)','5 (4)','14 (7)','378829'),
 ('Bind','TH','2','2 (2)','1 (1)','7 (4)','14 (6)','378829'),
 ('All Maps','EDG','2','2 (2)','0 (0)','8 (5)','12 (6)','378829'),
-('All Maps','TH','0','4 (0)','3 (1)','5 (3)','10 (5)','378829');
+('All Maps','TH','0','4 (0)','3 (1)','5 (3)','10 (5)','378829')
+ON CONFLICT DO NOTHING;
 
 -- player_id est NOT NULL mais absent des valeurs : on lève temporairement la contrainte
 ALTER TABLE performance_data ALTER COLUMN player_id DROP NOT NULL;
@@ -3739,7 +3746,8 @@ INSERT INTO "performance_data" ("match_id","map","player","team","agent","multi_
 ('378829','Abyss','RieNs','TH','Sova','1','1','0','0','0','0','0','0','0','51','1','0'),
 ('378829','Abyss','MiniBoo','TH','Jett','3','0','0','0','0','0','0','0','0','36','0','1'),
 ('378829','Abyss','Wo0t','TH','Gekko','3','0','0','0','0','1','0','0','0','55','5','0'),
-('378829','Abyss','benjyfishy','TH','Cypher','2','2','0','0','0','0','1','0','0','67','1','1');
+('378829','Abyss','benjyfishy','TH','Cypher','2','2','0','0','0','0','1','0','0','67','1','1')
+ON CONFLICT DO NOTHING;
 
 -- player_stats est maintenant peuplé : on peut résoudre les player_id dans performance_data par jointure sur le nom
 UPDATE performance_data SET player_id = ps.player_id FROM player_stats ps WHERE performance_data.player = ps.player;
