@@ -1,24 +1,20 @@
-// api/tests/matches.test.ts
+// api/tests/matches/get.test.ts
 
 import { vi, describe, it, expect, beforeEach } from 'vitest'
 import request from 'supertest'
 
-vi.mock('../src/client.js', () => ({
+vi.mock('../../src/client.js', () => ({
   prisma: {
     $queryRaw: vi.fn(),
     match: {
       findMany: vi.fn(),
       findUnique: vi.fn(),
-      create: vi.fn(),
-    },
-    user: {
-      findUnique: vi.fn(),
     },
   },
 }))
 
-import { app } from '../src/app.js'
-import { prisma } from '../src/client.js'
+import { app } from '../../src/app.js'
+import { prisma } from '../../src/client.js'
 
 const mockMatch1 = {
   match_id: 1,
@@ -66,15 +62,6 @@ const mockMatch2 = {
   patch: '8.01',
   pick_ban_info: null,
   event_id: 43,
-}
-
-const mockUser = {
-  user_id: 1,
-  username: 'admin',
-  email: 'admin@example.com',
-  password_hash: 'hash',
-  token: 'valid-token',
-  created_at: new Date(),
 }
 
 // ─── GET /api/matches ─────────────────────────────────────────────────────────
@@ -143,7 +130,7 @@ describe('GET /api/matches', () => {
     )
   })
 
-  it('retourne 400 si event_id n\'est pas un entier', async () => {
+  it("retourne 400 si event_id n'est pas un entier", async () => {
     const res = await request(app).get('/api/matches?event_id=abc')
     expect(res.status).toBe(400)
     expect(res.body).toHaveProperty('error')
@@ -171,71 +158,16 @@ describe('GET /api/matches/:id', () => {
     expect(res.body).toHaveProperty('playerStats')
   })
 
-  it('retourne 404 si le match n\'existe pas', async () => {
+  it("retourne 404 si le match n'existe pas", async () => {
     vi.mocked(prisma.match.findUnique).mockResolvedValueOnce(null)
     const res = await request(app).get('/api/matches/999')
     expect(res.status).toBe(404)
     expect(res.body).toHaveProperty('error')
   })
 
-  it('retourne 400 si l\'id n\'est pas un entier', async () => {
+  it("retourne 400 si l'id n'est pas un entier", async () => {
     const res = await request(app).get('/api/matches/abc')
     expect(res.status).toBe(400)
     expect(res.body).toHaveProperty('error')
-  })
-})
-
-// ─── POST /api/matches ────────────────────────────────────────────────────────
-
-describe('POST /api/matches', () => {
-  beforeEach(() => { vi.clearAllMocks() })
-
-  it('retourne 401 si aucun token n\'est fourni', async () => {
-    const res = await request(app)
-      .post('/api/matches')
-      .send({ match_id: 3, team1: 'SEN', team2: 'NRG', event_id: 42 })
-    expect(res.status).toBe(401)
-  })
-
-  it('retourne 400 si match_id est absent', async () => {
-    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
-    const res = await request(app)
-      .post('/api/matches')
-      .set('Authorization', 'Bearer valid-token')
-      .send({ team1: 'SEN', team2: 'NRG', event_id: 42 })
-    expect(res.status).toBe(400)
-    expect(res.body).toHaveProperty('error')
-  })
-
-  it('retourne 400 si team1/team2 est absent', async () => {
-    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
-    const res = await request(app)
-      .post('/api/matches')
-      .set('Authorization', 'Bearer valid-token')
-      .send({ match_id: 3, team2: 'NRG', event_id: 42 })
-    expect(res.status).toBe(400)
-    expect(res.body).toHaveProperty('error')
-  })
-
-  it('retourne 400 si event_id est absent', async () => {
-    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
-    const res = await request(app)
-      .post('/api/matches')
-      .set('Authorization', 'Bearer valid-token')
-      .send({ match_id: 3, team1: 'SEN', team2: 'NRG' })
-    expect(res.status).toBe(400)
-    expect(res.body).toHaveProperty('error')
-  })
-
-  it('retourne 201 avec le match créé si les données sont valides', async () => {
-    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
-    vi.mocked(prisma.match.create).mockResolvedValueOnce(mockMatch1)
-    const res = await request(app)
-      .post('/api/matches')
-      .set('Authorization', 'Bearer valid-token')
-      .send({ match_id: 1, team1: 'SEN', team2: 'NRG', event_id: 42 })
-    expect(res.status).toBe(201)
-    expect(res.body.match_id).toBe(1)
-    expect(res.body.team1).toBe('SEN')
   })
 })

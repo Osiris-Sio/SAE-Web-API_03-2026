@@ -16,6 +16,12 @@ export default defineConfig({
         'src/client.ts',       // wrapper Prisma – mocké dans les tests
         'src/prisma.config.ts', // config CLI Prisma uniquement
       ],
+      thresholds: {
+        statements: 90,
+        branches:   90,
+        functions:  90,
+        lines:      90,
+      },
 
     },
   },

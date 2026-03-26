@@ -67,6 +67,12 @@ describe('GET /api/events', () => {
     expect(res.status).toBe(200)
     expect(res.body).toEqual([])
   })
+
+  it('retourne 500 si la base de données est inaccessible', async () => {
+    vi.mocked(prisma.eventInfo.findMany).mockRejectedValueOnce(new Error('DB error'))
+    const res = await request(app).get('/api/events')
+    expect(res.status).toBe(500)
+  })
 })
 
 // ─── GET /api/events/:id ──────────────────────────────────────────────────────
@@ -139,5 +145,24 @@ describe('POST /api/events', () => {
     expect(res.status).toBe(201)
     expect(res.body.event_id).toBe(42)
     expect(res.body.title).toBe('VCT Americas 2024')
+  })
+
+  it('retourne 201 avec tous les champs optionnels fournis', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.eventInfo.create).mockResolvedValueOnce(mockEvent1)
+    const res = await request(app)
+      .post('/api/events')
+      .set('Authorization', 'Bearer valid-token')
+      .send({
+        event_id: 42,
+        title: 'VCT Americas 2024',
+        url: 'https://vlr.gg/event/42',
+        subtitle: 'Stage 1',
+        dates: 'Jan 20 – Mar 10, 2024',
+        prize_pool: '$500,000',
+        location: 'Los Angeles, USA',
+      })
+    expect(res.status).toBe(201)
+    expect(res.body.event_id).toBe(42)
   })
 })
