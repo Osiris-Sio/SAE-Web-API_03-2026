@@ -69,6 +69,11 @@ const mockMatch2 = {
 describe('GET /api/matches', () => {
   beforeEach(() => { vi.clearAllMocks() })
 
+  /**
+   * Test    : GET /api/matches — liste sans filtre
+   * Objectif: Vérifier que tous les matchs sont retournés quand aucun paramètre de filtrage n'est fourni
+   * Retourne: HTTP 200 — tableau de 2 matchs
+   */
   it('retourne 200 avec tous les matchs sans filtre', async () => {
     vi.mocked(prisma.match.findMany).mockResolvedValueOnce([mockMatch1, mockMatch2])
     const res = await request(app).get('/api/matches')
@@ -76,6 +81,11 @@ describe('GET /api/matches', () => {
     expect(res.body).toHaveLength(2)
   })
 
+  /**
+   * Test    : GET /api/matches — filtre par équipe via ?team=SEN
+   * Objectif: Vérifier que le paramètre team filtre les matchs où SEN joue (team1 ou team2), en mode insensible à la casse
+   * Retourne: HTTP 200 — tableau de 1 match, Prisma appelé avec OR [{ team1: contains SEN }, { team2: contains SEN }]
+   */
   it('filtre par équipe avec ?team=SEN', async () => {
     vi.mocked(prisma.match.findMany).mockResolvedValueOnce([mockMatch1])
     const res = await request(app).get('/api/matches?team=SEN')
@@ -93,6 +103,11 @@ describe('GET /api/matches', () => {
     )
   })
 
+  /**
+   * Test    : GET /api/matches — filtre par stage via ?stage=Regular
+   * Objectif: Vérifier que le paramètre stage filtre les matchs selon la phase de compétition, en mode insensible à la casse
+   * Retourne: HTTP 200 — Prisma appelé avec where.stage: { contains: 'Regular', mode: 'insensitive' }
+   */
   it('filtre par stage avec ?stage=Regular', async () => {
     vi.mocked(prisma.match.findMany).mockResolvedValueOnce([mockMatch1])
     const res = await request(app).get('/api/matches?stage=Regular')
@@ -106,6 +121,11 @@ describe('GET /api/matches', () => {
     )
   })
 
+  /**
+   * Test    : GET /api/matches — filtre par statut via ?status=Completed
+   * Objectif: Vérifier que le paramètre status filtre les matchs selon leur état, en mode insensible à la casse
+   * Retourne: HTTP 200 — Prisma appelé avec where.status: { contains: 'Completed', mode: 'insensitive' }
+   */
   it('filtre par status avec ?status=Completed', async () => {
     vi.mocked(prisma.match.findMany).mockResolvedValueOnce([mockMatch1, mockMatch2])
     const res = await request(app).get('/api/matches?status=Completed')
@@ -119,6 +139,11 @@ describe('GET /api/matches', () => {
     )
   })
 
+  /**
+   * Test    : GET /api/matches — filtre par événement via ?event_id=42
+   * Objectif: Vérifier que le paramètre event_id filtre exactement les matchs appartenant à cet événement
+   * Retourne: HTTP 200 — Prisma appelé avec where.event_id: 42
+   */
   it('filtre par event_id avec ?event_id=42', async () => {
     vi.mocked(prisma.match.findMany).mockResolvedValueOnce([mockMatch1])
     const res = await request(app).get('/api/matches?event_id=42')
@@ -130,6 +155,11 @@ describe('GET /api/matches', () => {
     )
   })
 
+  /**
+   * Test    : GET /api/matches — event_id non numérique
+   * Objectif: Vérifier que la validation retourne 400 si event_id n'est pas un entier valide
+   * Retourne: HTTP 400 — réponse avec propriété error
+   */
   it("retourne 400 si event_id n'est pas un entier", async () => {
     const res = await request(app).get('/api/matches?event_id=abc')
     expect(res.status).toBe(400)
@@ -142,6 +172,11 @@ describe('GET /api/matches', () => {
 describe('GET /api/matches/:id', () => {
   beforeEach(() => { vi.clearAllMocks() })
 
+  /**
+   * Test    : GET /api/matches/:id — match trouvé avec toutes ses relations
+   * Objectif: Vérifier que le match et ses relations (maps, playerStats, economy, performance) sont retournés
+   * Retourne: HTTP 200 — objet avec match_id=1, propriétés maps et playerStats
+   */
   it('retourne 200 avec le match et ses relations', async () => {
     const matchWithRelations = {
       ...mockMatch1,
@@ -158,6 +193,11 @@ describe('GET /api/matches/:id', () => {
     expect(res.body).toHaveProperty('playerStats')
   })
 
+  /**
+   * Test    : GET /api/matches/:id — match introuvable
+   * Objectif: Vérifier qu'un identifiant inconnu déclenche une erreur 404 avec message explicite
+   * Retourne: HTTP 404 — réponse avec propriété error
+   */
   it("retourne 404 si le match n'existe pas", async () => {
     vi.mocked(prisma.match.findUnique).mockResolvedValueOnce(null)
     const res = await request(app).get('/api/matches/999')
@@ -165,6 +205,11 @@ describe('GET /api/matches/:id', () => {
     expect(res.body).toHaveProperty('error')
   })
 
+  /**
+   * Test    : GET /api/matches/:id — identifiant non numérique
+   * Objectif: Vérifier que la validation de l'id retourne 400 si la valeur n'est pas un entier
+   * Retourne: HTTP 400 — réponse avec propriété error
+   */
   it("retourne 400 si l'id n'est pas un entier", async () => {
     const res = await request(app).get('/api/matches/abc')
     expect(res.status).toBe(400)

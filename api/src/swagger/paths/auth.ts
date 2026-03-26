@@ -1,8 +1,10 @@
 // api/src/swagger/paths/auth.ts
 
+// Références communes pour les réponses d'erreur
 const errorRef = { $ref: '#/components/schemas/Error' }
 const errorContent = { 'application/json': { schema: errorRef } }
 
+// Définition des chemins pour l'authentification
 export const authPaths = {
   '/auth/register': {
     post: {

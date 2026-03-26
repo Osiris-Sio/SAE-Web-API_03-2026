@@ -13,12 +13,16 @@ const router = Router()
  *
  * Donne les statistiques de pick rate et de performance d'un agent.
  * Utile pour prédire si une équipe a intérêt à jouer un agent donné.
- *
+ * 
+ * Paramètre :
+ *  name (string, obligatoire) : nom de l'agent (ex: "Jett")
+ * 
  * Logique :
- *  1. AgentStat (utilisation globale)
- *  2. Classement des joueurs qui ont joué cet agent (depuis player_stats)
- *  3. Rating moyen, ACS moyen des joueurs spécialisés sur cet agent
- *  4. Recommandation selon le pick rate
+ * 1. Récupérer les stats globales de l'agent (pick rate, win rate)
+ * 2. Récupérer les joueurs qui ont joué cet agent et leurs stats
+ * 3. Calculer la moyenne des performances des joueurs spécialisés sur cet agent
+ * 4. Donner une recommandation de pick basée sur le pick rate global et les performances des joueurs spécialisés
+ * 
  */
 router.get('/', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {

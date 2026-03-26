@@ -1,10 +1,12 @@
 // api/src/swagger/paths/events.ts
 
+// Références communes pour les réponses d'erreur et de succès
 const errorRef = { $ref: '#/components/schemas/Error' }
 const errorContent = { 'application/json': { schema: errorRef } }
 const eventContent = { 'application/json': { schema: { $ref: '#/components/schemas/EventInfo' } } }
 const bearer = [{ BearerAuth: [] }]
 
+// Définition des chemins pour les événements
 export const eventsPaths = {
   '/events': {
     get: {

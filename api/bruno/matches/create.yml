@@ -14,7 +14,6 @@ http:
     type: json
     data: |
       {
-        "match_id": 9999,
         "team1": "SEN",
         "team2": "NRG",
         "event_id": 1,

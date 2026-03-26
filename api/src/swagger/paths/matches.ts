@@ -1,10 +1,12 @@
 // api/src/swagger/paths/matches.ts
 
+// Références communes pour les réponses d'erreur et de succès
 const errorRef = { $ref: '#/components/schemas/Error' }
 const errorContent = { 'application/json': { schema: errorRef } }
 const matchContent = { 'application/json': { schema: { $ref: '#/components/schemas/Match' } } }
 const bearer = [{ BearerAuth: [] }]
 
+// Définition des chemins pour les matchs
 export const matchesPaths = {
   '/matches': {
     get: {

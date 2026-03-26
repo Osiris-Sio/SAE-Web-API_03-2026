@@ -61,6 +61,9 @@ router.get('/', async (req: Request, res: Response, next: NextFunction) => {
  * GET /api/matches/:id
  * Retourne un match complet avec ses relations :
  * maps, playerStats, economy, performance.
+ * 
+ * Paramètre :
+ * id (int, obligatoire) : identifiant du match
  */
 router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
   try {
@@ -90,14 +93,14 @@ router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
 })
 
 /**
- * POST /api/matches  🔒 (token requis)
- * Crée un nouveau match.
- * Body requis : match_id (Int), team1, team2, event_id (Int)
+ * POST /api/matches
+ * Crée un nouveau match (match_id auto-incrémenté).
+ * Body requis : team1, team2, event_id (Int)
+ * Body optionnel : date_matches, time_matches, score1, score2, score, winner, status, week, stage, match_title, event, date_overview, format, teams, maps_played, patch, pick_ban_info
  */
 router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const {
-      match_id,
       team1,
       team2,
       event_id,
@@ -120,9 +123,6 @@ router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunc
       pick_ban_info,
     } = req.body
 
-    if (match_id === undefined || match_id === null) {
-      throw new AppError(400, 'Le champ match_id est obligatoire')
-    }
     if (!team1 || !team2) {
       throw new AppError(400, 'Les champs team1 et team2 sont obligatoires')
     }
@@ -132,7 +132,6 @@ router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunc
 
     const newMatch = await prisma.match.create({
       data: {
-        match_id: Number(match_id),
         team1: String(team1),
         team2: String(team2),
         event_id: Number(event_id),

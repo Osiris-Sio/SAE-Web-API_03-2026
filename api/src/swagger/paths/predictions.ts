@@ -1,9 +1,11 @@
 // api/src/swagger/paths/predictions.ts
 
+// Références communes pour les réponses d'erreur et de succès
 const errorRef = { $ref: '#/components/schemas/Error' }
 const errorContent = { 'application/json': { schema: errorRef } }
 const bearer = [{ BearerAuth: [] }]
 
+// Définition des chemins pour les prédictions
 export const predictionsPaths = {
   '/predictions/matchup': {
     get: {

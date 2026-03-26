@@ -1,5 +1,9 @@
+// src/middleware/errorHandler.ts
+
+// Importations
 import type { Request, Response, NextFunction } from 'express'
 
+// Classe d'erreur personnalisée pour les erreurs
 export class AppError extends Error {
   constructor(public readonly statusCode: number, message: string) {
     super(message)
@@ -7,6 +11,7 @@ export class AppError extends Error {
   }
 }
 
+// Middleware de gestion des erreurs 
 export function errorHandler(
   err: unknown,
   _req: Request,

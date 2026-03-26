@@ -1,5 +1,6 @@
 // api/src/swagger/paths/health.ts
 
+// Définition des chemins pour la vérification de l'état de l'API
 export const healthPaths = {
   '/health': {
     get: {

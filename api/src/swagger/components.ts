@@ -1,6 +1,11 @@
 // api/src/swagger/components.ts
 // Schemas et security schemes réutilisables dans toute la spec
 
+/**
+ * Ce fichier centralise les définitions de composants pour éviter les redondances dans les différentes routes. 
+ * Les références à ces composants sont utilisées dans les fichiers de chemins (paths) 
+ * pour assurer la cohérence des réponses et des schémas à travers l'API.
+*/
 export const components = {
   securitySchemes: {
     BearerAuth: {

@@ -1,9 +1,12 @@
 // api/src/swagger/paths/agents.ts
 
+
+// Références communes pour les réponses d'erreur et de succès
 const errorRef = { $ref: '#/components/schemas/Error' }
 const errorContent = { 'application/json': { schema: errorRef } }
 const agentContent = { 'application/json': { schema: { $ref: '#/components/schemas/AgentStat' } } }
 
+// Définition des chemins pour les agents
 export const agentsPaths = {
   '/agents': {
     get: {

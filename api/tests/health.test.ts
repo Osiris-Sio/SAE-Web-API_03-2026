@@ -17,7 +17,11 @@ import { prisma } from '../src/client.js'
 
 // Tests pour la route de santé de l'API
 describe('GET /api/health', () => {
-  // Test de succès quand la base de données est accessible
+  /**
+   * Test    : GET /api/health — base de données accessible
+   * Objectif: Vérifier que l'API retourne un statut 'ok' quand $queryRaw réussit
+   * Retourne: HTTP 200 — { status: 'ok', api: 'up', database: 'up' }
+   */
   it('retourne 200 quand la DB est accessible', async () => {
     vi.mocked(prisma.$queryRaw).mockResolvedValueOnce([{ '?column?': 1 }])
 
@@ -27,7 +31,11 @@ describe('GET /api/health', () => {
     expect(res.body).toMatchObject({ status: 'ok', api: 'up', database: 'up' })
   })
   
-  // Test d'erreur quand la base de données est inaccessible
+  /**
+   * Test    : GET /api/health — base de données inaccessible
+   * Objectif: Vérifier que l'API retourne un statut 'error' quand $queryRaw échoue (connexion refusée)
+   * Retourne: HTTP 503 — { status: 'error', api: 'up', database: 'down' }
+   */
   it('retourne 503 quand la DB est inaccessible', async () => {
     vi.mocked(prisma.$queryRaw).mockRejectedValueOnce(new Error('Connection refused'))
 

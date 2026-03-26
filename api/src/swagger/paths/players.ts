@@ -1,9 +1,11 @@
 // api/src/swagger/paths/players.ts
 
+// Références communes pour les réponses d'erreur et de succès
 const errorRef = { $ref: '#/components/schemas/Error' }
 const errorContent = { 'application/json': { schema: errorRef } }
 const playerContent = { 'application/json': { schema: { $ref: '#/components/schemas/PlayerStat' } } }
 
+// Définition des chemins pour les joueurs
 export const playersPaths = {
   '/players': {
     get: {

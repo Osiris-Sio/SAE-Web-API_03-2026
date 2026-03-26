@@ -25,9 +25,8 @@ model MapStat {
   @@map("maps_stats")
 }
 
-// event_id est fourni manuellement (pas auto-incrémenté), comme dans le SQL
 model EventInfo {
-  event_id   Int     @id
+  event_id   Int     @id @default(autoincrement())
   url        String?
   title      String  @db.VarChar(200)
   subtitle   String? @db.VarChar(200)
@@ -41,7 +40,7 @@ model EventInfo {
 }
 
 model PlayerStat {
-  player_id    Int      @id
+  player_id    Int      @id @default(autoincrement())
   player       String   @db.VarChar(100)
   player_name  String?  @db.VarChar(100)
   team         String?  @db.VarChar(100)
@@ -75,9 +74,9 @@ model PlayerStat {
 
 // ─── Matchs ───────────────────────────────────────────────────────────────────
 
-// Table unique (pas de DetailedMatchOverview séparée), avec FK event_id obligatoire
+// Table unique, avec FK event_id obligatoire
 model Match {
-  match_id      Int       @id
+  match_id      Int       @id @default(autoincrement())
   date_matches  String?   @db.VarChar(100)
   time_matches  String?   @db.VarChar(50)
   team1         String    @db.VarChar(100)
@@ -205,14 +204,13 @@ model PerformanceData {
 
 // ─── Authentification ─────────────────────────────────────────────────────────
 
-// user_id au lieu de id, password_hash au lieu de password (conforme SQL)
-// token conservé car nécessaire au système Bearer de l'API
 model User {
   user_id       Int      @id @default(autoincrement())
   username      String   @unique @db.VarChar(50)
   email         String   @unique @db.VarChar(100)
   password_hash String
   token         String?  @unique
+  is_admin      Boolean  @default(false)
   created_at    DateTime @default(now())
 
   @@map("users")

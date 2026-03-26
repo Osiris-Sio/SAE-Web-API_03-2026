@@ -1,14 +1,18 @@
 // api/src/routes/predictions/index.ts
 
+// Importations
 import { Router } from 'express'
-import matchupRouter from './matchup.js'
-import playerRouter from './player.js'
 import agentRouter from './agent.js'
 
 const router = Router()
 
-router.use('/matchup', matchupRouter)
-router.use('/player',  playerRouter)
-router.use('/agent',   agentRouter)
+// Route principale : /api/predictions
+/**
+ * Ce routeur regroupe les endpoints liés aux prédictions.
+ * 
+ * Endpoints :
+ *  - GET /api/predictions/agent?name=A : donne les statistiques d'un agent pour prédire son intérêt dans une composition
+ */
+router.use('/agent', agentRouter)
 
 export default router

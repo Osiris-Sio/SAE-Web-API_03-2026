@@ -1,9 +1,11 @@
 // api/src/swagger/paths/maps.ts
 
+// Références communes pour les réponses d'erreur et de succès
 const errorRef = { $ref: '#/components/schemas/Error' }
 const errorContent = { 'application/json': { schema: errorRef } }
 const mapContent = { 'application/json': { schema: { $ref: '#/components/schemas/MapStat' } } }
 
+// Définition des chemins pour les maps
 export const mapsPaths = {
   '/maps': {
     get: {

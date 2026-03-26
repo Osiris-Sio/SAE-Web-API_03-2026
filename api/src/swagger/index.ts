@@ -1,5 +1,6 @@
 // api/src/swagger/index.ts
 
+// Importation des composants et des chemins
 import { components }      from './components.js'
 import { healthPaths }     from './paths/health.js'
 import { authPaths }       from './paths/auth.js'
@@ -10,6 +11,7 @@ import { matchesPaths }    from './paths/matches.js'
 import { eventsPaths }     from './paths/events.js'
 import { predictionsPaths } from './paths/predictions.js'
 
+// Construction de la spécification Swagger complète
 export const swaggerSpec = {
   openapi: '3.0.0',
   info: {
