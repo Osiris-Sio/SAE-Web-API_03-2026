@@ -21,10 +21,12 @@ function hashPassword(password: string): string {
  */
 router.post('/register', async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const { username, email, password } = req.body
+    const { username, email, password, is_admin } = req.body
     if (!username || !email || !password) {
       throw new AppError(400, 'Les champs username, email et password sont obligatoires')
     }
+
+    const isAdmin = typeof is_admin === 'boolean' ? is_admin : false
 
     const existing = await prisma.user.findFirst({
       where: { OR: [{ email }, { username }] },
@@ -35,10 +37,10 @@ router.post('/register', async (req: Request, res: Response, next: NextFunction)
 
     const token = randomUUID()
     await prisma.user.create({
-      data: { username, email, password_hash: hashPassword(password), token },
+      data: { username, email, password_hash: hashPassword(password), token, is_admin: isAdmin },
     })
 
-    res.status(201).json({ message: 'Compte créé avec succès, bienvenue !', token, username, email, is_admin: false })
+    res.status(201).json({ message: 'Compte créé avec succès, bienvenue !', token, username, email, is_admin: isAdmin })
   } catch (err) {
     next(err)
   }

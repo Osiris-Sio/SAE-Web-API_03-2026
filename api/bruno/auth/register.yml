@@ -12,7 +12,8 @@ http:
       {
         "email": "test@example.com",
         "username": "Test",
-        "password": "password123"
+        "password": "password123",
+        "is_admin": false
       }
   auth: inherit
 

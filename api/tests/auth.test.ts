@@ -75,6 +75,24 @@ describe('POST /api/auth/register', () => {
     expect(typeof res.body.token).toBe('string')
     expect(res.body.is_admin).toBe(false)
   })
+
+  /**
+   * Test    : POST /api/auth/register — inscription avec is_admin à true
+   * Objectif: Vérifier que le champ is_admin optionnel est bien pris en compte lors de la création du compte
+   * Retourne: HTTP 201 — objet avec is_admin true
+   */
+  it('retourne 201 avec is_admin true si fourni', async () => {
+    vi.mocked(prisma.user.findFirst).mockResolvedValueOnce(null)
+    vi.mocked(prisma.user.create).mockResolvedValueOnce({
+      user_id: 2, username: 'admin', email: 'admin@example.com',
+      password_hash: hash('secret'), token: 'admin-token', is_admin: true, created_at: new Date(),
+    })
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ username: 'admin', email: 'admin@example.com', password: 'secret', is_admin: true })
+    expect(res.status).toBe(201)
+    expect(res.body.is_admin).toBe(true)
+  })
 })
 
 // ─── POST /api/auth/login ─────────────────────────────────────────────────────
