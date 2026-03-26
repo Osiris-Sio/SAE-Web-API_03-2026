@@ -84,4 +84,86 @@ router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunc
   }
 })
 
+/**
+ * PUT /api/agents/:name
+ * Remplace totalement les données d'un agent.
+ * Body requis : total_utilization
+ * Body optionnel : map_utilizations (si absent → null)
+ */
+router.put('/:name', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const agent = await prisma.agentStat.findFirst({
+      where: { agent_name: { equals: req.params.name, mode: 'insensitive' } },
+    })
+    if (!agent) {
+      throw new AppError(404, `Aucun agent nommé "${req.params.name}" n'a été trouvé`)
+    }
+
+    const { total_utilization, map_utilizations } = req.body
+    if (total_utilization === undefined || total_utilization === null) {
+      throw new AppError(400, 'Le champ total_utilization est obligatoire')
+    }
+
+    const updated = await prisma.agentStat.update({
+      where: { agent_name: agent.agent_name },
+      data: {
+        total_utilization: Number(total_utilization),
+        map_utilizations: map_utilizations !== undefined ? String(map_utilizations) : null,
+      },
+    })
+    res.status(200).json({ message: 'Agent mis à jour avec succès', ...updated })
+  } catch (err) {
+    next(err)
+  }
+})
+
+/**
+ * PATCH /api/agents/:name
+ * Met à jour partiellement les données d'un agent.
+ * Body optionnel : total_utilization, map_utilizations
+ */
+router.patch('/:name', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const agent = await prisma.agentStat.findFirst({
+      where: { agent_name: { equals: req.params.name, mode: 'insensitive' } },
+    })
+    if (!agent) {
+      throw new AppError(404, `Aucun agent nommé "${req.params.name}" n'a été trouvé`)
+    }
+
+    const { total_utilization, map_utilizations } = req.body
+    const data: Record<string, unknown> = {}
+    if (total_utilization !== undefined) data.total_utilization = Number(total_utilization)
+    if (map_utilizations !== undefined) data.map_utilizations = String(map_utilizations)
+
+    const updated = await prisma.agentStat.update({
+      where: { agent_name: agent.agent_name },
+      data,
+    })
+    res.status(200).json({ message: 'Agent mis à jour partiellement', ...updated })
+  } catch (err) {
+    next(err)
+  }
+})
+
+/**
+ * DELETE /api/agents/:name
+ * Supprime un agent.
+ */
+router.delete('/:name', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const agent = await prisma.agentStat.findFirst({
+      where: { agent_name: { equals: req.params.name, mode: 'insensitive' } },
+    })
+    if (!agent) {
+      throw new AppError(404, `Aucun agent nommé "${req.params.name}" n'a été trouvé`)
+    }
+
+    await prisma.agentStat.delete({ where: { agent_name: agent.agent_name } })
+    res.status(200).json({ message: `Agent "${agent.agent_name}" supprimé avec succès` })
+  } catch (err) {
+    next(err)
+  }
+})
+
 export default router

@@ -168,4 +168,154 @@ router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunc
   }
 })
 
+/**
+ * PUT /api/matches/:id
+ * Remplace totalement les données d'un match.
+ * Body requis : team1, team2, event_id
+ * Body optionnel : tous les autres champs (absents → null)
+ */
+router.put('/:id', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const id = parseInt(req.params.id, 10)
+    if (isNaN(id)) {
+      throw new AppError(400, 'L\'identifiant du match doit être un entier valide')
+    }
+    const existing = await prisma.match.findUnique({ where: { match_id: id } })
+    if (!existing) {
+      throw new AppError(404, 'Aucun match trouvé avec cet identifiant')
+    }
+
+    const {
+      team1, team2, event_id,
+      date_matches, time_matches, score1, score2, score, winner,
+      status, week, stage, match_title, event, date_overview,
+      format, teams, maps_played, patch, pick_ban_info,
+    } = req.body
+
+    if (!team1 || !team2) {
+      throw new AppError(400, 'Les champs team1 et team2 sont obligatoires')
+    }
+    if (event_id === undefined || event_id === null) {
+      throw new AppError(400, 'Le champ event_id est obligatoire')
+    }
+
+    const updated = await prisma.match.update({
+      where: { match_id: id },
+      data: {
+        team1: String(team1),
+        team2: String(team2),
+        event_id: Number(event_id),
+        date_matches: date_matches !== undefined ? String(date_matches) : null,
+        time_matches: time_matches !== undefined ? String(time_matches) : null,
+        score1: score1 !== undefined ? Number(score1) : 0,
+        score2: score2 !== undefined ? Number(score2) : 0,
+        score: score !== undefined ? String(score) : null,
+        winner: winner !== undefined ? String(winner) : null,
+        status: status !== undefined ? String(status) : 'Completed',
+        week: week !== undefined ? String(week) : null,
+        stage: stage !== undefined ? String(stage) : null,
+        match_title: match_title !== undefined ? String(match_title) : null,
+        event: event !== undefined ? String(event) : null,
+        date_overview: date_overview !== undefined ? new Date(date_overview) : null,
+        format: format !== undefined ? String(format) : null,
+        teams: teams !== undefined ? String(teams) : null,
+        maps_played: maps_played !== undefined ? Number(maps_played) : null,
+        patch: patch !== undefined ? String(patch) : null,
+        pick_ban_info: pick_ban_info !== undefined ? String(pick_ban_info) : null,
+      },
+    })
+    res.status(200).json({ message: 'Match mis à jour avec succès', ...updated })
+  } catch (err: unknown) {
+    if (
+      typeof err === 'object' && err !== null &&
+      'code' in err && (err as { code: string }).code === 'P2003'
+    ) {
+      next(new AppError(400, 'L\'event_id fourni ne correspond à aucun événement existant'))
+    } else {
+      next(err)
+    }
+  }
+})
+
+/**
+ * PATCH /api/matches/:id
+ * Met à jour partiellement les données d'un match.
+ * Body optionnel : n'importe quel sous-ensemble de champs
+ */
+router.patch('/:id', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const id = parseInt(req.params.id, 10)
+    if (isNaN(id)) {
+      throw new AppError(400, 'L\'identifiant du match doit être un entier valide')
+    }
+    const existing = await prisma.match.findUnique({ where: { match_id: id } })
+    if (!existing) {
+      throw new AppError(404, 'Aucun match trouvé avec cet identifiant')
+    }
+
+    const {
+      team1, team2, event_id,
+      date_matches, time_matches, score1, score2, score, winner,
+      status, week, stage, match_title, event, date_overview,
+      format, teams, maps_played, patch, pick_ban_info,
+    } = req.body
+
+    const data: Record<string, unknown> = {}
+    if (team1 !== undefined) data.team1 = String(team1)
+    if (team2 !== undefined) data.team2 = String(team2)
+    if (event_id !== undefined) data.event_id = Number(event_id)
+    if (date_matches !== undefined) data.date_matches = String(date_matches)
+    if (time_matches !== undefined) data.time_matches = String(time_matches)
+    if (score1 !== undefined) data.score1 = Number(score1)
+    if (score2 !== undefined) data.score2 = Number(score2)
+    if (score !== undefined) data.score = String(score)
+    if (winner !== undefined) data.winner = String(winner)
+    if (status !== undefined) data.status = String(status)
+    if (week !== undefined) data.week = String(week)
+    if (stage !== undefined) data.stage = String(stage)
+    if (match_title !== undefined) data.match_title = String(match_title)
+    if (event !== undefined) data.event = String(event)
+    if (date_overview !== undefined) data.date_overview = new Date(date_overview)
+    if (format !== undefined) data.format = String(format)
+    if (teams !== undefined) data.teams = String(teams)
+    if (maps_played !== undefined) data.maps_played = Number(maps_played)
+    if (patch !== undefined) data.patch = String(patch)
+    if (pick_ban_info !== undefined) data.pick_ban_info = String(pick_ban_info)
+
+    const updated = await prisma.match.update({ where: { match_id: id }, data })
+    res.status(200).json({ message: 'Match mis à jour partiellement', ...updated })
+  } catch (err: unknown) {
+    if (
+      typeof err === 'object' && err !== null &&
+      'code' in err && (err as { code: string }).code === 'P2003'
+    ) {
+      next(new AppError(400, 'L\'event_id fourni ne correspond à aucun événement existant'))
+    } else {
+      next(err)
+    }
+  }
+})
+
+/**
+ * DELETE /api/matches/:id
+ * Supprime un match et toutes ses données associées (cascade).
+ */
+router.delete('/:id', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const id = parseInt(req.params.id, 10)
+    if (isNaN(id)) {
+      throw new AppError(400, 'L\'identifiant du match doit être un entier valide')
+    }
+    const existing = await prisma.match.findUnique({ where: { match_id: id } })
+    if (!existing) {
+      throw new AppError(404, 'Aucun match trouvé avec cet identifiant')
+    }
+
+    await prisma.match.delete({ where: { match_id: id } })
+    res.status(200).json({ message: `Match ${id} supprimé avec succès` })
+  } catch (err) {
+    next(err)
+  }
+})
+
 export default router

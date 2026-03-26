@@ -81,4 +81,84 @@ router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunc
   }
 })
 
+/**
+ * PUT /api/maps/:name
+ * Remplace totalement les données d'une map.
+ * Body optionnel : times_played, attack_win_percent, defense_win_percent (champs absents → null/0)
+ */
+router.put('/:name', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const map = await prisma.mapStat.findFirst({
+      where: { map_name: { equals: req.params.name, mode: 'insensitive' } },
+    })
+    if (!map) {
+      throw new AppError(404, `Aucune map nommée "${req.params.name}" n'a été trouvée`)
+    }
+
+    const { times_played, attack_win_percent, defense_win_percent } = req.body
+
+    const updated = await prisma.mapStat.update({
+      where: { map_name: map.map_name },
+      data: {
+        times_played: times_played !== undefined ? Number(times_played) : 0,
+        attack_win_percent: attack_win_percent !== undefined ? String(attack_win_percent) : null,
+        defense_win_percent: defense_win_percent !== undefined ? String(defense_win_percent) : null,
+      },
+    })
+    res.status(200).json({ message: 'Map mise à jour avec succès', ...updated })
+  } catch (err) {
+    next(err)
+  }
+})
+
+/**
+ * PATCH /api/maps/:name
+ * Met à jour partiellement les données d'une map.
+ * Body optionnel : times_played, attack_win_percent, defense_win_percent
+ */
+router.patch('/:name', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const map = await prisma.mapStat.findFirst({
+      where: { map_name: { equals: req.params.name, mode: 'insensitive' } },
+    })
+    if (!map) {
+      throw new AppError(404, `Aucune map nommée "${req.params.name}" n'a été trouvée`)
+    }
+
+    const { times_played, attack_win_percent, defense_win_percent } = req.body
+    const data: Record<string, unknown> = {}
+    if (times_played !== undefined) data.times_played = Number(times_played)
+    if (attack_win_percent !== undefined) data.attack_win_percent = String(attack_win_percent)
+    if (defense_win_percent !== undefined) data.defense_win_percent = String(defense_win_percent)
+
+    const updated = await prisma.mapStat.update({
+      where: { map_name: map.map_name },
+      data,
+    })
+    res.status(200).json({ message: 'Map mise à jour partiellement', ...updated })
+  } catch (err) {
+    next(err)
+  }
+})
+
+/**
+ * DELETE /api/maps/:name
+ * Supprime une map.
+ */
+router.delete('/:name', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const map = await prisma.mapStat.findFirst({
+      where: { map_name: { equals: req.params.name, mode: 'insensitive' } },
+    })
+    if (!map) {
+      throw new AppError(404, `Aucune map nommée "${req.params.name}" n'a été trouvée`)
+    }
+
+    await prisma.mapStat.delete({ where: { map_name: map.map_name } })
+    res.status(200).json({ message: `Map "${map.map_name}" supprimée avec succès` })
+  } catch (err) {
+    next(err)
+  }
+})
+
 export default router

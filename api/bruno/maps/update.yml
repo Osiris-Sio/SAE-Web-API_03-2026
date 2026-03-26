@@ -1,0 +1,27 @@
+info:
+  name: Modifier une map (PUT)
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{Urlapi}}/maps/Ascent"
+  headers:
+    - name: Authorization
+      value: "Bearer {{token}}"
+      enabled: true
+  body:
+    type: json
+    data: |
+      {
+        "times_played": 10,
+        "attack_win_percent": "52%",
+        "defense_win_percent": "48%"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

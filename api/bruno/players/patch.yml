@@ -1,0 +1,26 @@
+info:
+  name: Modifier partiellement un joueur (PATCH)
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{Urlapi}}/players/9"
+  headers:
+    - name: Authorization
+      value: "Bearer {{token}}"
+      enabled: true
+  body:
+    type: json
+    data: |
+      {
+        "rating": 1.15,
+        "team": "SEN"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
