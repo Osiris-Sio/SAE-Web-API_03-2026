@@ -53,7 +53,9 @@ const mockUser = {
 // ─── GET /api/events ──────────────────────────────────────────────────────────
 
 describe('GET /api/events', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : GET /api/events — liste de tous les événements
@@ -72,7 +74,7 @@ describe('GET /api/events', () => {
    * Objectif: Vérifier que l'API gère proprement une collection vide sans provoquer d'erreur
    * Retourne: HTTP 200 — tableau vide []
    */
-  it('retourne un tableau vide si aucun événement n\'existe', async () => {
+  it("retourne un tableau vide si aucun événement n'existe", async () => {
     vi.mocked(prisma.eventInfo.findMany).mockResolvedValueOnce([])
     const res = await request(app).get('/api/events')
     expect(res.status).toBe(200)
@@ -94,14 +96,16 @@ describe('GET /api/events', () => {
 // ─── GET /api/events/:id ──────────────────────────────────────────────────────
 
 describe('GET /api/events/:id', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : GET /api/events/:id — événement trouvé avec ses matchs
    * Objectif: Vérifier que l'événement et la liste de ses matchs associés sont retournés
    * Retourne: HTTP 200 — objet avec event_id=42 et propriété matches
    */
-  it('retourne 200 avec l\'événement et ses matchs associés', async () => {
+  it("retourne 200 avec l'événement et ses matchs associés", async () => {
     const eventWithMatches = { ...mockEvent1, matches: [] }
     vi.mocked(prisma.eventInfo.findUnique).mockResolvedValueOnce(eventWithMatches)
     const res = await request(app).get('/api/events/42')
@@ -115,7 +119,7 @@ describe('GET /api/events/:id', () => {
    * Objectif: Vérifier qu'un identifiant inconnu déclenche une erreur 404 avec message explicite
    * Retourne: HTTP 404 — réponse avec propriété error
    */
-  it('retourne 404 si l\'événement n\'existe pas', async () => {
+  it("retourne 404 si l'événement n'existe pas", async () => {
     vi.mocked(prisma.eventInfo.findUnique).mockResolvedValueOnce(null)
     const res = await request(app).get('/api/events/999')
     expect(res.status).toBe(404)
@@ -127,7 +131,7 @@ describe('GET /api/events/:id', () => {
    * Objectif: Vérifier que la validation de l'id retourne 400 si la valeur n'est pas un entier
    * Retourne: HTTP 400 — réponse avec propriété error
    */
-  it('retourne 400 si l\'id n\'est pas un entier', async () => {
+  it("retourne 400 si l'id n'est pas un entier", async () => {
     const res = await request(app).get('/api/events/abc')
     expect(res.status).toBe(400)
     expect(res.body).toHaveProperty('error')
@@ -137,17 +141,17 @@ describe('GET /api/events/:id', () => {
 // ─── POST /api/events ─────────────────────────────────────────────────────────
 
 describe('POST /api/events', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : POST /api/events — requête non authentifiée
    * Objectif: Vérifier que le middleware requireAuth bloque toute création sans header Authorization
    * Retourne: HTTP 401
    */
-  it('retourne 401 si aucun token n\'est fourni', async () => {
-    const res = await request(app)
-      .post('/api/events')
-      .send({ title: 'VCT Masters' })
+  it("retourne 401 si aucun token n'est fourni", async () => {
+    const res = await request(app).post('/api/events').send({ title: 'VCT Masters' })
     expect(res.status).toBe(401)
   })
 
@@ -171,7 +175,7 @@ describe('POST /api/events', () => {
    * Objectif: Vérifier que la création d'événement fonctionne avec le seul champ requis (title)
    * Retourne: HTTP 201 — objet avec event_id=42 et title='VCT Americas 2024'
    */
-  it('retourne 201 avec l\'événement créé si les données sont valides', async () => {
+  it("retourne 201 avec l'événement créé si les données sont valides", async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
     vi.mocked(prisma.eventInfo.create).mockResolvedValueOnce(mockEvent1)
     const res = await request(app)

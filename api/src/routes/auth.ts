@@ -32,7 +32,7 @@ router.post('/register', async (req: Request, res: Response, next: NextFunction)
       where: { OR: [{ email }, { username }] },
     })
     if (existing) {
-      throw new AppError(409, 'Ce nom d\'utilisateur ou cette adresse email est déjà utilisé(e)')
+      throw new AppError(409, "Ce nom d'utilisateur ou cette adresse email est déjà utilisé(e)")
     }
 
     const token = randomUUID()
@@ -40,7 +40,15 @@ router.post('/register', async (req: Request, res: Response, next: NextFunction)
       data: { username, email, password_hash: hashPassword(password), token, is_admin: isAdmin },
     })
 
-    res.status(201).json({ message: 'Compte créé avec succès, bienvenue !', token, username, email, is_admin: isAdmin })
+    res
+      .status(201)
+      .json({
+        message: 'Compte créé avec succès, bienvenue !',
+        token,
+        username,
+        email,
+        is_admin: isAdmin,
+      })
   } catch (err) {
     next(err)
   }
@@ -53,7 +61,7 @@ router.post('/register', async (req: Request, res: Response, next: NextFunction)
  * Body params :
  *   email: string (obligatoire)
  *   password: string (obligatoire)
- */ 
+ */
 router.post('/login', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { email, password } = req.body
@@ -75,7 +83,15 @@ router.post('/login', async (req: Request, res: Response, next: NextFunction) =>
       })
     }
 
-    res.status(200).json({ message: 'Connexion réussie', token, username: user.username, email: user.email, is_admin: user.is_admin })
+    res
+      .status(200)
+      .json({
+        message: 'Connexion réussie',
+        token,
+        username: user.username,
+        email: user.email,
+        is_admin: user.is_admin,
+      })
   } catch (err) {
     next(err)
   }

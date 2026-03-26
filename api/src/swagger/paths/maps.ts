@@ -13,7 +13,8 @@ export const mapsPaths = {
       summary: 'Liste toutes les maps',
       parameters: [
         {
-          name: 'sort', in: 'query',
+          name: 'sort',
+          in: 'query',
           schema: { type: 'string', enum: ['asc', 'desc'] },
           description: 'Ordre de tri par nombre de parties jouées',
         },
@@ -21,7 +22,11 @@ export const mapsPaths = {
       responses: {
         200: {
           description: 'Liste des maps',
-          content: { 'application/json': { schema: { type: 'array', items: { $ref: '#/components/schemas/MapStat' } } } },
+          content: {
+            'application/json': {
+              schema: { type: 'array', items: { $ref: '#/components/schemas/MapStat' } },
+            },
+          },
         },
       },
     },

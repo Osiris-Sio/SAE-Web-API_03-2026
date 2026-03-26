@@ -26,7 +26,9 @@ function hash(password: string) {
 // ─── POST /api/auth/register ──────────────────────────────────────────────────
 
 describe('POST /api/auth/register', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : POST /api/auth/register — champ obligatoire manquant
@@ -34,7 +36,9 @@ describe('POST /api/auth/register', () => {
    * Retourne: HTTP 400 — { error: 'Les champs username, email et password sont obligatoires' }
    */
   it('retourne 400 si un champ est manquant', async () => {
-    const res = await request(app).post('/api/auth/register').send({ email: 'a@b.com', password: 'secret' })
+    const res = await request(app)
+      .post('/api/auth/register')
+      .send({ email: 'a@b.com', password: 'secret' })
     expect(res.status).toBe(400)
     expect(res.body).toEqual({ error: 'Les champs username, email et password sont obligatoires' })
   })
@@ -46,14 +50,21 @@ describe('POST /api/auth/register', () => {
    */
   it('retourne 409 si le username/email est déjà utilisé', async () => {
     vi.mocked(prisma.user.findFirst).mockResolvedValueOnce({
-      user_id: 1, username: 'alice', email: 'alice@example.com',
-      password_hash: hash('secret'), token: 'tok', is_admin: false, created_at: new Date(),
+      user_id: 1,
+      username: 'alice',
+      email: 'alice@example.com',
+      password_hash: hash('secret'),
+      token: 'tok',
+      is_admin: false,
+      created_at: new Date(),
     })
     const res = await request(app)
       .post('/api/auth/register')
       .send({ username: 'alice', email: 'alice@example.com', password: 'secret' })
     expect(res.status).toBe(409)
-    expect(res.body).toEqual({ error: 'Ce nom d\'utilisateur ou cette adresse email est déjà utilisé(e)' })
+    expect(res.body).toEqual({
+      error: "Ce nom d'utilisateur ou cette adresse email est déjà utilisé(e)",
+    })
   })
 
   /**
@@ -64,8 +75,13 @@ describe('POST /api/auth/register', () => {
   it('retourne 201 avec un token si les données sont valides', async () => {
     vi.mocked(prisma.user.findFirst).mockResolvedValueOnce(null)
     vi.mocked(prisma.user.create).mockResolvedValueOnce({
-      user_id: 1, username: 'bob', email: 'bob@example.com',
-      password_hash: hash('secret'), token: 'generated-token', is_admin: false, created_at: new Date(),
+      user_id: 1,
+      username: 'bob',
+      email: 'bob@example.com',
+      password_hash: hash('secret'),
+      token: 'generated-token',
+      is_admin: false,
+      created_at: new Date(),
     })
     const res = await request(app)
       .post('/api/auth/register')
@@ -84,8 +100,13 @@ describe('POST /api/auth/register', () => {
   it('retourne 201 avec is_admin true si fourni', async () => {
     vi.mocked(prisma.user.findFirst).mockResolvedValueOnce(null)
     vi.mocked(prisma.user.create).mockResolvedValueOnce({
-      user_id: 2, username: 'admin', email: 'admin@example.com',
-      password_hash: hash('secret'), token: 'admin-token', is_admin: true, created_at: new Date(),
+      user_id: 2,
+      username: 'admin',
+      email: 'admin@example.com',
+      password_hash: hash('secret'),
+      token: 'admin-token',
+      is_admin: true,
+      created_at: new Date(),
     })
     const res = await request(app)
       .post('/api/auth/register')
@@ -98,7 +119,9 @@ describe('POST /api/auth/register', () => {
 // ─── POST /api/auth/login ─────────────────────────────────────────────────────
 
 describe('POST /api/auth/login', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : POST /api/auth/login — champ obligatoire manquant
@@ -116,7 +139,7 @@ describe('POST /api/auth/login', () => {
    * Objectif: Vérifier que la connexion est refusée quand aucun compte ne correspond à l'email fourni
    * Retourne: HTTP 401 — { error: 'Email ou mot de passe incorrect' }
    */
-  it('retourne 401 si l\'email est inconnu', async () => {
+  it("retourne 401 si l'email est inconnu", async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(null)
     const res = await request(app)
       .post('/api/auth/login')
@@ -132,8 +155,13 @@ describe('POST /api/auth/login', () => {
    */
   it('retourne 401 si le mot de passe est incorrect', async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce({
-      user_id: 1, username: 'alice', email: 'alice@example.com',
-      password_hash: hash('correct'), token: 'tok', is_admin: false, created_at: new Date(),
+      user_id: 1,
+      username: 'alice',
+      email: 'alice@example.com',
+      password_hash: hash('correct'),
+      token: 'tok',
+      is_admin: false,
+      created_at: new Date(),
     })
     const res = await request(app)
       .post('/api/auth/login')
@@ -149,8 +177,13 @@ describe('POST /api/auth/login', () => {
    */
   it('retourne 200 avec le token si les credentials sont valides', async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce({
-      user_id: 1, username: 'alice', email: 'alice@example.com',
-      password_hash: hash('secret'), token: 'my-bearer-token', is_admin: false, created_at: new Date(),
+      user_id: 1,
+      username: 'alice',
+      email: 'alice@example.com',
+      password_hash: hash('secret'),
+      token: 'my-bearer-token',
+      is_admin: false,
+      created_at: new Date(),
     })
     const res = await request(app)
       .post('/api/auth/login')

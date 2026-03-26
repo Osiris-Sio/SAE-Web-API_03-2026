@@ -19,7 +19,7 @@ export const authPaths = {
               required: ['username', 'email', 'password'],
               properties: {
                 username: { type: 'string', example: 'TenZ' },
-                email:    { type: 'string', format: 'email', example: 'tenz@sen.gg' },
+                email: { type: 'string', format: 'email', example: 'tenz@sen.gg' },
                 password: { type: 'string', example: 'motdepasse123' },
               },
             },
@@ -34,10 +34,10 @@ export const authPaths = {
               schema: {
                 type: 'object',
                 properties: {
-                  message:  { type: 'string', example: 'Compte créé avec succès, bienvenue !' },
-                  token:    { type: 'string', example: 'uuid-token' },
+                  message: { type: 'string', example: 'Compte créé avec succès, bienvenue !' },
+                  token: { type: 'string', example: 'uuid-token' },
                   username: { type: 'string', example: 'TenZ' },
-                  email:    { type: 'string', example: 'tenz@sen.gg' },
+                  email: { type: 'string', example: 'tenz@sen.gg' },
                 },
               },
             },
@@ -60,7 +60,7 @@ export const authPaths = {
               type: 'object',
               required: ['email', 'password'],
               properties: {
-                email:    { type: 'string', format: 'email', example: 'tenz@sen.gg' },
+                email: { type: 'string', format: 'email', example: 'tenz@sen.gg' },
                 password: { type: 'string', example: 'motdepasse123' },
               },
             },
@@ -75,10 +75,10 @@ export const authPaths = {
               schema: {
                 type: 'object',
                 properties: {
-                  message:  { type: 'string', example: 'Connexion réussie' },
-                  token:    { type: 'string', example: 'uuid-token' },
+                  message: { type: 'string', example: 'Connexion réussie' },
+                  token: { type: 'string', example: 'uuid-token' },
                   username: { type: 'string', example: 'TenZ' },
-                  email:    { type: 'string', example: 'tenz@sen.gg' },
+                  email: { type: 'string', example: 'tenz@sen.gg' },
                 },
               },
             },

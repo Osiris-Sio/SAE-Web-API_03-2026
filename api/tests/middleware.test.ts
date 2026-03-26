@@ -40,7 +40,9 @@ describe('AppError', () => {
 describe('errorHandler', () => {
   function buildApp(thrownError: unknown) {
     const app = express()
-    app.get('/test', (_req, _res, next) => { next(thrownError) })
+    app.get('/test', (_req, _res, next) => {
+      next(thrownError)
+    })
     app.use(errorHandler)
     return app
   }
@@ -64,7 +66,9 @@ describe('errorHandler', () => {
   it('retourne 500 pour une erreur inconnue', async () => {
     const res = await request(buildApp(new Error('Boom'))).get('/test')
     expect(res.status).toBe(500)
-    expect(res.body).toEqual({ error: 'Une erreur interne est survenue, veuillez réessayer plus tard' })
+    expect(res.body).toEqual({
+      error: 'Une erreur interne est survenue, veuillez réessayer plus tard',
+    })
   })
 })
 
@@ -73,12 +77,16 @@ describe('errorHandler', () => {
 describe('requireAuth', () => {
   function buildApp() {
     const app = express()
-    app.get('/protected', requireAuth, (_req, res) => { res.status(200).json({ ok: true }) })
+    app.get('/protected', requireAuth, (_req, res) => {
+      res.status(200).json({ ok: true })
+    })
     app.use(errorHandler)
     return app
   }
 
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : requireAuth — header Authorization absent
@@ -88,7 +96,9 @@ describe('requireAuth', () => {
   it('retourne 401 si le header Authorization est absent', async () => {
     const res = await request(buildApp()).get('/protected')
     expect(res.status).toBe(401)
-    expect(res.body).toEqual({ error: 'Token d\'authentification manquant ou mal formaté, veuillez vous reconnecter' })
+    expect(res.body).toEqual({
+      error: "Token d'authentification manquant ou mal formaté, veuillez vous reconnecter",
+    })
   })
 
   /**
@@ -99,7 +109,9 @@ describe('requireAuth', () => {
   it('retourne 401 si le header ne commence pas par Bearer', async () => {
     const res = await request(buildApp()).get('/protected').set('Authorization', 'Basic abc')
     expect(res.status).toBe(401)
-    expect(res.body).toEqual({ error: 'Token d\'authentification manquant ou mal formaté, veuillez vous reconnecter' })
+    expect(res.body).toEqual({
+      error: "Token d'authentification manquant ou mal formaté, veuillez vous reconnecter",
+    })
   })
 
   /**
@@ -109,7 +121,9 @@ describe('requireAuth', () => {
    */
   it('retourne 401 si le token est invalide (pas en DB)', async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(null)
-    const res = await request(buildApp()).get('/protected').set('Authorization', 'Bearer invalid-token')
+    const res = await request(buildApp())
+      .get('/protected')
+      .set('Authorization', 'Bearer invalid-token')
     expect(res.status).toBe(401)
     expect(res.body).toEqual({ error: 'Token invalide ou expiré, veuillez vous reconnecter' })
   })
@@ -129,7 +143,9 @@ describe('requireAuth', () => {
       is_admin: false,
       created_at: new Date(),
     })
-    const res = await request(buildApp()).get('/protected').set('Authorization', 'Bearer valid-token')
+    const res = await request(buildApp())
+      .get('/protected')
+      .set('Authorization', 'Bearer valid-token')
     expect(res.status).toBe(200)
     expect(res.body).toEqual({ ok: true })
   })

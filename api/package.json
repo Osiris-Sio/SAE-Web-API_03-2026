@@ -8,7 +8,11 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "test": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "test:coverage": "vitest run --coverage",
+    "lint": "eslint src tests prisma",
+    "lint:fix": "eslint src tests prisma --fix",
+    "format": "prettier --write src tests prisma eslint.config.ts",
+    "format:check": "prettier --check src tests prisma eslint.config.ts"
   },
   "prisma": {
     "seed": "tsx prisma/seed.ts"
@@ -26,17 +30,22 @@
     "yamljs": "^0.3.0"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/express": "^5.0.6",
     "@types/node": "^22.0.0",
     "@types/supertest": "^7.2.0",
     "@types/swagger-ui-express": "^4.1.8",
-    "@types/express": "^5.0.6",
     "@types/yamljs": "^0.2.34",
     "@vitest/coverage-v8": "^4.1.0",
+    "eslint": "^10.1.0",
+    "eslint-config-prettier": "^10.1.8",
     "nodemon": "^3.1.11",
+    "prettier": "^3.8.1",
     "prisma": "^7.3.0",
     "supertest": "^7.2.2",
     "tsx": "^4.21.0",
     "typescript": "^5.9.3",
+    "typescript-eslint": "^8.57.2",
     "vitest": "^4.1.0"
   }
 }

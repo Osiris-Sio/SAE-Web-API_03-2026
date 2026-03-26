@@ -15,7 +15,11 @@ export const eventsPaths = {
       responses: {
         200: {
           description: 'Liste des événements',
-          content: { 'application/json': { schema: { type: 'array', items: { $ref: '#/components/schemas/EventInfo' } } } },
+          content: {
+            'application/json': {
+              schema: { type: 'array', items: { $ref: '#/components/schemas/EventInfo' } },
+            },
+          },
         },
       },
     },
@@ -31,12 +35,12 @@ export const eventsPaths = {
               type: 'object',
               required: ['event_id', 'title'],
               properties: {
-                event_id:   { type: 'integer', example: 9999 },
-                title:      { type: 'string',  example: 'VCT Masters 2025' },
-                subtitle:   { type: 'string',  example: 'Stage 1' },
-                location:   { type: 'string',  example: 'Paris, France' },
-                dates:      { type: 'string',  example: 'Jan 10 – Feb 2, 2025' },
-                prize_pool: { type: 'string',  example: '$500,000' },
+                event_id: { type: 'integer', example: 9999 },
+                title: { type: 'string', example: 'VCT Masters 2025' },
+                subtitle: { type: 'string', example: 'Stage 1' },
+                location: { type: 'string', example: 'Paris, France' },
+                dates: { type: 'string', example: 'Jan 10 – Feb 2, 2025' },
+                prize_pool: { type: 'string', example: '$500,000' },
               },
             },
           },

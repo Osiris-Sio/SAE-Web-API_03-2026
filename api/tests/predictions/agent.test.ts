@@ -64,9 +64,7 @@ describe('GET /api/predictions/agent', () => {
    * Retourne: HTTP 400 — { error: message contenant 'name' }
    */
   it('retourne 400 si name manque', async () => {
-    const res = await request(app)
-      .get('/api/predictions/agent')
-      .set(authHeader())
+    const res = await request(app).get('/api/predictions/agent').set(authHeader())
     expect(res.status).toBe(400)
     expect(res.body.error).toMatch(/name/i)
   })
@@ -78,9 +76,7 @@ describe('GET /api/predictions/agent', () => {
    */
   it("retourne 404 si l'agent n'existe pas", async () => {
     vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce(null)
-    const res = await request(app)
-      .get('/api/predictions/agent?name=INCONNU')
-      .set(authHeader())
+    const res = await request(app).get('/api/predictions/agent?name=INCONNU').set(authHeader())
     expect(res.status).toBe(404)
   })
 
@@ -93,9 +89,7 @@ describe('GET /api/predictions/agent', () => {
     vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce(mockAgent as never)
     vi.mocked(prisma.playerStat.findMany).mockResolvedValueOnce(mockJoueurs as never)
 
-    const res = await request(app)
-      .get('/api/predictions/agent?name=Jett')
-      .set(authHeader())
+    const res = await request(app).get('/api/predictions/agent?name=Jett').set(authHeader())
 
     expect(res.status).toBe(200)
     expect(res.body).toHaveProperty('agent', 'Jett')
@@ -113,12 +107,13 @@ describe('GET /api/predictions/agent', () => {
    * Retourne: HTTP 200 — prediction.recommandation correspond à /fortement conseillé/i
    */
   it('donne la recommandation "fortement conseillé" pour un pick rate >= 15%', async () => {
-    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce({ ...mockAgent, total_utilization: 18.5 } as never)
+    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce({
+      ...mockAgent,
+      total_utilization: 18.5,
+    } as never)
     vi.mocked(prisma.playerStat.findMany).mockResolvedValueOnce(mockJoueurs as never)
 
-    const res = await request(app)
-      .get('/api/predictions/agent?name=Jett')
-      .set(authHeader())
+    const res = await request(app).get('/api/predictions/agent?name=Jett').set(authHeader())
 
     expect(res.status).toBe(200)
     expect(res.body.prediction.recommandation).toMatch(/fortement conseillé/i)
@@ -130,12 +125,13 @@ describe('GET /api/predictions/agent', () => {
    * Retourne: HTTP 200 — prediction.recommandation correspond à /viable/i
    */
   it('donne la recommandation "viable" pour un pick rate >= 8% et < 15%', async () => {
-    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce({ ...mockAgent, total_utilization: 10 } as never)
+    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce({
+      ...mockAgent,
+      total_utilization: 10,
+    } as never)
     vi.mocked(prisma.playerStat.findMany).mockResolvedValueOnce(mockJoueurs as never)
 
-    const res = await request(app)
-      .get('/api/predictions/agent?name=Jett')
-      .set(authHeader())
+    const res = await request(app).get('/api/predictions/agent?name=Jett').set(authHeader())
 
     expect(res.status).toBe(200)
     expect(res.body.prediction.recommandation).toMatch(/viable/i)
@@ -147,12 +143,13 @@ describe('GET /api/predictions/agent', () => {
    * Retourne: HTTP 200 — prediction.recommandation correspond à /niche/i
    */
   it('donne la recommandation "de niche" pour un pick rate >= 3% et < 8%', async () => {
-    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce({ ...mockAgent, total_utilization: 5 } as never)
+    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce({
+      ...mockAgent,
+      total_utilization: 5,
+    } as never)
     vi.mocked(prisma.playerStat.findMany).mockResolvedValueOnce(mockJoueurs as never)
 
-    const res = await request(app)
-      .get('/api/predictions/agent?name=Jett')
-      .set(authHeader())
+    const res = await request(app).get('/api/predictions/agent?name=Jett').set(authHeader())
 
     expect(res.status).toBe(200)
     expect(res.body.prediction.recommandation).toMatch(/niche/i)
@@ -164,12 +161,13 @@ describe('GET /api/predictions/agent', () => {
    * Retourne: HTTP 200 — prediction.recommandation correspond à /peu joué/i
    */
   it('donne la recommandation "peu joué" pour un pick rate < 3%', async () => {
-    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce({ ...mockAgent, total_utilization: 1.2 } as never)
+    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce({
+      ...mockAgent,
+      total_utilization: 1.2,
+    } as never)
     vi.mocked(prisma.playerStat.findMany).mockResolvedValueOnce([] as never)
 
-    const res = await request(app)
-      .get('/api/predictions/agent?name=Jett')
-      .set(authHeader())
+    const res = await request(app).get('/api/predictions/agent?name=Jett').set(authHeader())
 
     expect(res.status).toBe(200)
     expect(res.body.prediction.recommandation).toMatch(/peu joué/i)
@@ -182,14 +180,23 @@ describe('GET /api/predictions/agent', () => {
    */
   it('gère les joueurs avec rating et acs nuls (valeurs ?? 0)', async () => {
     const joueursNullStats = [
-      { player_id: 3, player: 'Ghost', team: 'GHOST', rating: null, acs: null, kd_ratio: null, rounds: 100 },
+      {
+        player_id: 3,
+        player: 'Ghost',
+        team: 'GHOST',
+        rating: null,
+        acs: null,
+        kd_ratio: null,
+        rounds: 100,
+      },
     ]
-    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce({ ...mockAgent, total_utilization: 10 } as never)
+    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce({
+      ...mockAgent,
+      total_utilization: 10,
+    } as never)
     vi.mocked(prisma.playerStat.findMany).mockResolvedValueOnce(joueursNullStats as never)
 
-    const res = await request(app)
-      .get('/api/predictions/agent?name=Jett')
-      .set(authHeader())
+    const res = await request(app).get('/api/predictions/agent?name=Jett').set(authHeader())
 
     expect(res.status).toBe(200)
     expect(res.body.stats_joueurs_specialises.rating_moyen).toBeNull()

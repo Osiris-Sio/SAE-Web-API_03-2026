@@ -27,7 +27,7 @@ router.get('/', async (req: Request, res: Response, next: NextFunction) => {
 /**
  * GET /api/maps/:name
  * Retourne les stats d'une map précise (identifiée par son nom, insensible à la casse).
- * 
+ *
  * Paramètre :
  * name (string, obligatoire) : nom de la map (ex: "Ascent")
  */
@@ -71,8 +71,10 @@ router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunc
     res.status(201).json({ message: 'Map créée avec succès', ...newMap })
   } catch (err: unknown) {
     if (
-      typeof err === 'object' && err !== null &&
-      'code' in err && (err as { code: string }).code === 'P2002'
+      typeof err === 'object' &&
+      err !== null &&
+      'code' in err &&
+      (err as { code: string }).code === 'P2002'
     ) {
       next(new AppError(409, 'Une map avec ce nom existe déjà'))
     } else {

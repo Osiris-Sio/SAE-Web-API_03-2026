@@ -19,7 +19,7 @@ router.get('/', async (req: Request, res: Response, next: NextFunction) => {
     const { team, agent, sort } = req.query
 
     const allowedSorts = ['rating', 'acs', 'kd_ratio', 'adr', 'rounds'] as const
-    type SortField = typeof allowedSorts[number]
+    type SortField = (typeof allowedSorts)[number]
     const sortField: SortField = allowedSorts.includes(sort as SortField)
       ? (sort as SortField)
       : 'rating'
@@ -40,7 +40,7 @@ router.get('/', async (req: Request, res: Response, next: NextFunction) => {
 /**
  * GET /api/players/:id
  * Retourne les stats d'un joueur précis, identifié par son id numérique.
- * 
+ *
  * Paramètre :
  * id (int, obligatoire) : identifiant du joueur
  */
@@ -48,7 +48,7 @@ router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const id = parseInt(req.params.id, 10)
     if (isNaN(id)) {
-      throw new AppError(400, 'L\'identifiant du joueur doit être un entier valide')
+      throw new AppError(400, "L'identifiant du joueur doit être un entier valide")
     }
     const player = await prisma.playerStat.findUnique({
       where: { player_id: id },
@@ -70,10 +70,30 @@ router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
 router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const {
-      player, player_name, team, agents, agents_count,
-      rounds, rating, acs, kd_ratio, kast, adr, kpr, apr,
-      fkpr, fdpr, hs_percent, cl_percent, clutches, k_max,
-      kills, deaths, assists, first_kills, first_deaths,
+      player,
+      player_name,
+      team,
+      agents,
+      agents_count,
+      rounds,
+      rating,
+      acs,
+      kd_ratio,
+      kast,
+      adr,
+      kpr,
+      apr,
+      fkpr,
+      fdpr,
+      hs_percent,
+      cl_percent,
+      clutches,
+      k_max,
+      kills,
+      deaths,
+      assists,
+      first_kills,
+      first_deaths,
     } = req.body
 
     if (!player || String(player).trim() === '') {
@@ -125,7 +145,7 @@ router.put('/:id', requireAuth, async (req: Request, res: Response, next: NextFu
   try {
     const id = parseInt(req.params.id, 10)
     if (isNaN(id)) {
-      throw new AppError(400, 'L\'identifiant du joueur doit être un entier valide')
+      throw new AppError(400, "L'identifiant du joueur doit être un entier valide")
     }
     const existing = await prisma.playerStat.findUnique({ where: { player_id: id } })
     if (!existing) {
@@ -133,10 +153,30 @@ router.put('/:id', requireAuth, async (req: Request, res: Response, next: NextFu
     }
 
     const {
-      player, player_name, team, agents, agents_count,
-      rounds, rating, acs, kd_ratio, kast, adr, kpr, apr,
-      fkpr, fdpr, hs_percent, cl_percent, clutches, k_max,
-      kills, deaths, assists, first_kills, first_deaths,
+      player,
+      player_name,
+      team,
+      agents,
+      agents_count,
+      rounds,
+      rating,
+      acs,
+      kd_ratio,
+      kast,
+      adr,
+      kpr,
+      apr,
+      fkpr,
+      fdpr,
+      hs_percent,
+      cl_percent,
+      clutches,
+      k_max,
+      kills,
+      deaths,
+      assists,
+      first_kills,
+      first_deaths,
     } = req.body
 
     if (!player || String(player).trim() === '') {
@@ -187,7 +227,7 @@ router.patch('/:id', requireAuth, async (req: Request, res: Response, next: Next
   try {
     const id = parseInt(req.params.id, 10)
     if (isNaN(id)) {
-      throw new AppError(400, 'L\'identifiant du joueur doit être un entier valide')
+      throw new AppError(400, "L'identifiant du joueur doit être un entier valide")
     }
     const existing = await prisma.playerStat.findUnique({ where: { player_id: id } })
     if (!existing) {
@@ -195,10 +235,30 @@ router.patch('/:id', requireAuth, async (req: Request, res: Response, next: Next
     }
 
     const {
-      player, player_name, team, agents, agents_count,
-      rounds, rating, acs, kd_ratio, kast, adr, kpr, apr,
-      fkpr, fdpr, hs_percent, cl_percent, clutches, k_max,
-      kills, deaths, assists, first_kills, first_deaths,
+      player,
+      player_name,
+      team,
+      agents,
+      agents_count,
+      rounds,
+      rating,
+      acs,
+      kd_ratio,
+      kast,
+      adr,
+      kpr,
+      apr,
+      fkpr,
+      fdpr,
+      hs_percent,
+      cl_percent,
+      clutches,
+      k_max,
+      kills,
+      deaths,
+      assists,
+      first_kills,
+      first_deaths,
     } = req.body
 
     const data: Record<string, unknown> = {}
@@ -242,7 +302,7 @@ router.delete('/:id', requireAuth, async (req: Request, res: Response, next: Nex
   try {
     const id = parseInt(req.params.id, 10)
     if (isNaN(id)) {
-      throw new AppError(400, 'L\'identifiant du joueur doit être un entier valide')
+      throw new AppError(400, "L'identifiant du joueur doit être un entier valide")
     }
     const existing = await prisma.playerStat.findUnique({ where: { player_id: id } })
     if (!existing) {

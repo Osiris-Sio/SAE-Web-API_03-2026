@@ -21,32 +21,77 @@ import { app } from '../src/app.js'
 import { prisma } from '../src/client.js'
 
 const mockPlayer1 = {
-  player_id: 1, player: 'TenZ', player_name: 'Tyson Ngo', team: 'SEN',
-  agents: 'Jett,Reyna', agents_count: 2, rounds: 300, rating: '1.25',
-  acs: '280.5', kd_ratio: '1.40', kast: '75%', adr: '165.2',
-  kpr: '0.850', apr: '0.300', fkpr: '0.150', fdpr: '0.100',
-  hs_percent: '30%', cl_percent: '20%', clutches: '5/10',
-  k_max: 30, kills: 255, deaths: 182, assists: 90, first_kills: 45, first_deaths: 30,
+  player_id: 1,
+  player: 'TenZ',
+  player_name: 'Tyson Ngo',
+  team: 'SEN',
+  agents: 'Jett,Reyna',
+  agents_count: 2,
+  rounds: 300,
+  rating: '1.25',
+  acs: '280.5',
+  kd_ratio: '1.40',
+  kast: '75%',
+  adr: '165.2',
+  kpr: '0.850',
+  apr: '0.300',
+  fkpr: '0.150',
+  fdpr: '0.100',
+  hs_percent: '30%',
+  cl_percent: '20%',
+  clutches: '5/10',
+  k_max: 30,
+  kills: 255,
+  deaths: 182,
+  assists: 90,
+  first_kills: 45,
+  first_deaths: 30,
 }
 
 const mockPlayer2 = {
-  player_id: 2, player: 'nAts', player_name: 'Ayaz Akhmetshin', team: 'PRX',
-  agents: 'Cypher,Killjoy', agents_count: 2, rounds: 280, rating: '1.15',
-  acs: '220.0', kd_ratio: '1.20', kast: '78%', adr: '145.0',
-  kpr: '0.700', apr: '0.350', fkpr: '0.100', fdpr: '0.090',
-  hs_percent: '22%', cl_percent: '35%', clutches: '8/12',
-  k_max: 25, kills: 196, deaths: 163, assists: 98, first_kills: 28, first_deaths: 25,
+  player_id: 2,
+  player: 'nAts',
+  player_name: 'Ayaz Akhmetshin',
+  team: 'PRX',
+  agents: 'Cypher,Killjoy',
+  agents_count: 2,
+  rounds: 280,
+  rating: '1.15',
+  acs: '220.0',
+  kd_ratio: '1.20',
+  kast: '78%',
+  adr: '145.0',
+  kpr: '0.700',
+  apr: '0.350',
+  fkpr: '0.100',
+  fdpr: '0.090',
+  hs_percent: '22%',
+  cl_percent: '35%',
+  clutches: '8/12',
+  k_max: 25,
+  kills: 196,
+  deaths: 163,
+  assists: 98,
+  first_kills: 28,
+  first_deaths: 25,
 }
 
 const mockUser = {
-  user_id: 1, username: 'user', email: 'user@example.com',
-  password_hash: 'hash', token: 'valid-token', is_admin: false, created_at: new Date(),
+  user_id: 1,
+  username: 'user',
+  email: 'user@example.com',
+  password_hash: 'hash',
+  token: 'valid-token',
+  is_admin: false,
+  created_at: new Date(),
 }
 
 // ─── GET /api/players ─────────────────────────────────────────────────
 
 describe('GET /api/players', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : GET /api/players — liste complète sans filtre
@@ -75,7 +120,7 @@ describe('GET /api/players', () => {
         where: expect.objectContaining({
           team: { equals: 'SEN', mode: 'insensitive' },
         }),
-      })
+      }),
     )
   })
 
@@ -92,7 +137,7 @@ describe('GET /api/players', () => {
         where: expect.objectContaining({
           agents: { contains: 'Jett', mode: 'insensitive' },
         }),
-      })
+      }),
     )
   })
 
@@ -107,7 +152,7 @@ describe('GET /api/players', () => {
     expect(prisma.playerStat.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
         orderBy: { acs: { sort: 'desc', nulls: 'last' } },
-      })
+      }),
     )
   })
 
@@ -138,7 +183,9 @@ describe('GET /api/players', () => {
 // ─── GET /api/players/:id ─────────────────────────────────────────────────
 
 describe('GET /api/players/:id', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : GET /api/players/:id — joueur trouvé par son identifiant
@@ -158,11 +205,11 @@ describe('GET /api/players/:id', () => {
    * Objectif: Vérifier qu'un identifiant inconnu déclenche une erreur 404 avec un message explicite
    * Retourne: HTTP 404 — { error: 'Aucun joueur trouvé avec l'identifiant 9999' }
    */
-  it('retourne 404 si le joueur n\'existe pas', async () => {
+  it("retourne 404 si le joueur n'existe pas", async () => {
     vi.mocked(prisma.playerStat.findUnique).mockResolvedValueOnce(null)
     const res = await request(app).get('/api/players/9999')
     expect(res.status).toBe(404)
-    expect(res.body).toEqual({ error: 'Aucun joueur trouvé avec l\'identifiant 9999' })
+    expect(res.body).toEqual({ error: "Aucun joueur trouvé avec l'identifiant 9999" })
   })
 
   /**
@@ -170,27 +217,27 @@ describe('GET /api/players/:id', () => {
    * Objectif: Vérifier que la route rejette les identifiants non entiers avant d'interroger la base
    * Retourne: HTTP 400 — { error: 'L'identifiant du joueur doit être un entier valide' }
    */
-  it('retourne 400 si l\'id n\'est pas un nombre', async () => {
+  it("retourne 400 si l'id n'est pas un nombre", async () => {
     const res = await request(app).get('/api/players/abc')
     expect(res.status).toBe(400)
-    expect(res.body).toEqual({ error: 'L\'identifiant du joueur doit être un entier valide' })
+    expect(res.body).toEqual({ error: "L'identifiant du joueur doit être un entier valide" })
   })
 })
 
 // ─── POST /api/players ────────────────────────────────────────────────
 
 describe('POST /api/players', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : POST /api/players — requête non authentifiée
    * Objectif: Vérifier que le middleware requireAuth bloque toute création sans header Authorization
    * Retourne: HTTP 401
    */
-  it('retourne 401 si aucun token n\'est fourni', async () => {
-    const res = await request(app)
-      .post('/api/players')
-      .send({ player: 'TenZ' })
+  it("retourne 401 si aucun token n'est fourni", async () => {
+    const res = await request(app).post('/api/players').send({ player: 'TenZ' })
     expect(res.status).toBe(401)
   })
 
@@ -253,12 +300,30 @@ describe('POST /api/players', () => {
       .post('/api/players')
       .set('Authorization', 'Bearer valid-token')
       .send({
-        player: 'TenZ', player_name: 'Tyson Ngo', team: 'SEN',
-        agents: 'Jett,Reyna', agents_count: 2, rounds: 300, rating: 1.25,
-        acs: 280.5, kd_ratio: 1.4, kast: '75%', adr: 165.2,
-        kpr: 0.85, apr: 0.3, fkpr: 0.15, fdpr: 0.1,
-        hs_percent: '30%', cl_percent: '20%', clutches: '5/10',
-        k_max: 30, kills: 255, deaths: 182, assists: 90, first_kills: 45, first_deaths: 30,
+        player: 'TenZ',
+        player_name: 'Tyson Ngo',
+        team: 'SEN',
+        agents: 'Jett,Reyna',
+        agents_count: 2,
+        rounds: 300,
+        rating: 1.25,
+        acs: 280.5,
+        kd_ratio: 1.4,
+        kast: '75%',
+        adr: 165.2,
+        kpr: 0.85,
+        apr: 0.3,
+        fkpr: 0.15,
+        fdpr: 0.1,
+        hs_percent: '30%',
+        cl_percent: '20%',
+        clutches: '5/10',
+        k_max: 30,
+        kills: 255,
+        deaths: 182,
+        assists: 90,
+        first_kills: 45,
+        first_deaths: 30,
       })
     expect(res.status).toBe(201)
     expect(res.body.player).toBe('TenZ')

@@ -9,7 +9,7 @@ const router = Router()
 /**
  * GET /api/agents
  * Retourne tous les agents, triés par total_utilization décroissant.
- * 
+ *
  * Query params :
  *   ?sort=asc  — tri croissant par total_utilization
  */
@@ -28,7 +28,7 @@ router.get('/', async (req: Request, res: Response, next: NextFunction) => {
 /**
  * GET /api/agents/:name
  * Retourne les stats d'un agent précis (identifié par son nom, insensible à la casse).
- * 
+ *
  * Paramètre :
  * name (string, obligatoire) : nom de l'agent (ex: "Jett")
  */
@@ -74,8 +74,10 @@ router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunc
     res.status(201).json({ message: 'Agent créé avec succès', ...newAgent })
   } catch (err: unknown) {
     if (
-      typeof err === 'object' && err !== null &&
-      'code' in err && (err as { code: string }).code === 'P2002'
+      typeof err === 'object' &&
+      err !== null &&
+      'code' in err &&
+      (err as { code: string }).code === 'P2002'
     ) {
       next(new AppError(409, 'Un agent avec ce nom existe déjà'))
     } else {

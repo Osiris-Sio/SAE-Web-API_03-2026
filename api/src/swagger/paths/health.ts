@@ -14,8 +14,8 @@ export const healthPaths = {
               schema: {
                 type: 'object',
                 properties: {
-                  status:   { type: 'string', example: 'ok' },
-                  api:      { type: 'string', example: 'up' },
+                  status: { type: 'string', example: 'ok' },
+                  api: { type: 'string', example: 'up' },
                   database: { type: 'string', example: 'up' },
                 },
               },

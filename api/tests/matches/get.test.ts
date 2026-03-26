@@ -67,7 +67,9 @@ const mockMatch2 = {
 // ─── GET /api/matches ─────────────────────────────────────────────────────────
 
 describe('GET /api/matches', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : GET /api/matches — liste sans filtre
@@ -99,7 +101,7 @@ describe('GET /api/matches', () => {
             { team2: { contains: 'SEN', mode: 'insensitive' } },
           ],
         }),
-      })
+      }),
     )
   })
 
@@ -117,7 +119,7 @@ describe('GET /api/matches', () => {
         where: expect.objectContaining({
           stage: { contains: 'Regular', mode: 'insensitive' },
         }),
-      })
+      }),
     )
   })
 
@@ -135,7 +137,7 @@ describe('GET /api/matches', () => {
         where: expect.objectContaining({
           status: { contains: 'Completed', mode: 'insensitive' },
         }),
-      })
+      }),
     )
   })
 
@@ -151,7 +153,7 @@ describe('GET /api/matches', () => {
     expect(prisma.match.findMany).toHaveBeenCalledWith(
       expect.objectContaining({
         where: expect.objectContaining({ event_id: 42 }),
-      })
+      }),
     )
   })
 
@@ -170,7 +172,9 @@ describe('GET /api/matches', () => {
 // ─── GET /api/matches/:id ─────────────────────────────────────────────────────
 
 describe('GET /api/matches/:id', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : GET /api/matches/:id — match trouvé avec toutes ses relations

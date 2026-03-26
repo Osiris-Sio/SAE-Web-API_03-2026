@@ -30,7 +30,7 @@ describe('GET /api/health', () => {
     expect(res.status).toBe(200)
     expect(res.body).toMatchObject({ status: 'ok', api: 'up', database: 'up' })
   })
-  
+
   /**
    * Test    : GET /api/health — base de données inaccessible
    * Objectif: Vérifier que l'API retourne un statut 'error' quand $queryRaw échoue (connexion refusée)

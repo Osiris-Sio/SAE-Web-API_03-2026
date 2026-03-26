@@ -26,14 +26,21 @@ const mockMaps = [
 ]
 
 const mockUser = {
-  user_id: 1, username: 'user', email: 'user@example.com',
-  password_hash: 'hash', token: 'valid-token', is_admin: false, created_at: new Date(),
+  user_id: 1,
+  username: 'user',
+  email: 'user@example.com',
+  password_hash: 'hash',
+  token: 'valid-token',
+  is_admin: false,
+  created_at: new Date(),
 }
 
 // ─── GET /api/maps ────────────────────────────────────────────────────────
 
 describe('GET /api/maps', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : GET /api/maps — liste sans paramètre de tri
@@ -46,7 +53,7 @@ describe('GET /api/maps', () => {
     expect(res.status).toBe(200)
     expect(res.body).toHaveLength(2)
     expect(prisma.mapStat.findMany).toHaveBeenCalledWith(
-      expect.objectContaining({ orderBy: { times_played: 'desc' } })
+      expect.objectContaining({ orderBy: { times_played: 'desc' } }),
     )
   })
 
@@ -60,7 +67,7 @@ describe('GET /api/maps', () => {
     const res = await request(app).get('/api/maps?sort=asc')
     expect(res.status).toBe(200)
     expect(prisma.mapStat.findMany).toHaveBeenCalledWith(
-      expect.objectContaining({ orderBy: { times_played: 'asc' } })
+      expect.objectContaining({ orderBy: { times_played: 'asc' } }),
     )
   })
 
@@ -91,7 +98,9 @@ describe('GET /api/maps', () => {
 // ─── GET /api/maps/:name ──────────────────────────────────────────────────
 
 describe('GET /api/maps/:name', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : GET /api/maps/:name — map trouvée par son nom
@@ -124,7 +133,7 @@ describe('GET /api/maps/:name', () => {
    * Objectif: Vérifier qu'un nom de map inconnu déclenche une erreur 404 avec un message explicite
    * Retourne: HTTP 404 — { error: 'Aucune map nommée "Unknown" n'a été trouvée' }
    */
-  it('retourne 404 si la map n\'existe pas', async () => {
+  it("retourne 404 si la map n'existe pas", async () => {
     vi.mocked(prisma.mapStat.findFirst).mockResolvedValueOnce(null)
     const res = await request(app).get('/api/maps/Unknown')
     expect(res.status).toBe(404)
@@ -135,17 +144,17 @@ describe('GET /api/maps/:name', () => {
 // ─── POST /api/maps ─────────────────────────────────────────────────────
 
 describe('POST /api/maps', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : POST /api/maps — requête non authentifiée
    * Objectif: Vérifier que le middleware requireAuth bloque toute création sans header Authorization
    * Retourne: HTTP 401
    */
-  it('retourne 401 si aucun token n\'est fourni', async () => {
-    const res = await request(app)
-      .post('/api/maps')
-      .send({ map_name: 'Abyss' })
+  it("retourne 401 si aucun token n'est fourni", async () => {
+    const res = await request(app).post('/api/maps').send({ map_name: 'Abyss' })
     expect(res.status).toBe(401)
   })
 
@@ -171,9 +180,12 @@ describe('POST /api/maps', () => {
    */
   it('retourne 201 avec la map créée', async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
-    vi.mocked(prisma.mapStat.create).mockResolvedValueOnce(
-      { map_name: 'Abyss', times_played: 0, attack_win_percent: null, defense_win_percent: null }
-    )
+    vi.mocked(prisma.mapStat.create).mockResolvedValueOnce({
+      map_name: 'Abyss',
+      times_played: 0,
+      attack_win_percent: null,
+      defense_win_percent: null,
+    })
     const res = await request(app)
       .post('/api/maps')
       .set('Authorization', 'Bearer valid-token')
@@ -189,7 +201,10 @@ describe('POST /api/maps', () => {
    */
   it('retourne 409 si la map existe déjà (erreur P2002)', async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
-    vi.mocked(prisma.mapStat.create).mockRejectedValueOnce({ code: 'P2002', message: 'Unique constraint' })
+    vi.mocked(prisma.mapStat.create).mockRejectedValueOnce({
+      code: 'P2002',
+      message: 'Unique constraint',
+    })
     const res = await request(app)
       .post('/api/maps')
       .set('Authorization', 'Bearer valid-token')
@@ -220,13 +235,21 @@ describe('POST /api/maps', () => {
    */
   it('retourne 201 avec tous les champs optionnels fournis', async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
-    vi.mocked(prisma.mapStat.create).mockResolvedValueOnce(
-      { map_name: 'Abyss', times_played: 50, attack_win_percent: '52%', defense_win_percent: '48%' }
-    )
+    vi.mocked(prisma.mapStat.create).mockResolvedValueOnce({
+      map_name: 'Abyss',
+      times_played: 50,
+      attack_win_percent: '52%',
+      defense_win_percent: '48%',
+    })
     const res = await request(app)
       .post('/api/maps')
       .set('Authorization', 'Bearer valid-token')
-      .send({ map_name: 'Abyss', times_played: 50, attack_win_percent: '52%', defense_win_percent: '48%' })
+      .send({
+        map_name: 'Abyss',
+        times_played: 50,
+        attack_win_percent: '52%',
+        defense_win_percent: '48%',
+      })
     expect(res.status).toBe(201)
     expect(res.body.times_played).toBe(50)
     expect(res.body.attack_win_percent).toBe('52%')

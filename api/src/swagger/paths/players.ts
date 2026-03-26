@@ -3,7 +3,9 @@
 // Références communes pour les réponses d'erreur et de succès
 const errorRef = { $ref: '#/components/schemas/Error' }
 const errorContent = { 'application/json': { schema: errorRef } }
-const playerContent = { 'application/json': { schema: { $ref: '#/components/schemas/PlayerStat' } } }
+const playerContent = {
+  'application/json': { schema: { $ref: '#/components/schemas/PlayerStat' } },
+}
 
 // Définition des chemins pour les joueurs
 export const playersPaths = {
@@ -12,10 +14,23 @@ export const playersPaths = {
       tags: ['Joueurs'],
       summary: 'Liste tous les joueurs',
       parameters: [
-        { name: 'team',  in: 'query', schema: { type: 'string' }, example: 'Sentinels', description: 'Filtrer par équipe' },
-        { name: 'agent', in: 'query', schema: { type: 'string' }, example: 'Jett', description: 'Filtrer par agent joué' },
         {
-          name: 'sort', in: 'query',
+          name: 'team',
+          in: 'query',
+          schema: { type: 'string' },
+          example: 'Sentinels',
+          description: 'Filtrer par équipe',
+        },
+        {
+          name: 'agent',
+          in: 'query',
+          schema: { type: 'string' },
+          example: 'Jett',
+          description: 'Filtrer par agent joué',
+        },
+        {
+          name: 'sort',
+          in: 'query',
           schema: { type: 'string', enum: ['rating', 'acs', 'kd_ratio', 'adr', 'rounds'] },
           description: 'Trier par statistique',
         },
@@ -23,7 +38,11 @@ export const playersPaths = {
       responses: {
         200: {
           description: 'Liste des joueurs',
-          content: { 'application/json': { schema: { type: 'array', items: { $ref: '#/components/schemas/PlayerStat' } } } },
+          content: {
+            'application/json': {
+              schema: { type: 'array', items: { $ref: '#/components/schemas/PlayerStat' } },
+            },
+          },
         },
       },
     },

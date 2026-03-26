@@ -26,14 +26,21 @@ const mockAgents = [
 ]
 
 const mockUser = {
-  user_id: 1, username: 'user', email: 'user@example.com',
-  password_hash: 'hash', token: 'valid-token', is_admin: false, created_at: new Date(),
+  user_id: 1,
+  username: 'user',
+  email: 'user@example.com',
+  password_hash: 'hash',
+  token: 'valid-token',
+  is_admin: false,
+  created_at: new Date(),
 }
 
 // ─── GET /api/agents ─────────────────────────────────────────────────────
 
 describe('GET /api/agents', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : GET /api/agents — liste sans paramètre de tri
@@ -46,7 +53,7 @@ describe('GET /api/agents', () => {
     expect(res.status).toBe(200)
     expect(res.body).toHaveLength(2)
     expect(prisma.agentStat.findMany).toHaveBeenCalledWith(
-      expect.objectContaining({ orderBy: { total_utilization: 'desc' } })
+      expect.objectContaining({ orderBy: { total_utilization: 'desc' } }),
     )
   })
 
@@ -60,7 +67,7 @@ describe('GET /api/agents', () => {
     const res = await request(app).get('/api/agents?sort=asc')
     expect(res.status).toBe(200)
     expect(prisma.agentStat.findMany).toHaveBeenCalledWith(
-      expect.objectContaining({ orderBy: { total_utilization: 'asc' } })
+      expect.objectContaining({ orderBy: { total_utilization: 'asc' } }),
     )
   })
 
@@ -91,14 +98,16 @@ describe('GET /api/agents', () => {
 // ─── GET /api/agents/:name ─────────────────────────────────────────────────
 
 describe('GET /api/agents/:name', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : GET /api/agents/:name — agent trouvé par son nom
    * Objectif: Vérifier que la route retourne les statistiques complètes de l'agent correspondant
    * Retourne: HTTP 200 — objet avec agent_name 'Jett'
    */
-  it('retourne 200 avec les stats de l\'agent si trouvé', async () => {
+  it("retourne 200 avec les stats de l'agent si trouvé", async () => {
     vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce(mockAgents[0])
     const res = await request(app).get('/api/agents/Jett')
     expect(res.status).toBe(200)
@@ -123,7 +132,7 @@ describe('GET /api/agents/:name', () => {
    * Objectif: Vérifier qu'un nom d'agent inconnu déclenche une erreur 404 avec un message explicite
    * Retourne: HTTP 404 — { error: 'Aucun agent nommé "Unknown" n'a été trouvé' }
    */
-  it('retourne 404 si l\'agent n\'existe pas', async () => {
+  it("retourne 404 si l'agent n'existe pas", async () => {
     vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce(null)
     const res = await request(app).get('/api/agents/Unknown')
     expect(res.status).toBe(404)
@@ -134,14 +143,16 @@ describe('GET /api/agents/:name', () => {
 // ─── POST /api/agents ──────────────────────────────────────────────────
 
 describe('POST /api/agents', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : POST /api/agents — requête non authentifiée
    * Objectif: Vérifier que le middleware requireAuth bloque toute création sans header Authorization
    * Retourne: HTTP 401
    */
-  it('retourne 401 si aucun token n\'est fourni', async () => {
+  it("retourne 401 si aucun token n'est fourni", async () => {
     const res = await request(app)
       .post('/api/agents')
       .send({ agent_name: 'Neon', total_utilization: 12.5 })
@@ -183,11 +194,13 @@ describe('POST /api/agents', () => {
    * Objectif: Vérifier que Prisma crée l'agent et que la route retourne ses données
    * Retourne: HTTP 201 — objet agent avec agent_name 'Neon'
    */
-  it('retourne 201 avec l\'agent créé', async () => {
+  it("retourne 201 avec l'agent créé", async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
-    vi.mocked(prisma.agentStat.create).mockResolvedValueOnce(
-      { agent_name: 'Neon', total_utilization: '12.5', map_utilizations: null }
-    )
+    vi.mocked(prisma.agentStat.create).mockResolvedValueOnce({
+      agent_name: 'Neon',
+      total_utilization: '12.5',
+      map_utilizations: null,
+    })
     const res = await request(app)
       .post('/api/agents')
       .set('Authorization', 'Bearer valid-token')
@@ -201,9 +214,12 @@ describe('POST /api/agents', () => {
    * Objectif: Vérifier que l'erreur Prisma P2002 (contrainte d'unicité) est interceptée et convertie en 409
    * Retourne: HTTP 409 — { error: 'Un agent avec ce nom existe déjà' }
    */
-  it('retourne 409 si l\'agent existe déjà (erreur P2002)', async () => {
+  it("retourne 409 si l'agent existe déjà (erreur P2002)", async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
-    vi.mocked(prisma.agentStat.create).mockRejectedValueOnce({ code: 'P2002', message: 'Unique constraint' })
+    vi.mocked(prisma.agentStat.create).mockRejectedValueOnce({
+      code: 'P2002',
+      message: 'Unique constraint',
+    })
     const res = await request(app)
       .post('/api/agents')
       .set('Authorization', 'Bearer valid-token')
@@ -234,9 +250,11 @@ describe('POST /api/agents', () => {
    */
   it('retourne 201 avec le champ optionnel map_utilizations fourni', async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
-    vi.mocked(prisma.agentStat.create).mockResolvedValueOnce(
-      { agent_name: 'Neon', total_utilization: '12.5', map_utilizations: 'Ascent:15,Bind:10' }
-    )
+    vi.mocked(prisma.agentStat.create).mockResolvedValueOnce({
+      agent_name: 'Neon',
+      total_utilization: '12.5',
+      map_utilizations: 'Ascent:15,Bind:10',
+    })
     const res = await request(app)
       .post('/api/agents')
       .set('Authorization', 'Bearer valid-token')

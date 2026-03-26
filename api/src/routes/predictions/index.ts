@@ -9,7 +9,7 @@ const router = Router()
 // Route principale : /api/predictions
 /**
  * Ce routeur regroupe les endpoints liés aux prédictions.
- * 
+ *
  * Endpoints :
  *  - GET /api/predictions/agent?name=A : donne les statistiques d'un agent pour prédire son intérêt dans une composition
  */

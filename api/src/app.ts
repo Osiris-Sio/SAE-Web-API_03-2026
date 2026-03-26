@@ -23,7 +23,7 @@ app.use(express.json())
 
 // Sérialisation des BigInt en nombre (nécessaire pour det_match_plyr_id)
 app.set('json replacer', (_key: string, value: unknown) =>
-  typeof value === 'bigint' ? Number(value) : value
+  typeof value === 'bigint' ? Number(value) : value,
 )
 
 app.use('/api/auth', authRouter)

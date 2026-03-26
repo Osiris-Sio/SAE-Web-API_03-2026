@@ -29,7 +29,7 @@ router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const id = parseInt(req.params.id, 10)
     if (isNaN(id)) {
-      throw new AppError(400, 'L\'identifiant de l\'événement doit être un entier valide')
+      throw new AppError(400, "L'identifiant de l'événement doit être un entier valide")
     }
     const eventItem = await prisma.eventInfo.findUnique({
       where: { event_id: id },
@@ -85,7 +85,7 @@ router.put('/:id', requireAuth, async (req: Request, res: Response, next: NextFu
   try {
     const id = parseInt(req.params.id, 10)
     if (isNaN(id)) {
-      throw new AppError(400, 'L\'identifiant de l\'événement doit être un entier valide')
+      throw new AppError(400, "L'identifiant de l'événement doit être un entier valide")
     }
     const existing = await prisma.eventInfo.findUnique({ where: { event_id: id } })
     if (!existing) {
@@ -123,7 +123,7 @@ router.patch('/:id', requireAuth, async (req: Request, res: Response, next: Next
   try {
     const id = parseInt(req.params.id, 10)
     if (isNaN(id)) {
-      throw new AppError(400, 'L\'identifiant de l\'événement doit être un entier valide')
+      throw new AppError(400, "L'identifiant de l'événement doit être un entier valide")
     }
     const existing = await prisma.eventInfo.findUnique({ where: { event_id: id } })
     if (!existing) {
@@ -154,7 +154,7 @@ router.delete('/:id', requireAuth, async (req: Request, res: Response, next: Nex
   try {
     const id = parseInt(req.params.id, 10)
     if (isNaN(id)) {
-      throw new AppError(400, 'L\'identifiant de l\'événement doit être un entier valide')
+      throw new AppError(400, "L'identifiant de l'événement doit être un entier valide")
     }
     const existing = await prisma.eventInfo.findUnique({ where: { event_id: id } })
     if (!existing) {

@@ -61,7 +61,7 @@ router.get('/', async (req: Request, res: Response, next: NextFunction) => {
  * GET /api/matches/:id
  * Retourne un match complet avec ses relations :
  * maps, playerStats, economy, performance.
- * 
+ *
  * Paramètre :
  * id (int, obligatoire) : identifiant du match
  */
@@ -69,7 +69,7 @@ router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const id = parseInt(req.params.id, 10)
     if (isNaN(id)) {
-      throw new AppError(400, 'L\'identifiant du match doit être un entier valide')
+      throw new AppError(400, "L'identifiant du match doit être un entier valide")
     }
 
     const match = await prisma.match.findUnique({
@@ -158,10 +158,12 @@ router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunc
     res.status(201).json({ message: 'Match créé avec succès', ...newMatch })
   } catch (err: unknown) {
     if (
-      typeof err === 'object' && err !== null &&
-      'code' in err && (err as { code: string }).code === 'P2003'
+      typeof err === 'object' &&
+      err !== null &&
+      'code' in err &&
+      (err as { code: string }).code === 'P2003'
     ) {
-      next(new AppError(400, 'L\'event_id fourni ne correspond à aucun événement existant'))
+      next(new AppError(400, "L'event_id fourni ne correspond à aucun événement existant"))
     } else {
       next(err)
     }
@@ -178,7 +180,7 @@ router.put('/:id', requireAuth, async (req: Request, res: Response, next: NextFu
   try {
     const id = parseInt(req.params.id, 10)
     if (isNaN(id)) {
-      throw new AppError(400, 'L\'identifiant du match doit être un entier valide')
+      throw new AppError(400, "L'identifiant du match doit être un entier valide")
     }
     const existing = await prisma.match.findUnique({ where: { match_id: id } })
     if (!existing) {
@@ -186,10 +188,26 @@ router.put('/:id', requireAuth, async (req: Request, res: Response, next: NextFu
     }
 
     const {
-      team1, team2, event_id,
-      date_matches, time_matches, score1, score2, score, winner,
-      status, week, stage, match_title, event, date_overview,
-      format, teams, maps_played, patch, pick_ban_info,
+      team1,
+      team2,
+      event_id,
+      date_matches,
+      time_matches,
+      score1,
+      score2,
+      score,
+      winner,
+      status,
+      week,
+      stage,
+      match_title,
+      event,
+      date_overview,
+      format,
+      teams,
+      maps_played,
+      patch,
+      pick_ban_info,
     } = req.body
 
     if (!team1 || !team2) {
@@ -227,10 +245,12 @@ router.put('/:id', requireAuth, async (req: Request, res: Response, next: NextFu
     res.status(200).json({ message: 'Match mis à jour avec succès', ...updated })
   } catch (err: unknown) {
     if (
-      typeof err === 'object' && err !== null &&
-      'code' in err && (err as { code: string }).code === 'P2003'
+      typeof err === 'object' &&
+      err !== null &&
+      'code' in err &&
+      (err as { code: string }).code === 'P2003'
     ) {
-      next(new AppError(400, 'L\'event_id fourni ne correspond à aucun événement existant'))
+      next(new AppError(400, "L'event_id fourni ne correspond à aucun événement existant"))
     } else {
       next(err)
     }
@@ -246,7 +266,7 @@ router.patch('/:id', requireAuth, async (req: Request, res: Response, next: Next
   try {
     const id = parseInt(req.params.id, 10)
     if (isNaN(id)) {
-      throw new AppError(400, 'L\'identifiant du match doit être un entier valide')
+      throw new AppError(400, "L'identifiant du match doit être un entier valide")
     }
     const existing = await prisma.match.findUnique({ where: { match_id: id } })
     if (!existing) {
@@ -254,10 +274,26 @@ router.patch('/:id', requireAuth, async (req: Request, res: Response, next: Next
     }
 
     const {
-      team1, team2, event_id,
-      date_matches, time_matches, score1, score2, score, winner,
-      status, week, stage, match_title, event, date_overview,
-      format, teams, maps_played, patch, pick_ban_info,
+      team1,
+      team2,
+      event_id,
+      date_matches,
+      time_matches,
+      score1,
+      score2,
+      score,
+      winner,
+      status,
+      week,
+      stage,
+      match_title,
+      event,
+      date_overview,
+      format,
+      teams,
+      maps_played,
+      patch,
+      pick_ban_info,
     } = req.body
 
     const data: Record<string, unknown> = {}
@@ -286,10 +322,12 @@ router.patch('/:id', requireAuth, async (req: Request, res: Response, next: Next
     res.status(200).json({ message: 'Match mis à jour partiellement', ...updated })
   } catch (err: unknown) {
     if (
-      typeof err === 'object' && err !== null &&
-      'code' in err && (err as { code: string }).code === 'P2003'
+      typeof err === 'object' &&
+      err !== null &&
+      'code' in err &&
+      (err as { code: string }).code === 'P2003'
     ) {
-      next(new AppError(400, 'L\'event_id fourni ne correspond à aucun événement existant'))
+      next(new AppError(400, "L'event_id fourni ne correspond à aucun événement existant"))
     } else {
       next(err)
     }
@@ -304,7 +342,7 @@ router.delete('/:id', requireAuth, async (req: Request, res: Response, next: Nex
   try {
     const id = parseInt(req.params.id, 10)
     if (isNaN(id)) {
-      throw new AppError(400, 'L\'identifiant du match doit être un entier valide')
+      throw new AppError(400, "L'identifiant du match doit être un entier valide")
     }
     const existing = await prisma.match.findUnique({ where: { match_id: id } })
     if (!existing) {

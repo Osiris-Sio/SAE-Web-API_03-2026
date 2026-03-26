@@ -9,7 +9,12 @@ import { AppError } from './errorHandler.js'
 export async function requireAuth(req: Request, _res: Response, next: NextFunction): Promise<void> {
   const header = req.headers.authorization
   if (!header || !header.startsWith('Bearer ')) {
-    next(new AppError(401, 'Token d\'authentification manquant ou mal formaté, veuillez vous reconnecter'))
+    next(
+      new AppError(
+        401,
+        "Token d'authentification manquant ou mal formaté, veuillez vous reconnecter",
+      ),
+    )
     return
   }
   const token = header.slice(7)

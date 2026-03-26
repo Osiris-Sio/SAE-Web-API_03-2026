@@ -56,7 +56,9 @@ const mockUser = {
 // ─── POST /api/matches ────────────────────────────────────────────────────────
 
 describe('POST /api/matches', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : POST /api/matches — requête non authentifiée
@@ -129,13 +131,26 @@ describe('POST /api/matches', () => {
       .post('/api/matches')
       .set('Authorization', 'Bearer valid-token')
       .send({
-        team1: 'SEN', team2: 'NRG', event_id: 42,
-        date_matches: '2024-01-20', time_matches: '18:00',
-        score1: 2, score2: 1, score: '2-1', winner: 'SEN', status: 'Completed',
-        week: 'Week 1', stage: 'Regular Season', match_title: 'SEN vs NRG',
-        event: 'VCT Americas', date_overview: '2024-01-20T00:00:00.000Z',
-        format: 'Bo3', teams: 'SEN,NRG', maps_played: 3,
-        patch: '8.01', pick_ban_info: 'SEN picked Ascent',
+        team1: 'SEN',
+        team2: 'NRG',
+        event_id: 42,
+        date_matches: '2024-01-20',
+        time_matches: '18:00',
+        score1: 2,
+        score2: 1,
+        score: '2-1',
+        winner: 'SEN',
+        status: 'Completed',
+        week: 'Week 1',
+        stage: 'Regular Season',
+        match_title: 'SEN vs NRG',
+        event: 'VCT Americas',
+        date_overview: '2024-01-20T00:00:00.000Z',
+        format: 'Bo3',
+        teams: 'SEN,NRG',
+        maps_played: 3,
+        patch: '8.01',
+        pick_ban_info: 'SEN picked Ascent',
       })
     expect(res.status).toBe(201)
   })
@@ -147,7 +162,10 @@ describe('POST /api/matches', () => {
    */
   it("retourne 400 si l'event_id ne correspond à aucun événement (erreur FK Prisma P2003)", async () => {
     vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
-    vi.mocked(prisma.match.create).mockRejectedValueOnce({ code: 'P2003', message: 'FK constraint failed' })
+    vi.mocked(prisma.match.create).mockRejectedValueOnce({
+      code: 'P2003',
+      message: 'FK constraint failed',
+    })
     const res = await request(app)
       .post('/api/matches')
       .set('Authorization', 'Bearer valid-token')
@@ -175,7 +193,9 @@ describe('POST /api/matches', () => {
 // ─── Sérialisation BigInt ─────────────────────────────────────────────────────
 
 describe('Sérialisation BigInt dans les réponses JSON', () => {
-  beforeEach(() => { vi.clearAllMocks() })
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
 
   /**
    * Test    : Sérialisation BigInt — conversion automatique en nombre JSON

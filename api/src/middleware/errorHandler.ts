@@ -5,18 +5,21 @@ import type { Request, Response, NextFunction } from 'express'
 
 // Classe d'erreur personnalisée pour les erreurs
 export class AppError extends Error {
-  constructor(public readonly statusCode: number, message: string) {
+  constructor(
+    public readonly statusCode: number,
+    message: string,
+  ) {
     super(message)
     this.name = 'AppError'
   }
 }
 
-// Middleware de gestion des erreurs 
+// Middleware de gestion des erreurs
 export function errorHandler(
   err: unknown,
   _req: Request,
   res: Response,
-  _next: NextFunction
+  _next: NextFunction,
 ): void {
   if (err instanceof AppError) {
     res.status(err.statusCode).json({ error: err.message })
