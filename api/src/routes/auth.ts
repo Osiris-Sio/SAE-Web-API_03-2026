@@ -66,7 +66,16 @@ router.post('/login', async (req: Request, res: Response, next: NextFunction) =>
       throw new AppError(401, 'Email ou mot de passe incorrect')
     }
 
-    res.status(200).json({ message: 'Connexion réussie', token: user.token, username: user.username, email: user.email, is_admin: user.is_admin })
+    let token = user.token
+    if (!token) {
+      token = randomUUID()
+      await prisma.user.update({
+        where: { user_id: user.user_id },
+        data: { token },
+      })
+    }
+
+    res.status(200).json({ message: 'Connexion réussie', token, username: user.username, email: user.email, is_admin: user.is_admin })
   } catch (err) {
     next(err)
   }

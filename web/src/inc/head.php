@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/toast.css">
     <link rel="stylesheet" href="css/nav.css">
     <link rel="stylesheet" href="css/analyses.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     
     <script>
         const savedTheme = localStorage.getItem('theme') || 'light';
@@ -52,6 +53,7 @@
                                 <li><a href="index.php?action=data_matches">Matchs</a></li>
                                 <li><a href="index.php?action=data_players">Joueurs</a></li>
                                 <li><a href="index.php?action=data_events">Événements</a></li>
+                                <li><a href="index.php?action=data_predictions">Prédictions</a></li>
                             </ul>
                         </details>
                     </li>
@@ -96,10 +98,3 @@
             <?php unset($_SESSION['flash_success']); ?>
         <?php } ?>
     </div>
-
-    <script src="js/theme.js"></script>
-    <script src="js/toast.js"></script>
-    <script src="js/password-toggle.js"></script>
-    <script src="js/nav.js"></script>
-</body>
-</html>
