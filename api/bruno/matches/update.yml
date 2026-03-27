@@ -1,0 +1,33 @@
+info:
+  name: Modifier un match (PUT)
+  type: http
+  seq: 4
+
+http:
+  method: PUT
+  url: "{{Urlapi}}/matches/378662"
+  headers:
+    - name: Authorization
+      value: "Bearer {{token}}"
+      enabled: true
+  body:
+    type: json
+    data: |
+      {
+        "team1": "Gen.G",
+        "team2": "Sentinels",
+        "event_id": 1,
+        "score1": 2,
+        "score2": 0,
+        "score": "2-0",
+        "winner": "Gen.G",
+        "status": "Completed",
+        "stage": "Group Stage"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,21 @@
+info:
+  name: Supprimer un agent (DELETE)
+  type: http
+  seq: 5
+
+http:
+  method: DELETE
+  url: "{{Urlapi}}/agents/Jett"
+  headers:
+    - name: Authorization
+      value: "Bearer {{token}}"
+      enabled: true
+  body:
+    type: none
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,26 @@
+info:
+  name: Modifier un agent (PUT)
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{Urlapi}}/agents/Jett"
+  headers:
+    - name: Authorization
+      value: "Bearer {{token}}"
+      enabled: true
+  body:
+    type: json
+    data: |
+      {
+        "total_utilization": 35.0,
+        "map_utilizations": "{'Ascent': 90.0, 'Bind': 70.0}"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

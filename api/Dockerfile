@@ -2,18 +2,16 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-# 1. Dépendances
+# On installe les dépendances au build de l'image
 COPY package*.json ./
 RUN npm install
 
-# 2. Schéma Prisma (obligatoire avant generate)
-COPY prisma ./prisma
-
-# 3. Génération du client Prisma
-RUN npx prisma generate
-
-# 4. Code applicatif
+# Copie de tout le projet
 COPY . .
 
+# La génération Prisma et le démarrage sont gérés par le docker-compose
+# pour permettre la synchronisation dynamique avec les volumes.
+
 EXPOSE 3070
+
 CMD ["npm", "run", "dev"]

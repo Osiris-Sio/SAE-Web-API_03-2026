@@ -1,0 +1,29 @@
+info:
+  name: Creer un match
+  type: http
+  seq: 3
+
+http:
+  method: POST
+  url: "{{Urlapi}}/matches"
+  headers:
+    - name: Authorization
+      value: "Bearer {{token}}"
+      enabled: true
+  body:
+    type: json
+    data: |
+      {
+        "team1": "SEN",
+        "team2": "NRG",
+        "event_id": 1,
+        "stage": "Regular Season",
+        "status": "Completed"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,25 @@
+info:
+  name: Modifier partiellement une map (PATCH)
+  type: http
+  seq: 4
+
+http:
+  method: PATCH
+  url: "{{Urlapi}}/maps/Ascent"
+  headers:
+    - name: Authorization
+      value: "Bearer {{token}}"
+      enabled: true
+  body:
+    type: json
+    data: |
+      {
+        "times_played": 12
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
