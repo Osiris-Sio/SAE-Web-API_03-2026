@@ -1,0 +1,27 @@
+info:
+  name: Modifier partiellement un match (PATCH)
+  type: http
+  seq: 5
+
+http:
+  method: PATCH
+  url: "{{Urlapi}}/matches/378662"
+  headers:
+    - name: Authorization
+      value: "Bearer {{token}}"
+      enabled: true
+  body:
+    type: json
+    data: |
+      {
+        "status": "Upcoming",
+        "score1": 0,
+        "score2": 0
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

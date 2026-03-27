@@ -1,0 +1,60 @@
+/* Style pour le logo dans le header */
+.header-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none !important;
+}
+
+.header-logo-image {
+    width: 2.4rem;
+    height: 2.4rem;
+    display: flex;
+    align-items: center;
+}
+
+.header-logo-image svg {
+    width: 100%;
+    height: auto;
+}
+
+/* Style pour les logos dans le footer */
+.footer-global {
+    text-align: center;
+    margin-top: 60px;
+    padding-top: 20px;
+    border-top: 1px solid var(--pico-muted-border-color);
+}
+
+.footer-logos {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 15px;
+}
+
+.footer-logo-item {
+    height: 35px;
+    width: auto;
+    opacity: 0.6;
+    transition: opacity 0.3s ease, transform 0.2s ease;
+}
+
+.footer-logo-item:hover {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+/* Adaptation pour les logos selon le thème via Pico CSS dark mode */
+[data-theme="dark"] .jrcandev-logo {
+    filter: brightness(0) invert(1); /* Devient blanc pour être visible sur fond sombre */
+}
+
+[data-theme="dark"] .footer-logo-item {
+    filter: brightness(0.8);
+}
+
+[data-theme="dark"] .footer-logo-item:hover {
+    filter: brightness(1);
+}

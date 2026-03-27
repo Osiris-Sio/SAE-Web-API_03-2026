@@ -1,0 +1,38 @@
+info:
+  name: Modifier un joueur (PUT)
+  type: http
+  seq: 3
+
+http:
+  method: PUT
+  url: "{{Urlapi}}/players/9"
+  headers:
+    - name: Authorization
+      value: "Bearer {{token}}"
+      enabled: true
+  body:
+    type: json
+    data: |
+      {
+        "player": "TenZ",
+        "player_name": "TenZ",
+        "team": "SEN",
+        "agents": "['Omen', 'Gekko', 'Kayo']",
+        "agents_count": 3,
+        "rounds": 361,
+        "rating": 1.12,
+        "acs": 215.0,
+        "kd_ratio": 1.10,
+        "kast": "75%",
+        "adr": 140.0,
+        "kills": 275,
+        "deaths": 250,
+        "assists": 160
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

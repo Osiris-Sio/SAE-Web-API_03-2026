@@ -1,0 +1,6 @@
+name: sae-webapi
+variables:
+  - name: Urlapi
+    value: http://localhost:3070/api
+  - name: token
+    value: a9ecf406-d9cc-4219-9a70-9011dd1d431d

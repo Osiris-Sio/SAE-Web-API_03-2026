@@ -1,0 +1,21 @@
+info:
+  name: Liste toutes les maps
+  type: http
+  seq: 1
+
+http:
+  method: GET
+  url: "{{Urlapi}}/maps"
+  params:
+    - name: sort
+      value: desc
+      enabled: false
+  body:
+    type: none
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
