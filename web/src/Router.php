@@ -20,13 +20,11 @@ class Router {
                 require_once dirname(__FILE__) . '/legal/controllers/legal.php';
                 Legal::handleRequest();
                 break;
-            case 'predictions':
             case 'data_agents':
             case 'data_maps':
             case 'data_matches':
             case 'data_players':
             case 'data_events':
-            case 'data_predictions':
             case 'add_agent':
             case 'add_map':
             case 'add_match':
@@ -44,6 +42,12 @@ class Router {
             case 'delete_event':
                 require_once dirname(__FILE__) . '/analyses/controllers/analyses.php';
                 Analyses::handleRequest();
+                break;
+            case 'predictions':
+            case 'pred_agent':
+            case 'pred_duel':
+                require_once dirname(__FILE__) . '/predictions/controllers/predictions.php';
+                Predictions::handleRequest();
                 break;
             case 'home':
             default:
