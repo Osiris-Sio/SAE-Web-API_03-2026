@@ -62,7 +62,7 @@ Le projet est entièrement conteneurisé avec **Docker** et repose sur une archi
 
 3. Accédez aux services :
    - **Site Web** : [http://localhost:8080](http://localhost:8080)
-   - **API (Swagger)** : [http://localhost:3070/api-docs](http://localhost:3070/api-docs)
+   - **API (Swagger)** : [http://localhost:3070/api-docs](http://localhost:3070/api/docs/)
 
 ---
 
