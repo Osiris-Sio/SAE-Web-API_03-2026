@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="css/toast.css">
     <link rel="stylesheet" href="css/nav.css">
     <link rel="stylesheet" href="css/analyses.css">
+    <link rel="stylesheet" href="css/predictions.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js" defer></script>
     
     <script>
@@ -53,7 +54,16 @@
                                 <li><a href="index.php?action=data_matches">Matchs</a></li>
                                 <li><a href="index.php?action=data_players">Joueurs</a></li>
                                 <li><a href="index.php?action=data_events">Événements</a></li>
-                                <li><a href="index.php?action=data_predictions">Prédictions</a></li>
+
+                            </ul>
+                        </details>
+                    </li>
+                    <li>
+                        <details class="dropdown">
+                            <summary>Prédictions</summary>
+                            <ul>
+                                <li><a href="index.php?action=pred_agent">Oracle Agent</a></li>
+                                <li><a href="index.php?action=pred_duel">Duel 1v1</a></li>
                             </ul>
                         </details>
                     </li>

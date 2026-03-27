@@ -35,7 +35,7 @@ FOR EACH ROW
 EXECUTE FUNCTION update_player_kd_ratio();
 
 
--- 2. Fonction suivante qui savoir qui a le plus de chance de remporter un 1v1 entre deux joueurs.
+-- 2. Fonction suivante qui va permettre de savoir qui a le plus de chance de remporter un 1v1 entre deux joueurs.
 CREATE OR REPLACE FUNCTION get_duel_predict(player_a_name VARCHAR, player_b_name VARCHAR)
 RETURNS TEXT AS $$
 DECLARE

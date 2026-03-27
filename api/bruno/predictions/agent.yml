@@ -5,7 +5,7 @@ info:
 
 http:
   method: GET
-  url: "{{Urlapi}}/predictions/agent"
+  url: "{{Urlapi}}/predictions/agent?name=Jett"
   params:
     - name: name
       value: "Jett"
