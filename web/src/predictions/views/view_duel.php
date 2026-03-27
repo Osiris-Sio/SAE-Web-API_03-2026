@@ -29,7 +29,7 @@
             <?php } ?>
         </select>
 
-        <button type="submit" class="contrast" style="grid-column: span 3;">Lancer la Simulation</button>
+        <button type="submit" class="contrast duel-submit">Lancer la Simulation</button>
     </form>
 
     <div class="margin-top">
@@ -61,16 +61,15 @@
             </div>
 
             <!-- Résumé du Duel -->
-            <article class="text-center" style="background: rgba(var(--pico-primary-rgb), 0.05);">
-                <header>Verdict de l'IA</header>
-                <p style="font-size: 1.2rem;">
+            <article class="text-center article-subtle">
+                <header>Verdict</header>
+                <p class="large-text">
                     <?php if ($pred['egalite']) { ?>
                         🤝 Duel extrêmement serré, issue imprévisible !
                     <?php } else { ?>
                         🚀 <strong><?= htmlspecialchars($pred['gagnant_predit']); ?></strong> a un avantage statistique.
                     <?php } ?>
                 </p>
-                <footer><small><?= htmlspecialchars($pred['methode']); ?></small></footer>
             </article>
 
         <?php } elseif ($data['player_a'] || $data['player_b']) { ?>

@@ -44,7 +44,7 @@
                     </div>
                 </div>
 
-                <footer style="font-style: italic; background: rgba(var(--pico-primary-rgb), 0.05); padding: 1rem;">
+                <footer class="text-italic article-subtle">
                     💡 Recommandation : <strong>"<?= htmlspecialchars($pred['prediction']['recommandation'] ?? 'Analyse indisponible.'); ?>"</strong>
                 </footer>
             </article>

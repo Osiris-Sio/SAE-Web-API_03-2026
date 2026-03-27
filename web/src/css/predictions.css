@@ -39,6 +39,15 @@
     color: var(--pico-ins-color);
 }
 
+.duel-submit { grid-column: span 3; }
+
+.article-subtle { background: rgba(var(--pico-primary-rgb), 0.05); }
+
+.text-italic { font-style: italic; }
+
+.large-text { font-size: 1.2rem; }
+
 .text-right { text-align: right; }
 .text-center { text-align: center; }
 .margin-top { margin-top: 2rem; }
+
