@@ -5,13 +5,13 @@ info:
 
 http:
   method: GET
-  url: "{{Urlapi}}/predictions/duel"
+  url: "{{Urlapi}}/predictions/duel?player_a=TenZ&player_b=aspas"
   params:
     - name: player_a
       value: "TenZ"
       enabled: true
     - name: player_b
-      value: "ScreaM"
+      value: "aspas"
       enabled: true
   headers:
     - name: Authorization
