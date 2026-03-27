@@ -46,15 +46,29 @@
     transform: scale(1.05);
 }
 
-/* Adaptation pour les logos selon le thème via Pico CSS dark mode */
-[data-theme="dark"] .jrcandev-logo {
-    filter: brightness(0) invert(1); /* Devient blanc pour être visible sur fond sombre */
+/* Adaptation spécifique pour Osiris Corporation (Double visuels) */
+
+/* Comportement par défaut (Masque les versions inadaptées) */
+.logo-osiris-dark, .logo-osiris-light {
+    display: none;
 }
 
-[data-theme="dark"] .footer-logo-item {
-    filter: brightness(0.8);
+/* Mode Sombre : On affiche uniquement la version blanche */
+[data-theme="dark"] .logo-osiris-dark {
+    display: inline-block;
 }
 
-[data-theme="dark"] .footer-logo-item:hover {
-    filter: brightness(1);
+/* Mode Clair : On affiche uniquement la version noire */
+[data-theme="light"] .logo-osiris-light {
+    display: inline-block;
+}
+
+/* Transition et Opacité douce */
+.footer-logo-item {
+    opacity: 0.7;
+    transition: opacity 0.3s ease;
+}
+
+.footer-logo-item:hover {
+    opacity: 1;
 }

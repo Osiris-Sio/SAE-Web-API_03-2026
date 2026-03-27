@@ -18,6 +18,7 @@
                         <th scope="col">Jouée</th>
                         <th scope="col">Vict. Attaque</th>
                         <th scope="col">Vict. Défense</th>
+                        <?php if ($data['is_admin']) { ?><th scope="col">Actions</th><?php } ?>
                     </tr>
                 </thead>
                 <tbody>
@@ -27,6 +28,13 @@
                             <td><?= htmlspecialchars($map['times_played'] ?? 0); ?></td>
                             <td class="stat-win-attack"><?= htmlspecialchars(trim($map['attack_win_percent'] ?? '0', '%')) . '%'; ?></td>
                             <td class="stat-win-defense"><?= htmlspecialchars(trim($map['defense_win_percent'] ?? '0', '%')) . '%'; ?></td>
+                            <?php if ($data['is_admin']) { ?>
+                                <td style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                                    <a href="index.php?action=edit_map&id=<?= urlencode($map['map_name']); ?>" title="Modifier" style="text-decoration: none;">✏️</a>
+                                    <a href="index.php?action=delete_map&id=<?= urlencode($map['map_name']); ?>" 
+                                       onclick="return confirm('Supprimer cette carte ?')" title="Supprimer" style="text-decoration: none;">🗑️</a>
+                                </td>
+                            <?php } ?>
                         </tr>
                     <?php } ?>
                 </tbody>

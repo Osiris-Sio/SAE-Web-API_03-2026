@@ -18,6 +18,7 @@
                         <th scope="col">Équipe</th>
                         <th scope="col">ACS</th>
                         <th scope="col">K/D</th>
+                        <?php if ($data['is_admin']) { ?><th scope="col">Actions</th><?php } ?>
                     </tr>
                 </thead>
                 <tbody>
@@ -31,6 +32,13 @@
                             <td><?= htmlspecialchars($player['team'] ?? 'N/A'); ?></td>
                             <td><?= htmlspecialchars($player['acs'] ?? '0'); ?></td>
                             <td><?= htmlspecialchars($player['kd_ratio'] ?? '0.0'); ?></td>
+                            <?php if ($data['is_admin']) { ?>
+                                <td style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                                    <a href="index.php?action=edit_player&id=<?= urlencode($player['player_id']); ?>" title="Modifier" style="text-decoration: none;">✏️</a>
+                                    <a href="index.php?action=delete_player&id=<?= urlencode($player['player_id']); ?>" 
+                                       onclick="return confirm('Supprimer ce joueur ?')" title="Supprimer" style="text-decoration: none;">🗑️</a>
+                                </td>
+                            <?php } ?>
                         </tr>
                     <?php $count++; } ?>
                 </tbody>

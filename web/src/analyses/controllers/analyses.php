@@ -34,81 +34,105 @@ class Analyses {
         ];
 
         /**
-         * Traitement de l'ajout de données (Réservé aux admins)
+         * Traitement de la suppression (Réservé aux admins)
          */
-        if ($_SERVER['REQUEST_METHOD'] === 'POST' && strpos($action, 'add_') === 0) {
+        if (strpos($action, 'delete_') === 0 && $isAdmin) {
+            $type = str_replace('delete_', '', $action);
+            $id = $_GET['id'] ?? '';
+            $endpoint = "/$type" . "s/$id"; // Ex: /agents/Jett ou /matches/123
+            
+            // Cas particuliers de pluriels ou d'endpoints
+            if ($type === 'match') $endpoint = "/matches/$id";
+            
+            $response = ApiClient::delete($endpoint);
+            if ($response['success']) {
+                $_SESSION['flash_success'] = "Suppression réussie !";
+            } else {
+                $_SESSION['flash_error'] = "Erreur lors de la suppression.";
+            }
+            header('Location: index.php?action=data_' . $type . 's');
+            exit();
+        }
+
+        /**
+         * Traitement de l'ajout et de la modification (Réservé aux admins)
+         */
+        if ($_SERVER['REQUEST_METHOD'] === 'POST' && (strpos($action, 'add_') === 0 || strpos($action, 'edit_') === 0)) {
             if (!$isAdmin) {
-                $_SESSION['flash_error'] = "Action non autorisée. Vous devez être administrateur.";
+                $_SESSION['flash_error'] = "Action non autorisée.";
                 header('Location: index.php?action=analyses');
                 exit();
             }
 
-            $endpoint = '';
-            $redirect = '';
+            $isEdit = strpos($action, 'edit_') === 0;
+            $type = $isEdit ? str_replace('edit_', '', $action) : str_replace('add_', '', $action);
+            $id = $_GET['id'] ?? '';
+            
+            $endpoint = "/$type" . "s" . ($isEdit ? "/$id" : "");
+            if ($type === 'match') $endpoint = "/matches" . ($isEdit ? "/$id" : "");
+
             $payload = [];
-
-            switch ($action) {
-                case 'add_agent':
-                    $endpoint = '/agents'; $redirect = 'data_agents';
+            switch ($type) {
+                case 'agent':
+                    $payload = ['agent_name' => $_POST['agent_name'], 'total_utilization' => (float)$_POST['total_utilization']];
+                    break;
+                case 'map':
                     $payload = [
-                        'agent_name' => $_POST['agent_name'] ?? '',
-                        'total_utilization' => (float)($_POST['total_utilization'] ?? 0)
+                        'map_name' => $_POST['map_name'],
+                        'times_played' => (int)$_POST['times_played'],
+                        'attack_win_percent' => $_POST['attack_win_percent'],
+                        'defense_win_percent' => (100 - (int)$_POST['attack_win_percent']) . '%'
                     ];
                     break;
-                case 'add_map':
-                    $endpoint = '/maps'; $redirect = 'data_maps';
-                    $attack_val = (int)str_replace('%', '', $_POST['attack_win_percent'] ?? '0');
-                    $defense_val = 100 - $attack_val;
+                case 'match':
                     $payload = [
-                        'map_name' => $_POST['map_name'] ?? '',
-                        'times_played' => (int)($_POST['times_played'] ?? 0),
-                        'attack_win_percent' => $attack_val . '%',
-                        'defense_win_percent' => $defense_val . '%'
+                        'event_id' => (int)$_POST['event_id'], 'match_title' => $_POST['match_title'],
+                        'team1' => $_POST['team1'], 'team2' => $_POST['team2'],
+                        'score' => $_POST['score'], 'date_matches' => $_POST['date_matches']
                     ];
                     break;
-                case 'add_match':
-                    $endpoint = '/matches'; $redirect = 'data_matches';
+                case 'player':
                     $payload = [
-                        'event_id' => (int)($_POST['event_id'] ?? 0),
-                        'team1' => $_POST['team1'] ?? '',
-                        'score' => $_POST['score'] ?? '',
-                        'team2' => $_POST['team2'] ?? '',
-                        'match_title' => $_POST['match_title'] ?? '',
-                        'date_matches' => $_POST['date_matches'] ?? ''
+                        'player' => $_POST['player'], 'team' => $_POST['team'],
+                        'rating' => (float)$_POST['rating'], 'acs' => (int)$_POST['acs'], 'kd_ratio' => (float)$_POST['kd_ratio']
                     ];
                     break;
-                case 'add_player':
-                    $endpoint = '/players'; $redirect = 'data_players';
+                case 'event':
                     $payload = [
-                        'player' => $_POST['player'] ?? '',
-                        'team' => $_POST['team'] ?? '',
-                        'rating' => (float)($_POST['rating'] ?? 0),
-                        'acs' => (int)($_POST['acs'] ?? 0),
-                        'kd_ratio' => (float)($_POST['kd_ratio'] ?? 0)
-                    ];
-                    break;
-                case 'add_event':
-                    $endpoint = '/events'; $redirect = 'data_events';
-                    $payload = [
-                        'title' => $_POST['title'] ?? '',
-                        'subtitle' => $_POST['subtitle'] ?? '',
-                        'dates' => $_POST['dates'] ?? '',
-                        'prize_pool' => $_POST['prize_pool'] ?? '',
-                        'location' => $_POST['location'] ?? ''
+                        'title' => $_POST['title'], 'subtitle' => $_POST['subtitle'],
+                        'dates' => $_POST['dates'], 'prize_pool' => $_POST['prize_pool'], 'location' => $_POST['location']
                     ];
                     break;
             }
 
-            if ($endpoint) {
-                $response = ApiClient::post($endpoint, $payload);
-                if ($response['success']) {
-                    $_SESSION['flash_success'] = "Ajout réussi !";
-                    header('Location: index.php?action=' . $redirect);
-                    exit();
-                } else {
-                    $_SESSION['flash_error'] = "Erreur : " . ($response['data']['message'] ?? 'Erreur inconnue');
-                }
+            $response = $isEdit ? ApiClient::put($endpoint, $payload) : ApiClient::post($endpoint, $payload);
+            
+            if ($response['success']) {
+                $_SESSION['flash_success'] = ($isEdit ? "Modification" : "Ajout") . " réussi !";
+                header('Location: index.php?action=data_' . $type . 's');
+                exit();
+            } else {
+                $_SESSION['flash_error'] = "Erreur : " . ($response['data']['message'] ?? 'Erreur inconnue');
             }
+        }
+
+        // Si on demande la vue de modification, on charge d'abord les données actuelles
+        if (strpos($action, 'edit_') === 0 && $isAdmin) {
+            $type = str_replace('edit_', '', $action);
+            $id = $_GET['id'] ?? '';
+            $endpoint = "/$type" . "s/$id";
+            if ($type === 'match') $endpoint = "/matches/$id";
+            
+            $response = ApiClient::get($endpoint);
+            $data['values'] = $response['success'] ? $response['data'] : [];
+            
+            if ($type === 'match') {
+                $respEvents = ApiClient::get('/events');
+                $data['events'] = ($respEvents['success']) ? $respEvents['data'] : [];
+            }
+
+            require_once dirname(__FILE__) . '/../views/add_analysis.php'; // On réutilise add_analysis pour edit
+            return;
         }
 
         /**

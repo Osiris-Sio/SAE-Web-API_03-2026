@@ -4,24 +4,26 @@
         <header>
             <hgroup>
                 <?php
-                    $title = "Ajouter une donnée";
-                    $back_action = 'analyses';
-                    if ($data['current_view'] === 'add_agent') { $title = "Ajouter un Agent"; $back_action = 'data_agents'; }
-                    if ($data['current_view'] === 'add_map') { $title = "Ajouter une Map"; $back_action = 'data_maps'; }
-                    if ($data['current_view'] === 'add_match') { $title = "Ajouter un Match"; $back_action = 'data_matches'; }
-                    if ($data['current_view'] === 'add_player') { $title = "Ajouter un Joueur"; $back_action = 'data_players'; }
-                    if ($data['current_view'] === 'add_event') { $title = "Ajouter un Événement"; $back_action = 'data_events'; }
+                    $isEdit = strpos($data['current_view'], 'edit_') === 0;
+                    $type = $isEdit ? str_replace('edit_', '', $data['current_view']) : str_replace('add_', '', $data['current_view']);
+                    $typeLabels = [
+                        'agent' => 'un Agent', 'map' => 'une Map', 'match' => 'un Match', 
+                        'player' => 'un Joueur', 'event' => 'un Événement'
+                    ];
+                    
+                    $title = ($isEdit ? "Modifier " : "Ajouter ") . ($typeLabels[$type] ?? 'une donnée');
+                    $back_action = 'data_' . $type . 's';
                 ?>
                 <h1><?= $title; ?></h1>
-                <p>Veuillez remplir le formulaire ci-dessous</p>
+                <p><?= $isEdit ? "Modifiez les informations ci-dessous" : "Veuillez remplir le formulaire ci-dessous"; ?></p>
             </hgroup>
         </header>
 
         <article>
-            <form method="POST" action="index.php?action=<?= htmlspecialchars($data['current_view']); ?>">
+            <form method="POST" action="index.php?action=<?= htmlspecialchars($data['current_view']); ?><?= isset($_GET['id']) ? '&id='.urlencode($_GET['id']) : ''; ?>">
                 
                 <!-- AGENTS -->
-                <?php if ($data['current_view'] === 'add_agent') { ?>
+                <?php if ($type === 'agent') { ?>
                     <label for="agent_name">Nom de l'Agent</label>
                     <input type="text" id="agent_name" name="agent_name" placeholder="Ex: Jett" value="<?= htmlspecialchars($data['values']['agent_name'] ?? ''); ?>" required>
                     
@@ -30,7 +32,7 @@
                 <?php } ?>
 
                 <!-- MAPS -->
-                <?php if ($data['current_view'] === 'add_map') { ?>
+                <?php if ($type === 'map') { ?>
                     <label for="map_name">Nom de la Map</label>
                     <input type="text" id="map_name" name="map_name" placeholder="Ex: Ascent" value="<?= htmlspecialchars($data['values']['map_name'] ?? ''); ?>" required>
                     
@@ -42,7 +44,7 @@
                 <?php } ?>
 
                 <!-- MATCHS -->
-                <?php if ($data['current_view'] === 'add_match') { ?>
+                <?php if ($type === 'match') { ?>
                     <div>
                         <label for="event_id">Événement associé</label>
                         <select id="event_id" name="event_id" required>
@@ -77,7 +79,7 @@
                 <?php } ?>
 
                 <!-- JOUEURS -->
-                <?php if ($data['current_view'] === 'add_player') { ?>
+                <?php if ($type === 'player') { ?>
                     <label for="player">Nom du Joueur</label>
                     <input type="text" id="player" name="player" placeholder="Ex: TenZ" value="<?= htmlspecialchars($data['values']['player'] ?? ''); ?>" required>
 
@@ -101,7 +103,7 @@
                 <?php } ?>
 
                 <!-- ÉVÉNEMENTS -->
-                <?php if ($data['current_view'] === 'add_event') { ?>
+                <?php if ($type === 'event') { ?>
                     <label for="title">Titre de l'Événement</label>
                     <input type="text" id="title" name="title" placeholder="Ex: VCT Champions 2024" value="<?= htmlspecialchars($data['values']['title'] ?? ''); ?>" required>
 
@@ -128,7 +130,7 @@
 
                 <div style="display: flex; gap: 1rem; margin-top: 2rem;">
                     <a href="index.php?action=<?= htmlspecialchars($back_action); ?>" role="button" class="secondary" style="margin-bottom: 0; flex: 1;">Annuler</a>
-                    <button type="submit" style="margin-bottom: 0; flex: 1;">Confirmer l'ajout</button>
+                    <button type="submit" style="margin-bottom: 0; flex: 1;"><?= $isEdit ? "Enregistrer les modifications" : "Confirmer l'ajout"; ?></button>
                 </div>
             </form>
         </article>

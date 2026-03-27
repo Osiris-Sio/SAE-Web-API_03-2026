@@ -77,4 +77,58 @@ class ApiClient {
             'data' => $decoded
         ];
     }
+    /**
+     * Effectue une requête PUT vers l'API
+     */
+    public static function put($endpoint, $data) {
+        $url = self::$baseUrl . $endpoint;
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "PUT"); // Force le verbe PUT
+        curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode($data));
+        
+        $headers = array('Content-Type:application/json');
+        if (isset($_SESSION['token'])) {
+            $headers[] = 'Authorization: Bearer ' . $_SESSION['token'];
+        }
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 6);
+        
+        $response = curl_exec($ch);
+        $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        
+        return [
+            'status' => $status,
+            'success' => ($status >= 200 && $status < 300),
+            'data' => json_decode($response, true)
+        ];
+    }
+
+    /**
+     * Effectue une requête DELETE vers l'API
+     */
+    public static function delete($endpoint) {
+        $url = self::$baseUrl . $endpoint;
+        $ch = curl_init($url);
+        curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+        curl_setopt($ch, CURLOPT_CUSTOMREQUEST, "DELETE"); // Force le verbe DELETE
+        
+        $headers = array('Content-Type:application/json');
+        if (isset($_SESSION['token'])) {
+            $headers[] = 'Authorization: Bearer ' . $_SESSION['token'];
+        }
+        curl_setopt($ch, CURLOPT_HTTPHEADER, $headers);
+        curl_setopt($ch, CURLOPT_TIMEOUT, 6);
+        
+        $response = curl_exec($ch);
+        $status = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+        curl_close($ch);
+        
+        return [
+            'status' => $status,
+            'success' => ($status >= 200 && $status < 300),
+            'data' => json_decode($response, true)
+        ];
+    }
 }

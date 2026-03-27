@@ -15,6 +15,7 @@
                         <th scope="col">Équipe 1</th>
                         <th scope="col">Score</th>
                         <th scope="col">Équipe 2</th>
+                        <?php if ($data['is_admin']) { ?><th scope="col">Actions</th><?php } ?>
                     </tr>
                 </thead>
                 <tbody>
@@ -24,6 +25,13 @@
                             <td><strong><?= htmlspecialchars($match['team1'] ?? ''); ?></strong></td>
                             <td><?= htmlspecialchars($match['score'] ?? 'vs'); ?></td>
                             <td><strong><?= htmlspecialchars($match['team2'] ?? ''); ?></strong></td>
+                            <?php if ($data['is_admin']) { ?>
+                                <td style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                                    <a href="index.php?action=edit_match&id=<?= urlencode($match['match_id']); ?>" title="Modifier" style="text-decoration: none;">✏️</a>
+                                    <a href="index.php?action=delete_match&id=<?= urlencode($match['match_id']); ?>" 
+                                       onclick="return confirm('Supprimer ce match ?')" title="Supprimer" style="text-decoration: none;">🗑️</a>
+                                </td>
+                            <?php } ?>
                         </tr>
                     <?php } ?>
                 </tbody>

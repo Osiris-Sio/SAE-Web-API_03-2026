@@ -189,4 +189,5 @@ INSERT INTO event_info (event_id, title) VALUES (1, 'Valorant Champions 2024') O
 UPDATE event_info SET url='https://www.vlr.gg/event/2097/valorant-champions-2024', subtitle='The final event of the 2024 circuit', dates='Aug 1 - 25, 2024', prize_pool='\$2,250,000 USD', location='Seoul, Incheon' WHERE event_id=1;
 
 INSERT INTO users (username, email, password_hash, is_admin) VALUES ('Admin', 'admin@valOracle.com', '00c3c687fd5ca9de18468493218306c09ab815811406cf4734392ea47f77f1aa', TRUE);
+INSERT INTO users (username, email, password_hash, is_admin) VALUES ('DefaultUser', 'user@valOracle.com', '618e5950370876d75dbf6993e3aff9765975df84cda7c0e1efc2dedbce88ef31', FALSE);
 
