@@ -4,7 +4,10 @@
     <footer class="container footer-global">
         <div class="footer-logos">
             <a href="#" title="Osiris Corporation">
-                <img src="img/logo_osiris-corporation.svg" alt="Osiris Corporation" class="footer-logo-item">
+                <!-- Version pour thème clair (logo noir) -->
+                <img src="img/logo_osiris-corporation-light.svg" alt="Osiris Corporation" class="footer-logo-item logo-osiris-dark">
+                <!-- Version pour thème sombre (logo blanc) -->
+                <img src="img/logo_osiris-corporation-dark.svg" alt="Osiris Corporation" class="footer-logo-item logo-osiris-light">
             </a>
             <a href="https://www.jrcan.dev/" target="_blank" title="JrCanDev">
                 <img src="img/logo_JrCanDev.png" alt="JrCanDev" class="footer-logo-item jrcandev-logo">

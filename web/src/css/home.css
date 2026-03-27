@@ -6,17 +6,26 @@ body {
 
 html {
     background-color: var(--pico-background-color);
-    background-image: url('../img/background-home.png');
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
-    background-blend-mode: multiply;
     transition: background 0.3s ease;
 }
 
-[data-theme="light"] {
-    background-color: #f0f2f5; 
+/* Mode Sombre : Voile noir à 85% */
+[data-theme="dark"], html:not([data-theme="light"]) {
+    background-image:
+        linear-gradient(rgba(15, 25, 35, 0.85), rgba(15, 25, 35, 0.85)),
+        url('../img/background-home.png');
 }
+
+/* Mode Clair : Voile blanc à 92% pour un effet "fondu" */
+[data-theme="light"] {
+    background-image:
+        linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)),
+        url('../img/background-home.png');
+}
+
 
 /* --- HERO SECTION : Centrage complet --- */
 .hero-section {

@@ -18,6 +18,7 @@
                         <th scope="col">Agent</th>
                         <th scope="col">Utilisation (%)</th>
                         <th scope="col">Status</th>
+                        <?php if ($data['is_admin']) { ?><th scope="col">Actions</th><?php } ?>
                     </tr>
                 </thead>
                 <tbody>
@@ -33,6 +34,13 @@
                                     else echo '<small>📉 Occasionnel</small>';
                                 ?>
                             </td>
+                            <?php if ($data['is_admin']) { ?>
+                                <td style="display: flex; gap: 0.5rem; justify-content: flex-end;">
+                                    <a href="index.php?action=edit_agent&id=<?= urlencode($agent['agent_name']); ?>" title="Modifier" style="text-decoration: none;">✏️</a>
+                                    <a href="index.php?action=delete_agent&id=<?= urlencode($agent['agent_name']); ?>" 
+                                       onclick="return confirm('Supprimer cet agent ?')" title="Supprimer" style="text-decoration: none;">🗑️</a>
+                                </td>
+                            <?php } ?>
                         </tr>
                     <?php } ?>
                 </tbody>

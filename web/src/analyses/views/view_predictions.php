@@ -21,42 +21,79 @@
     </form>
 
     <div class="prediction-results" style="margin-top: 2rem;">
-        <?php if ($data['prediction'] && isset($data['prediction']['agent'])) { ?>
+        <?php if ($data['prediction'] && isset($data['prediction']['agent'])) { 
+            $pred = $data['prediction'];
+            $pickRate = (float)str_replace('%', '', $pred['pick_rate_global'] ?? '0');
+        ?>
             <!-- Carte de résultat Premium -->
-            <div class="prediction-card-v2" style="border: 2px solid var(--pico-primary); border-radius: 12px; padding: 2rem; background: var(--pico-card-background-color); box-shadow: 0 8px 24px rgba(0,0,0,0.1);">
+            <div class="prediction-card-v2" style="border: 2px solid var(--pico-primary); border-radius: 12px; padding: 2rem; background: var(--pico-card-background-color); box-shadow: 0 8px 24px rgba(0,0,0,0.1); margin-bottom: 2rem;">
                 <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1.5rem;">
                     <div>
                         <span style="text-transform: uppercase; font-size: 0.8rem; letter-spacing: 1px; color: var(--pico-primary);">Résultat de l'analyse</span>
-                        <h3 style="margin: 0; font-size: 2.5rem;"><?= htmlspecialchars($data['prediction']['agent']); ?></h3>
+                        <h3 style="margin: 0; font-size: 2.5rem;"><?= htmlspecialchars($pred['agent']); ?></h3>
                     </div>
-                    <?php 
-                        $perf = (float)($data['prediction']['predictedPerformance'] ?? 0);
-                        $perfClass = $perf >= 80 ? 'ins' : ($perf >= 50 ? 'secondary' : 'del');
-                    ?>
                     <div style="text-align: right;">
-                        <span style="font-size: 0.9rem; opacity: 0.7;">Score Prédit</span>
-                        <div style="font-size: 2rem; font-weight: bold; color: var(--pico-<?= $perfClass ?>-color);">
-                            <?= htmlspecialchars($data['prediction']['predictedPerformance'] ?? 'N/A'); ?>/100
+                        <span style="font-size: 0.9rem; opacity: 0.7;">Pick Rate Global</span>
+                        <div style="font-size: 2rem; font-weight: bold; color: var(--pico-primary-color);">
+                            <?= htmlspecialchars($pred['pick_rate_global'] ?? '0%'); ?>
                         </div>
                     </div>
                 </div>
 
-                <!-- Barre de fiabilité -->
+                <!-- Barre de popularité -->
                 <div style="margin-bottom: 2rem;">
                     <div style="display: flex; justify-content: space-between; font-size: 0.85rem; margin-bottom: 0.5rem;">
-                        <span>Indice de confiance du modèle</span>
-                        <strong><?= htmlspecialchars($data['prediction']['modelAccuracy'] ?? '0'); ?>%</strong>
+                        <span>Présence dans la Meta actuelle</span>
+                        <strong><?= $pickRate; ?>%</strong>
                     </div>
-                    <progress value="<?= (int)($data['prediction']['modelAccuracy'] ?? 0); ?>" max="100"></progress>
+                    <progress value="<?= $pickRate; ?>" max="100"></progress>
                 </div>
 
-                <div style="background: rgba(0,0,0,0.05); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--pico-primary);">
-                    <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">💡 Analyse de l'Oracle :</h4>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 2rem;">
+                    <div style="background: rgba(0,0,0,0.03); padding: 1rem; border-radius: 8px; text-align: center;">
+                        <span style="font-size: 0.8rem; opacity: 0.7; display: block;">Rating Moyen</span>
+                        <strong style="font-size: 1.2rem;"><?= $pred['stats_joueurs_specialises']['rating_moyen'] ?? 'N/A'; ?></strong>
+                    </div>
+                    <div style="background: rgba(0,0,0,0.03); padding: 1rem; border-radius: 8px; text-align: center;">
+                        <span style="font-size: 0.8rem; opacity: 0.7; display: block;">ACS Moyen</span>
+                        <strong style="font-size: 1.2rem;"><?= $pred['stats_joueurs_specialises']['acs_moyen'] ?? 'N/A'; ?></strong>
+                    </div>
+                </div>
+
+                <div style="background: rgba(var(--pico-primary-rgb), 0.1); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--pico-primary);">
+                    <h4 style="font-size: 1rem; margin-bottom: 0.5rem;">🔮 Analyse de l'Oracle :</h4>
                     <p style="margin: 0; font-style: italic; font-size: 0.95rem;">
-                        "<?= htmlspecialchars($data['prediction']['explanation'] ?? 'Aucune analyse détaillée disponible.'); ?>"
+                        "<?= htmlspecialchars($pred['prediction']['recommandation'] ?? 'Aucune analyse détaillée disponible.'); ?>"
                     </p>
                 </div>
             </div>
+
+            <!-- Top Joueurs sur cet Agent -->
+            <?php if (!empty($pred['top_joueurs'])) { ?>
+                <div style="background: var(--pico-card-background-color); border-radius: 12px; padding: 1.5rem; border: 1px solid rgba(255,255,255,0.1);">
+                    <h4 style="margin-bottom: 1rem; font-size: 1.1rem;">🌟 Experts de cet Agent (Top 5)</h4>
+                    <table class="striped" style="margin-bottom: 0; font-size: 0.85rem;">
+                        <thead>
+                            <tr>
+                                <th>Joueur</th>
+                                <th>Équipe</th>
+                                <th>Rating</th>
+                                <th style="text-align: right;">ACS</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php foreach (array_slice($pred['top_joueurs'], 0, 5) as $pj) { ?>
+                                <tr>
+                                    <td><strong><?= htmlspecialchars($pj['pseudo']); ?></strong></td>
+                                    <td><?= htmlspecialchars($pj['equipe']); ?></td>
+                                    <td><?= htmlspecialchars($pj['rating']); ?></td>
+                                    <td style="text-align: right;"><?= htmlspecialchars($pj['acs']); ?></td>
+                                </tr>
+                            <?php } ?>
+                        </tbody>
+                    </table>
+                </div>
+            <?php } ?>
         <?php } elseif (!empty($data['current_agent'])) { ?>
             <!-- Erreur ou agent introuvable -->
             <div style="text-align: center; padding: 3rem; border: 1px dashed var(--pico-muted-color); border-radius: 12px;">
