@@ -4,17 +4,17 @@
     <header>
         <hgroup>
             <?php
-                $title = "Prédictions IA ValOracle";
+                $title = "Moteur de Prédictions ValOracle";
                 $view = $data['current_view'] ?? 'predictions';
                 
                 switch($view) {
-                    case 'pred_agent': $title = "Oracle : Spécialistes Agents"; break;
-                    case 'pred_duel': $title = "Simulateur : Pronostic Duel 1v1"; break;
-                    case 'predictions': $title = "IA & Simulations"; break;
+                    case 'pred_agent': $title = "Statistiques : Spécialistes Agents"; break;
+                    case 'pred_duel': $title = "Simulateur : Analyse Duel 1v1"; break;
+                    case 'predictions': $title = "Prédictions & Simulations"; break;
                 }
             ?>
             <h1><?= $title; ?></h1>
-            <p>Intelligence Artificielle au service de la performance stratégique</p>
+            <p>Analyse statistique au service de la performance stratégique</p>
         </hgroup>
     </header>
 

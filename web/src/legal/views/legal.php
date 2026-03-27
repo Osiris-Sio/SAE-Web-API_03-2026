@@ -34,6 +34,14 @@
 
             <h2>5. Crédits tiers</h2>
             <p>Ce site utilise le framework CSS <strong>Pico CSS</strong>, distribué sous licence MIT. Nous remercions ses créateurs pour cet outil minimaliste et élégant.</p>
+
+            <h2>6. Documentation Technique (Swagger)</h2>
+            <p>Pour consulter la documentation technique de notre API REST, vous pouvez accéder à l'interface Swagger via le lien suivant :<br>
+            <?php
+                $host = $_SERVER['HTTP_HOST'];
+                $swaggerUrl = (str_contains($host, 'localhost')) ? 'http://localhost:3070/api/docs' : '/api/docs';
+            ?>
+            <a href="<?= $swaggerUrl; ?>" target="_blank">Consulter la Documentation Swagger (API Docs)</a></p>
         </section>
     </article>
 </main>
