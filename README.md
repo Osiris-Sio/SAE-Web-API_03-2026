@@ -1,4 +1,4 @@
-# 🏮 ValOracle - Projet Web & API Dockerisé
+# ValOracle - SAE Dev API
 
 ValOracle est une plateforme complète d'analyse de données et de prédictions statistiques pour l'e-sport (spécifiquement Valorant). Ce projet a été réalisé dans le cadre de la **SAE BUT Informatique**.
 
@@ -26,6 +26,7 @@ Le projet est entièrement conteneurisé avec **Docker** et repose sur une archi
   - **Langage** : PHP
   - **Design** : Pico CSS (Mode sombre/clair natif)
   - **Visualisation** : Chart.js
+  - **Formatage** : Prettier et ESLint
 - **API REST** :
   - **Langage** : TypeScript / Node.js
   - **Framework** : Express
