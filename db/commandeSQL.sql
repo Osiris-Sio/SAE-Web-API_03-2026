@@ -246,10 +246,9 @@ SELECT player, kills, deaths, kd_ratio, acs FROM player_stats WHERE player_id = 
 -- 2. Vérifier si la ligne de performance détaillée est présente
 SELECT * FROM detailed_matches_player_stats WHERE match_id = 888 AND player_id = 888;
 
-Test des fonctions de lecture (Front-end)
-Enfin, on teste les fonctions qui renvoient du texte pour ton interface.
+-- Test des fonctions de lecture (Front-end)
+-- Enfin, on teste les fonctions qui renvoient du texte pour ton interface.
 
-SQL
 -- Test de la phrase KD
 SELECT get_player_kd('ScreaM');
 
