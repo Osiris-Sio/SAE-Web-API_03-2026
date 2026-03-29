@@ -19,7 +19,7 @@ async function main() {
     create: {
       username: 'admin',
       email: 'admin@localhost',
-      password_hash: hashPassword('GesUi1@dmInù'),
+      password_hash: '00c3c687fd5ca9de18468493218306c09ab815811406cf4734392ea47f77f1aa',
       token: randomUUID(),
       is_admin: true,
     },
@@ -28,12 +28,12 @@ async function main() {
 
   // ─── Compte de test (non-admin) ─────────────────────────────────────────────
   const testUser = await prisma.user.upsert({
-    where: { email: 'test@example.com' },
+    where: { email: 'user@valOracle.com' },
     update: {},
     create: {
       username: 'Test',
-      email: 'test@example.com',
-      password_hash: hashPassword('password123'),
+      email: 'user@valOracle.com',
+      password_hash: '618e5950370876d75dbf6993e3aff9765975df84cda7c0e1efc2dedbce88ef31',
       token: randomUUID(),
       is_admin: false,
     },
