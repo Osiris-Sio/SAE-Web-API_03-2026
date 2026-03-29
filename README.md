@@ -4,9 +4,9 @@ ValOracle est une plateforme complète d'analyse de données et de prédictions 
 
 ## 👥 Auteurs (Groupe 6)
 
-- **Louis AMEDRO** (Architecture PHP)
-- **Lysandre PACE-BOULNOIS** (Développement Node.js)
-- **Enzo CIUFFA** (Gestion SQL)
+- **Louis AMEDRO** (Architecture PHP) (Osiris Sio)
+- **Lysandre PACE-BOULNOIS** (Développement Node.js) (Novachocolat)
+- **Enzo CIUFFA** (Gestion SQL) (Fr0st16)
 
 ---
 
