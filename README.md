@@ -49,27 +49,42 @@ Le projet est entièrement conteneurisé avec **Docker** et repose sur une archi
 
 1. Clonez le dépôt :
 
-   ```bash
-   git clone https://github.com/IUT-Calais/sae-but-informatique-2-projet-web-api-dockerise-groupe-6.git
-   cd sae-but-informatique-2-projet-web-api-dockerise-groupe-6
-   ```
+```bash
+git clone https://github.com/IUT-Calais/sae-but-informatique-2-projet-web-api-dockerise-groupe-6.git
+cd sae-but-informatique-2-projet-web-api-dockerise-groupe-6
+```
 
-2. Lancez les conteneurs :
+2. Vérifiez que votre .env est correct :
 
-   ```bash
-   docker compose build --no-cache
-   docker compose up -d
-   ```
+```bash
+docker compose config
+```
 
-3. Accédez aux services :
-   - **Site Web** : [http://localhost:8080](http://localhost:8080)
-   - **API (Swagger)** : [http://localhost:3070/api-docs](http://localhost:3070/api/docs/)
+Vous devriez voir les informations de vos differents conteneurs, et notamment l'interpretation de votre NAME dans les différents container_name. si vous voyez encore apparaitre {NAME}\_postgres, {NAME}\_api, et {NAME}\_web, alors votre .env n'est pas correct et doit être ajusté avant d'aller plus loin. Un .env.example est disponible à la racine pour vous aider.
 
-4. Pour arrêter les conteneurs :
+3. Créez le réseau web :
 
-   ```bash
-   docker compose down -v
-   ```
+```bash
+docker network create web
+```
+
+4. Lancez les conteneurs :
+
+```bash
+docker compose build --no-cache
+docker compose up -d
+```
+
+5. Accédez aux services :
+
+- **Site Web** : [http://localhost:8080](http://localhost:8080)
+- **API (Swagger)** : [http://localhost:3070/api/docs/](http://localhost:3070/api/docs/)
+
+6. Pour arrêter les conteneurs :
+
+```bash
+docker compose down -v
+```
 
 ---
 
@@ -104,6 +119,20 @@ Le projet est entièrement conteneurisé avec **Docker** et repose sur une archi
 - Gestion des rôles (**Admin / Utilisateur**).
 - Authentification via **JWT** (API) et sessions sécurisées (Web).
 - Mots de passe chiffrés avec **BCRYPT**.
+
+### Authentification :
+
+Compte utilisateur standard :
+
+- Email : user@valOracle.com
+- Mot de passe : UserNormal@\*
+
+---
+
+Compte administrateur :
+
+- Email : admin@valOracle.com
+- Mot de passe : GesUi1@dmInù
 
 ---
 
