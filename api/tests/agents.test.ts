@@ -10,6 +10,8 @@ vi.mock('../src/client.js', () => ({
       findMany: vi.fn(),
       findFirst: vi.fn(),
       create: vi.fn(),
+      update: vi.fn(),
+      delete: vi.fn(),
     },
     user: {
       findUnique: vi.fn(),
@@ -261,5 +263,200 @@ describe('POST /api/agents', () => {
       .send({ agent_name: 'Neon', total_utilization: 12.5, map_utilizations: 'Ascent:15,Bind:10' })
     expect(res.status).toBe(201)
     expect(res.body.map_utilizations).toBe('Ascent:15,Bind:10')
+  })
+})
+
+// ─── PUT /api/agents/:name ──────────────────────────────────────────────────
+
+describe('PUT /api/agents/:name', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  /**
+   * Test    : PUT /api/agents/:name — requête non authentifiée
+   * Objectif: Vérifier que le middleware requireAuth bloque toute mise à jour sans header Authorization
+   * Retourne: HTTP 401
+   */
+  it("retourne 401 si aucun token n'est fourni", async () => {
+    const res = await request(app).put('/api/agents/Jett').send({ total_utilization: 20 })
+    expect(res.status).toBe(401)
+  })
+
+  /**
+   * Test    : PUT /api/agents/:name — agent introuvable
+   * Objectif: Vérifier qu'un nom d'agent inconnu déclenche une erreur 404
+   * Retourne: HTTP 404
+   */
+  it("retourne 404 si l'agent n'existe pas", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce(null)
+    const res = await request(app)
+      .put('/api/agents/Unknown')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ total_utilization: 20 })
+    expect(res.status).toBe(404)
+  })
+
+  /**
+   * Test    : PUT /api/agents/:name — total_utilization manquant
+   * Objectif: Vérifier que l'absence du champ obligatoire total_utilization déclenche une erreur 400
+   * Retourne: HTTP 400
+   */
+  it('retourne 400 si total_utilization est absent', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce(mockAgents[0])
+    const res = await request(app)
+      .put('/api/agents/Jett')
+      .set('Authorization', 'Bearer valid-token')
+      .send({})
+    expect(res.status).toBe(400)
+    expect(res.body).toHaveProperty('error')
+  })
+
+  /**
+   * Test    : PUT /api/agents/:name — mise à jour complète réussie
+   * Objectif: Vérifier que l'agent est mis à jour et que la réponse contient les nouvelles données
+   * Retourne: HTTP 200 — objet avec agent_name 'Jett' et total_utilization '20'
+   */
+  it('retourne 200 avec les données mises à jour', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce(mockAgents[0])
+    vi.mocked(prisma.agentStat.update).mockResolvedValueOnce({
+      agent_name: 'Jett',
+      total_utilization: '20',
+      map_utilizations: null,
+    })
+    const res = await request(app)
+      .put('/api/agents/Jett')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ total_utilization: 20 })
+    expect(res.status).toBe(200)
+    expect(res.body.agent_name).toBe('Jett')
+    expect(res.body.total_utilization).toBe('20')
+  })
+
+  /**
+   * Test    : PUT /api/agents/:name — mise à jour avec map_utilizations fourni
+   * Objectif: Vérifier que le champ optionnel map_utilizations est bien transmis (branche truthy du ternaire)
+   * Retourne: HTTP 200 — agent avec map_utilizations renseigné
+   */
+  it('retourne 200 avec map_utilizations fourni (branche ternaire truthy)', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce(mockAgents[0])
+    vi.mocked(prisma.agentStat.update).mockResolvedValueOnce({
+      agent_name: 'Jett',
+      total_utilization: '20',
+      map_utilizations: 'Ascent:15,Bind:10',
+    })
+    const res = await request(app)
+      .put('/api/agents/Jett')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ total_utilization: 20, map_utilizations: 'Ascent:15,Bind:10' })
+    expect(res.status).toBe(200)
+    expect(res.body.map_utilizations).toBe('Ascent:15,Bind:10')
+  })
+})
+
+// ─── PATCH /api/agents/:name ─────────────────────────────────────────────────
+
+describe('PATCH /api/agents/:name', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  /**
+   * Test    : PATCH /api/agents/:name — agent introuvable
+   * Objectif: Vérifier qu'un nom d'agent inconnu déclenche une erreur 404
+   * Retourne: HTTP 404
+   */
+  it("retourne 404 si l'agent n'existe pas", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce(null)
+    const res = await request(app)
+      .patch('/api/agents/Unknown')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ total_utilization: 15 })
+    expect(res.status).toBe(404)
+  })
+
+  /**
+   * Test    : PATCH /api/agents/:name — mise à jour partielle réussie
+   * Objectif: Vérifier que la mise à jour partielle fonctionne et retourne les données mises à jour
+   * Retourne: HTTP 200 — message + données agent
+   */
+  it('retourne 200 avec la mise à jour partielle', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce(mockAgents[0])
+    vi.mocked(prisma.agentStat.update).mockResolvedValueOnce({
+      agent_name: 'Jett',
+      total_utilization: '15',
+      map_utilizations: null,
+    })
+    const res = await request(app)
+      .patch('/api/agents/Jett')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ total_utilization: 15 })
+    expect(res.status).toBe(200)
+    expect(res.body.agent_name).toBe('Jett')
+  })
+
+  /**
+   * Test    : PATCH /api/agents/:name — mise à jour avec map_utilizations seulement
+   * Objectif: Vérifier que la branche truthy de map_utilizations et falsy de total_utilization sont toutes deux couvertes
+   * Retourne: HTTP 200
+   */
+  it('retourne 200 avec seulement map_utilizations fourni', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce(mockAgents[0])
+    vi.mocked(prisma.agentStat.update).mockResolvedValueOnce({
+      agent_name: 'Jett',
+      total_utilization: '18.5',
+      map_utilizations: 'Ascent:20',
+    })
+    const res = await request(app)
+      .patch('/api/agents/Jett')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ map_utilizations: 'Ascent:20' })
+    expect(res.status).toBe(200)
+    expect(res.body.agent_name).toBe('Jett')
+  })
+})
+
+// ─── DELETE /api/agents/:name ────────────────────────────────────────────────
+
+describe('DELETE /api/agents/:name', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  /**
+   * Test    : DELETE /api/agents/:name — agent introuvable
+   * Objectif: Vérifier qu'un nom d'agent inconnu déclenche une erreur 404
+   * Retourne: HTTP 404
+   */
+  it("retourne 404 si l'agent n'existe pas", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce(null)
+    const res = await request(app)
+      .delete('/api/agents/Unknown')
+      .set('Authorization', 'Bearer valid-token')
+    expect(res.status).toBe(404)
+  })
+
+  /**
+   * Test    : DELETE /api/agents/:name — suppression réussie
+   * Objectif: Vérifier que l'agent est supprimé et que la réponse confirme la suppression
+   * Retourne: HTTP 200 — { message: 'Agent "Jett" supprimé avec succès' }
+   */
+  it("retourne 200 avec le message de confirmation de suppression", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.agentStat.findFirst).mockResolvedValueOnce(mockAgents[0])
+    vi.mocked(prisma.agentStat.delete).mockResolvedValueOnce(mockAgents[0])
+    const res = await request(app)
+      .delete('/api/agents/Jett')
+      .set('Authorization', 'Bearer valid-token')
+    expect(res.status).toBe(200)
+    expect(res.body.message).toContain('Jett')
   })
 })

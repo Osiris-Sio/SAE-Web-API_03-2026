@@ -35,7 +35,7 @@ router.get('/', async (req: Request, res: Response, next: NextFunction) => {
 router.get('/:name', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const agent = await prisma.agentStat.findFirst({
-      where: { agent_name: { equals: req.params.name, mode: 'insensitive' } },
+      where: { agent_name: { equals: req.params.name as string, mode: 'insensitive' } },
     })
     if (!agent) {
       throw new AppError(404, `Aucun agent nommé "${req.params.name}" n'a été trouvé`)
@@ -95,7 +95,7 @@ router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunc
 router.put('/:name', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const agent = await prisma.agentStat.findFirst({
-      where: { agent_name: { equals: req.params.name, mode: 'insensitive' } },
+      where: { agent_name: { equals: req.params.name as string, mode: 'insensitive' } },
     })
     if (!agent) {
       throw new AppError(404, `Aucun agent nommé "${req.params.name}" n'a été trouvé`)
@@ -127,7 +127,7 @@ router.put('/:name', requireAuth, async (req: Request, res: Response, next: Next
 router.patch('/:name', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const agent = await prisma.agentStat.findFirst({
-      where: { agent_name: { equals: req.params.name, mode: 'insensitive' } },
+      where: { agent_name: { equals: req.params.name as string, mode: 'insensitive' } },
     })
     if (!agent) {
       throw new AppError(404, `Aucun agent nommé "${req.params.name}" n'a été trouvé`)
@@ -155,7 +155,7 @@ router.patch('/:name', requireAuth, async (req: Request, res: Response, next: Ne
 router.delete('/:name', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const agent = await prisma.agentStat.findFirst({
-      where: { agent_name: { equals: req.params.name, mode: 'insensitive' } },
+      where: { agent_name: { equals: req.params.name as string, mode: 'insensitive' } },
     })
     if (!agent) {
       throw new AppError(404, `Aucun agent nommé "${req.params.name}" n'a été trouvé`)

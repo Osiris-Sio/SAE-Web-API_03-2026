@@ -66,5 +66,82 @@ export const eventsPaths = {
         404: { description: 'Événement non trouvé', content: errorContent },
       },
     },
+    put: {
+      tags: ['Événements'],
+      summary: 'Remplacer les données d’un événement',
+      security: bearer,
+      parameters: [
+        { name: 'id', in: 'path', required: true, schema: { type: 'integer' }, example: 1 },
+      ],
+      requestBody: {
+        required: true,
+        content: {
+          'application/json': {
+            schema: {
+              type: 'object',
+              required: ['title'],
+              properties: {
+                title: { type: 'string' },
+                subtitle: { type: 'string' },
+                location: { type: 'string' },
+                dates: { type: 'string' },
+              },
+            },
+          },
+        },
+      },
+      responses: {
+        200: { description: 'Événement mis à jour', content: eventContent },
+        400: { description: 'ID invalide ou champs manquants', content: errorContent },
+        401: { description: 'Non authentifié', content: errorContent },
+        404: { description: 'Événement non trouvé', content: errorContent },
+      },
+    },
+    patch: {
+      tags: ['Événements'],
+      summary: 'Mettre à jour partiellement un événement',
+      security: bearer,
+      parameters: [
+        { name: 'id', in: 'path', required: true, schema: { type: 'integer' }, example: 1 },
+      ],
+      requestBody: {
+        content: {
+          'application/json': {
+            schema: {
+              type: 'object',
+              properties: {
+                title: { type: 'string' },
+                location: { type: 'string' },
+              },
+            },
+          },
+        },
+      },
+      responses: {
+        200: { description: 'Événement mis à jour partiellement', content: eventContent },
+        401: { description: 'Non authentifié', content: errorContent },
+        404: { description: 'Événement non trouvé', content: errorContent },
+      },
+    },
+    delete: {
+      tags: ['Événements'],
+      summary: 'Supprimer un événement',
+      security: bearer,
+      parameters: [
+        { name: 'id', in: 'path', required: true, schema: { type: 'integer' }, example: 1 },
+      ],
+      responses: {
+        200: {
+          description: 'Événement supprimé',
+          content: {
+            'application/json': {
+              schema: { type: 'object', properties: { message: { type: 'string' } } },
+            },
+          },
+        },
+        401: { description: 'Non authentifié', content: errorContent },
+        404: { description: 'Événement non trouvé', content: errorContent },
+      },
+    },
   },
 }
