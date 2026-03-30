@@ -10,6 +10,8 @@ vi.mock('../src/client.js', () => ({
       findMany: vi.fn(),
       findUnique: vi.fn(),
       create: vi.fn(),
+      update: vi.fn(),
+      delete: vi.fn(),
     },
     user: {
       findUnique: vi.fn(),
@@ -208,5 +210,233 @@ describe('POST /api/events', () => {
       })
     expect(res.status).toBe(201)
     expect(res.body.event_id).toBe(42)
+  })
+})
+
+// ─── PUT /api/events/:id ────────────────────────────────────────────────────────
+
+describe('PUT /api/events/:id', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  /**
+   * Test    : PUT /api/events/:id — identifiant non numérique
+   * Objectif: Vérifier que la validation de l'id retourne 400 si la valeur n'est pas un entier
+   * Retourne: HTTP 400
+   */
+  it("retourne 400 si l'id n'est pas un entier", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    const res = await request(app)
+      .put('/api/events/abc')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ title: 'VCT Masters' })
+    expect(res.status).toBe(400)
+  })
+
+  /**
+   * Test    : PUT /api/events/:id — événement introuvable
+   * Objectif: Vérifier qu'un identifiant inconnu déclenche une erreur 404
+   * Retourne: HTTP 404
+   */
+  it("retourne 404 si l'événement n'existe pas", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.eventInfo.findUnique).mockResolvedValueOnce(null)
+    const res = await request(app)
+      .put('/api/events/999')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ title: 'VCT Masters' })
+    expect(res.status).toBe(404)
+  })
+
+  /**
+   * Test    : PUT /api/events/:id — title manquant
+   * Objectif: Vérifier que l'absence du champ obligatoire title déclenche une erreur 400
+   * Retourne: HTTP 400
+   */
+  it('retourne 400 si title est absent', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.eventInfo.findUnique).mockResolvedValueOnce(mockEvent1)
+    const res = await request(app)
+      .put('/api/events/42')
+      .set('Authorization', 'Bearer valid-token')
+      .send({})
+    expect(res.status).toBe(400)
+    expect(res.body).toHaveProperty('error')
+  })
+
+  /**
+   * Test    : PUT /api/events/:id — mise à jour complète réussie
+   * Objectif: Vérifier que l'événement est mis à jour et que la réponse contient les nouvelles données
+   * Retourne: HTTP 200 — objet avec event_id 42 et title mis à jour
+   */
+  it('retourne 200 avec les données mises à jour', async () => {
+    const updatedEvent = { ...mockEvent1, title: 'VCT Americas 2024 Updated' }
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.eventInfo.findUnique).mockResolvedValueOnce(mockEvent1)
+    vi.mocked(prisma.eventInfo.update).mockResolvedValueOnce(updatedEvent)
+    const res = await request(app)
+      .put('/api/events/42')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ title: 'VCT Americas 2024 Updated', location: 'New York, USA' })
+    expect(res.status).toBe(200)
+    expect(res.body.event_id).toBe(42)
+    expect(res.body.title).toBe('VCT Americas 2024 Updated')
+  })
+
+  /**
+   * Test    : PUT /api/events/:id — mise à jour avec tous les champs optionnels
+   * Objectif: Vérifier les branches truthy de url, subtitle, dates, prize_pool (champs optionnels du PUT)
+   * Retourne: HTTP 200 — tous les champs présents dans la réponse
+   */
+  it('retourne 200 avec tous les champs optionnels fournis', async () => {
+    const fullEvent = { ...mockEvent1, title: 'VCT Masters Tokyo 2024' }
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.eventInfo.findUnique).mockResolvedValueOnce(mockEvent1)
+    vi.mocked(prisma.eventInfo.update).mockResolvedValueOnce(fullEvent)
+    const res = await request(app)
+      .put('/api/events/42')
+      .set('Authorization', 'Bearer valid-token')
+      .send({
+        title: 'VCT Masters Tokyo 2024',
+        url: 'https://vlr.gg/event/200',
+        subtitle: 'Masters',
+        dates: 'Jun 2 – Jun 20, 2024',
+        prize_pool: '$1,000,000',
+        location: 'Tokyo, Japan',
+      })
+    expect(res.status).toBe(200)
+    expect(res.body.event_id).toBe(42)
+  })
+})
+
+// ─── PATCH /api/events/:id ──────────────────────────────────────────────────────
+
+describe('PATCH /api/events/:id', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  /**
+   * Test    : PATCH /api/events/:id — identifiant non numérique
+   * Objectif: Vérifier que la validation de l'id retourne 400 si la valeur n'est pas un entier
+   * Retourne: HTTP 400
+   */
+  it("retourne 400 si l'id n'est pas un entier", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    const res = await request(app)
+      .patch('/api/events/abc')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ location: 'Paris' })
+    expect(res.status).toBe(400)
+  })
+
+  /**
+   * Test    : PATCH /api/events/:id — événement introuvable
+   * Objectif: Vérifier qu'un identifiant inconnu déclenche une erreur 404
+   * Retourne: HTTP 404
+   */
+  it("retourne 404 si l'événement n'existe pas", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.eventInfo.findUnique).mockResolvedValueOnce(null)
+    const res = await request(app)
+      .patch('/api/events/999')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ location: 'Paris' })
+    expect(res.status).toBe(404)
+  })
+
+  /**
+   * Test    : PATCH /api/events/:id — mise à jour partielle réussie
+   * Objectif: Vérifier que la mise à jour partielle fonctionne et retourne les données mises à jour
+   * Retourne: HTTP 200 — message + données événement
+   */
+  it('retourne 200 avec la mise à jour partielle', async () => {
+    const patchedEvent = { ...mockEvent1, location: 'Paris, France' }
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.eventInfo.findUnique).mockResolvedValueOnce(mockEvent1)
+    vi.mocked(prisma.eventInfo.update).mockResolvedValueOnce(patchedEvent)
+    const res = await request(app)
+      .patch('/api/events/42')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ location: 'Paris, France' })
+    expect(res.status).toBe(200)
+    expect(res.body.event_id).toBe(42)
+  })
+
+  /**
+   * Test    : PATCH /api/events/:id — patch avec tous les champs optionnels
+   * Objectif: Vérifier les branches truthy de title, url, subtitle, dates, prize_pool dans PATCH
+   * Retourne: HTTP 200
+   */
+  it('retourne 200 avec tous les champs optionnels fournis', async () => {
+    const patchedEvent = { ...mockEvent1, title: 'Patched Title', url: 'https://new.url' }
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.eventInfo.findUnique).mockResolvedValueOnce(mockEvent1)
+    vi.mocked(prisma.eventInfo.update).mockResolvedValueOnce(patchedEvent)
+    const res = await request(app)
+      .patch('/api/events/42')
+      .set('Authorization', 'Bearer valid-token')
+      .send({
+        title: 'Patched Title',
+        url: 'https://new.url',
+        subtitle: 'New Subtitle',
+        dates: 'Mar 1 – Mar 20',
+        prize_pool: '$200,000',
+        location: 'Seoul',
+      })
+    expect(res.status).toBe(200)
+    expect(res.body.event_id).toBe(42)
+  })
+})
+
+// ─── DELETE /api/events/:id ─────────────────────────────────────────────────────
+
+describe('DELETE /api/events/:id', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  /**
+   * Test    : DELETE /api/events/:id — identifiant non numérique
+   * Objectif: Vérifier que la validation de l'id retourne 400 si la valeur n'est pas un entier
+   * Retourne: HTTP 400
+   */
+  it("retourne 400 si l'id n'est pas un entier", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    const res = await request(app)
+      .delete('/api/events/abc')
+      .set('Authorization', 'Bearer valid-token')
+    expect(res.status).toBe(400)
+  })
+
+  /**
+   * Test    : DELETE /api/events/:id — événement introuvable
+   * Objectif: Vérifier qu'un identifiant inconnu déclenche une erreur 404
+   * Retourne: HTTP 404
+   */
+  it("retourne 404 si l'événement n'existe pas", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.eventInfo.findUnique).mockResolvedValueOnce(null)
+    const res = await request(app)
+      .delete('/api/events/999')
+      .set('Authorization', 'Bearer valid-token')
+    expect(res.status).toBe(404)
+  })
+
+  /**
+   * Test    : DELETE /api/events/:id — suppression réussie
+   * Objectif: Vérifier que l'événement est supprimé et que la réponse confirme la suppression
+   * Retourne: HTTP 200 — { message: 'Événement 42 supprimé avec succès' }
+   */
+  it('retourne 200 avec le message de confirmation de suppression', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.eventInfo.findUnique).mockResolvedValueOnce(mockEvent1)
+    vi.mocked(prisma.eventInfo.delete).mockResolvedValueOnce(mockEvent1)
+    const res = await request(app)
+      .delete('/api/events/42')
+      .set('Authorization', 'Bearer valid-token')
+    expect(res.status).toBe(200)
+    expect(res.body.message).toContain('42')
   })
 })

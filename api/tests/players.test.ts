@@ -10,6 +10,8 @@ vi.mock('../src/client.js', () => ({
       findMany: vi.fn(),
       findUnique: vi.fn(),
       create: vi.fn(),
+      update: vi.fn(),
+      delete: vi.fn(),
     },
     user: {
       findUnique: vi.fn(),
@@ -327,5 +329,266 @@ describe('POST /api/players', () => {
       })
     expect(res.status).toBe(201)
     expect(res.body.player).toBe('TenZ')
+  })
+})
+
+// ─── PUT /api/players/:id ─────────────────────────────────────────────────────
+
+describe('PUT /api/players/:id', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  /**
+   * Test    : PUT /api/players/:id — identifiant non numérique
+   * Objectif: Vérifier que la validation de l'id retourne 400 si la valeur n'est pas un entier
+   * Retourne: HTTP 400
+   */
+  it("retourne 400 si l'id n'est pas un entier", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    const res = await request(app)
+      .put('/api/players/abc')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ player: 'TenZ' })
+    expect(res.status).toBe(400)
+  })
+
+  /**
+   * Test    : PUT /api/players/:id — joueur introuvable
+   * Objectif: Vérifier qu'un identifiant inconnu déclenche une erreur 404
+   * Retourne: HTTP 404
+   */
+  it("retourne 404 si le joueur n'existe pas", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.playerStat.findUnique).mockResolvedValueOnce(null)
+    const res = await request(app)
+      .put('/api/players/9999')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ player: 'TenZ' })
+    expect(res.status).toBe(404)
+  })
+
+  /**
+   * Test    : PUT /api/players/:id — champ obligatoire player manquant
+   * Objectif: Vérifier que l'absence du champ player déclenche une erreur 400
+   * Retourne: HTTP 400
+   */
+  it('retourne 400 si player est absent', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.playerStat.findUnique).mockResolvedValueOnce(mockPlayer1)
+    const res = await request(app)
+      .put('/api/players/1')
+      .set('Authorization', 'Bearer valid-token')
+      .send({})
+    expect(res.status).toBe(400)
+    expect(res.body).toHaveProperty('error')
+  })
+
+  /**
+   * Test    : PUT /api/players/:id — mise à jour complète réussie
+   * Objectif: Vérifier que le joueur est mis à jour et que la réponse contient les nouvelles données
+   * Retourne: HTTP 200 — objet avec player_id 1 et player 'TenZ'
+   */
+  it('retourne 200 avec les données mises à jour', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.playerStat.findUnique).mockResolvedValueOnce(mockPlayer1)
+    vi.mocked(prisma.playerStat.update).mockResolvedValueOnce(mockPlayer1)
+    const res = await request(app)
+      .put('/api/players/1')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ player: 'TenZ', team: 'SEN', rounds: 300 })
+    expect(res.status).toBe(200)
+    expect(res.body.player_id).toBe(1)
+    expect(res.body.player).toBe('TenZ')
+  })
+
+  /**
+   * Test    : PUT /api/players/:id — mise à jour avec tous les champs optionnels
+   * Objectif: Vérifier les branches truthy de tous les champs optionnels du PUT joueur
+   * Retourne: HTTP 200
+   */
+  it('retourne 200 avec tous les champs optionnels fournis', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.playerStat.findUnique).mockResolvedValueOnce(mockPlayer1)
+    vi.mocked(prisma.playerStat.update).mockResolvedValueOnce(mockPlayer1)
+    const res = await request(app)
+      .put('/api/players/1')
+      .set('Authorization', 'Bearer valid-token')
+      .send({
+        player: 'TenZ',
+        player_name: 'Tyson Ngo',
+        team: 'SEN',
+        agents: 'Jett,Reyna',
+        agents_count: 2,
+        rounds: 300,
+        rating: 1.25,
+        acs: 280.5,
+        kd_ratio: 1.4,
+        kast: '75%',
+        adr: 165.2,
+        kpr: 0.85,
+        apr: 0.3,
+        fkpr: 0.15,
+        fdpr: 0.1,
+        hs_percent: '30%',
+        cl_percent: '20%',
+        clutches: '5/10',
+        k_max: 30,
+        kills: 255,
+        deaths: 182,
+        assists: 90,
+        first_kills: 45,
+        first_deaths: 30,
+      })
+    expect(res.status).toBe(200)
+    expect(res.body.player).toBe('TenZ')
+  })
+})
+
+// ─── PATCH /api/players/:id ───────────────────────────────────────────────────
+
+describe('PATCH /api/players/:id', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  /**
+   * Test    : PATCH /api/players/:id — identifiant non numérique
+   * Objectif: Vérifier que la validation de l'id retourne 400 si la valeur n'est pas un entier
+   * Retourne: HTTP 400
+   */
+  it("retourne 400 si l'id n'est pas un entier", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    const res = await request(app)
+      .patch('/api/players/abc')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ team: 'NRG' })
+    expect(res.status).toBe(400)
+  })
+
+  /**
+   * Test    : PATCH /api/players/:id — joueur introuvable
+   * Objectif: Vérifier qu'un identifiant inconnu déclenche une erreur 404
+   * Retourne: HTTP 404
+   */
+  it("retourne 404 si le joueur n'existe pas", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.playerStat.findUnique).mockResolvedValueOnce(null)
+    const res = await request(app)
+      .patch('/api/players/9999')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ team: 'NRG' })
+    expect(res.status).toBe(404)
+  })
+
+  /**
+   * Test    : PATCH /api/players/:id — mise à jour partielle réussie
+   * Objectif: Vérifier que la mise à jour partielle fonctionne et retourne les données mises à jour
+   * Retourne: HTTP 200 — message + données joueur
+   */
+  it('retourne 200 avec la mise à jour partielle', async () => {
+    const patchedPlayer = { ...mockPlayer1, team: 'NRG' }
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.playerStat.findUnique).mockResolvedValueOnce(mockPlayer1)
+    vi.mocked(prisma.playerStat.update).mockResolvedValueOnce(patchedPlayer)
+    const res = await request(app)
+      .patch('/api/players/1')
+      .set('Authorization', 'Bearer valid-token')
+      .send({ team: 'NRG' })
+    expect(res.status).toBe(200)
+    expect(res.body.player_id).toBe(1)
+  })
+
+  /**
+   * Test    : PATCH /api/players/:id — patch avec tous les champs optionnels
+   * Objectif: Vérifier les branches truthy de tous les champs optionnels du PATCH joueur
+   * Retourne: HTTP 200
+   */
+  it('retourne 200 avec tous les champs optionnels fournis', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.playerStat.findUnique).mockResolvedValueOnce(mockPlayer1)
+    vi.mocked(prisma.playerStat.update).mockResolvedValueOnce(mockPlayer1)
+    const res = await request(app)
+      .patch('/api/players/1')
+      .set('Authorization', 'Bearer valid-token')
+      .send({
+        player: 'TenZ',
+        player_name: 'Tyson Ngo',
+        team: 'SEN',
+        agents: 'Jett,Reyna',
+        agents_count: 2,
+        rounds: 300,
+        rating: 1.25,
+        acs: 280.5,
+        kd_ratio: 1.4,
+        kast: '75%',
+        adr: 165.2,
+        kpr: 0.85,
+        apr: 0.3,
+        fkpr: 0.15,
+        fdpr: 0.1,
+        hs_percent: '30%',
+        cl_percent: '20%',
+        clutches: '5/10',
+        k_max: 30,
+        kills: 255,
+        deaths: 182,
+        assists: 90,
+        first_kills: 45,
+        first_deaths: 30,
+      })
+    expect(res.status).toBe(200)
+    expect(res.body.player_id).toBe(1)
+  })
+})
+
+// ─── DELETE /api/players/:id ──────────────────────────────────────────────────
+
+describe('DELETE /api/players/:id', () => {
+  beforeEach(() => {
+    vi.clearAllMocks()
+  })
+
+  /**
+   * Test    : DELETE /api/players/:id — identifiant non numérique
+   * Objectif: Vérifier que la validation de l'id retourne 400 si la valeur n'est pas un entier
+   * Retourne: HTTP 400
+   */
+  it("retourne 400 si l'id n'est pas un entier", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    const res = await request(app)
+      .delete('/api/players/abc')
+      .set('Authorization', 'Bearer valid-token')
+    expect(res.status).toBe(400)
+  })
+
+  /**
+   * Test    : DELETE /api/players/:id — joueur introuvable
+   * Objectif: Vérifier qu'un identifiant inconnu déclenche une erreur 404
+   * Retourne: HTTP 404
+   */
+  it("retourne 404 si le joueur n'existe pas", async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.playerStat.findUnique).mockResolvedValueOnce(null)
+    const res = await request(app)
+      .delete('/api/players/9999')
+      .set('Authorization', 'Bearer valid-token')
+    expect(res.status).toBe(404)
+  })
+
+  /**
+   * Test    : DELETE /api/players/:id — suppression réussie
+   * Objectif: Vérifier que le joueur est supprimé et que la réponse confirme la suppression
+   * Retourne: HTTP 200 — { message: 'Joueur 1 supprimé avec succès' }
+   */
+  it('retourne 200 avec le message de confirmation de suppression', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce(mockUser)
+    vi.mocked(prisma.playerStat.findUnique).mockResolvedValueOnce(mockPlayer1)
+    vi.mocked(prisma.playerStat.delete).mockResolvedValueOnce(mockPlayer1)
+    const res = await request(app)
+      .delete('/api/players/1')
+      .set('Authorization', 'Bearer valid-token')
+    expect(res.status).toBe(200)
+    expect(res.body.message).toContain('TenZ')
   })
 })
