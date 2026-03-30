@@ -7,9 +7,13 @@ WORKDIR /app
 COPY package*.json ./
 RUN npm install
 
+# Copie du reste des fichiers
 COPY . .
 
-# Compilation TypeScript et génération client Prisma
+# Génération du client Prisma
+RUN npx prisma generate
+
+# Compilation TypeScript
 RUN npm run build
 
 # Runtime

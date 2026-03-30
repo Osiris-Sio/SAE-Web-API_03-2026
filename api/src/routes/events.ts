@@ -27,7 +27,7 @@ router.get('/', async (_req: Request, res: Response, next: NextFunction) => {
  */
 router.get('/:id', async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const id = parseInt(req.params.id, 10)
+    const id = parseInt(req.params.id as string, 10)
     if (isNaN(id)) {
       throw new AppError(400, "L'identifiant de l'événement doit être un entier valide")
     }
@@ -83,7 +83,7 @@ router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunc
  */
 router.put('/:id', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const id = parseInt(req.params.id, 10)
+    const id = parseInt(req.params.id as string, 10)
     if (isNaN(id)) {
       throw new AppError(400, "L'identifiant de l'événement doit être un entier valide")
     }
@@ -121,7 +121,7 @@ router.put('/:id', requireAuth, async (req: Request, res: Response, next: NextFu
  */
 router.patch('/:id', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const id = parseInt(req.params.id, 10)
+    const id = parseInt(req.params.id as string, 10)
     if (isNaN(id)) {
       throw new AppError(400, "L'identifiant de l'événement doit être un entier valide")
     }
@@ -152,7 +152,7 @@ router.patch('/:id', requireAuth, async (req: Request, res: Response, next: Next
  */
 router.delete('/:id', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const id = parseInt(req.params.id, 10)
+    const id = parseInt(req.params.id as string, 10)
     if (isNaN(id)) {
       throw new AppError(400, "L'identifiant de l'événement doit être un entier valide")
     }
