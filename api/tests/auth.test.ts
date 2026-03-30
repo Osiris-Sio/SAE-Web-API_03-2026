@@ -12,6 +12,7 @@ vi.mock('../src/client.js', () => ({
       findUnique: vi.fn(),
       findFirst: vi.fn(),
       create: vi.fn(),
+      update: vi.fn(),
     },
   },
 }))
@@ -193,5 +194,43 @@ describe('POST /api/auth/login', () => {
     expect(res.body.username).toBe('alice')
     expect(res.body.email).toBe('alice@example.com')
     expect(res.body.is_admin).toBe(false)
+  })
+
+  /**
+   * Test    : POST /api/auth/login — connexion réussie quand user.token est null
+   * Objectif: Vérifier que la route génère un nouveau token UUID et appelle prisma.user.update
+   *           quand le champ token de l'utilisateur est null en base
+   * Retourne: HTTP 200 — objet avec un token généré (string)
+   */
+  it('génère et sauvegarde un nouveau token si user.token est null', async () => {
+    vi.mocked(prisma.user.findUnique).mockResolvedValueOnce({
+      user_id: 1,
+      username: 'alice',
+      email: 'alice@example.com',
+      password_hash: hash('secret'),
+      token: null,
+      is_admin: false,
+      created_at: new Date(),
+    })
+    vi.mocked(prisma.user.update).mockResolvedValueOnce({
+      user_id: 1,
+      username: 'alice',
+      email: 'alice@example.com',
+      password_hash: hash('secret'),
+      token: 'generated-uuid',
+      is_admin: false,
+      created_at: new Date(),
+    })
+    const res = await request(app)
+      .post('/api/auth/login')
+      .send({ email: 'alice@example.com', password: 'secret' })
+    expect(res.status).toBe(200)
+    expect(typeof res.body.token).toBe('string')
+    expect(prisma.user.update).toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: { user_id: 1 },
+        data: expect.objectContaining({ token: expect.any(String) }),
+      }),
+    )
   })
 })

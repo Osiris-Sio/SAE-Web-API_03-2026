@@ -34,7 +34,7 @@ router.get('/', async (req: Request, res: Response, next: NextFunction) => {
 router.get('/:name', async (req: Request, res: Response, next: NextFunction) => {
   try {
     const map = await prisma.mapStat.findFirst({
-      where: { map_name: { equals: req.params.name, mode: 'insensitive' } },
+      where: { map_name: { equals: req.params.name as string, mode: 'insensitive' } },
     })
     if (!map) {
       throw new AppError(404, `Aucune map nommée "${req.params.name}" n'a été trouvée`)
@@ -91,7 +91,7 @@ router.post('/', requireAuth, async (req: Request, res: Response, next: NextFunc
 router.put('/:name', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const map = await prisma.mapStat.findFirst({
-      where: { map_name: { equals: req.params.name, mode: 'insensitive' } },
+      where: { map_name: { equals: req.params.name as string, mode: 'insensitive' } },
     })
     if (!map) {
       throw new AppError(404, `Aucune map nommée "${req.params.name}" n'a été trouvée`)
@@ -121,7 +121,7 @@ router.put('/:name', requireAuth, async (req: Request, res: Response, next: Next
 router.patch('/:name', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const map = await prisma.mapStat.findFirst({
-      where: { map_name: { equals: req.params.name, mode: 'insensitive' } },
+      where: { map_name: { equals: req.params.name as string, mode: 'insensitive' } },
     })
     if (!map) {
       throw new AppError(404, `Aucune map nommée "${req.params.name}" n'a été trouvée`)
@@ -150,7 +150,7 @@ router.patch('/:name', requireAuth, async (req: Request, res: Response, next: Ne
 router.delete('/:name', requireAuth, async (req: Request, res: Response, next: NextFunction) => {
   try {
     const map = await prisma.mapStat.findFirst({
-      where: { map_name: { equals: req.params.name, mode: 'insensitive' } },
+      where: { map_name: { equals: req.params.name as string, mode: 'insensitive' } },
     })
     if (!map) {
       throw new AppError(404, `Aucune map nommée "${req.params.name}" n'a été trouvée`)

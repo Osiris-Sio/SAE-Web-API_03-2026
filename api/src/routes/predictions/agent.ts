@@ -56,16 +56,16 @@ router.get('/', requireAuth, async (req: Request, res: Response, next: NextFunct
     })
 
     // ── 3. Moyenne des joueurs spécialisés ────────────────────────────────
-    const ratings = joueurs.map((j) => Number(j.rating ?? 0)).filter((v) => v > 0)
+    const ratings = joueurs.map((j: { rating: any }) => Number(j.rating ?? 0)).filter((v: number) => v > 0)
     const avgRatingAgent =
       ratings.length > 0
-        ? Math.round((ratings.reduce((a, b) => a + b, 0) / ratings.length) * 100) / 100
+        ? Math.round((ratings.reduce((a: number, b: number) => a + b, 0) / ratings.length) * 100) / 100
         : null
 
-    const acsList = joueurs.map((j) => Number(j.acs ?? 0)).filter((v) => v > 0)
+    const acsList = joueurs.map((j: { acs: any }) => Number(j.acs ?? 0)).filter((v: number) => v > 0)
     const avgAcsAgent =
       acsList.length > 0
-        ? Math.round((acsList.reduce((a, b) => a + b, 0) / acsList.length) * 10) / 10
+        ? Math.round((acsList.reduce((a: number, b: number) => a + b, 0) / acsList.length) * 10) / 10
         : null
 
     // ── 4. Recommandation ────────────────────────────────────────────────
@@ -79,7 +79,7 @@ router.get('/', requireAuth, async (req: Request, res: Response, next: NextFunct
     res.json({
       agent: agentStat.agent_name,
       pick_rate_global: `${agentStat.total_utilization}%`,
-      top_joueurs: joueurs.map((j) => ({
+      top_joueurs: joueurs.map((j: any) => ({
         player_id: j.player_id,
         pseudo: j.player,
         equipe: j.team,

@@ -28,7 +28,7 @@ services:
     restart: unless-stopped
     env_file:
       - .env
-    command: sh -c "npx prisma generate && npx prisma db push --accept-data-loss && npm run build && node dist/index.js"
+    command: sh -c "npx prisma db push --accept-data-loss && node dist/index.js"
     depends_on:
       db:
         condition: service_healthy

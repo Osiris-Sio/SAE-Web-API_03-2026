@@ -7,6 +7,8 @@ const playerContent = {
   'application/json': { schema: { $ref: '#/components/schemas/PlayerStat' } },
 }
 
+const bearer = [{ BearerAuth: [] }]
+
 // Définition des chemins pour les joueurs
 export const playersPaths = {
   '/players': {
@@ -46,6 +48,36 @@ export const playersPaths = {
         },
       },
     },
+    post: {
+      tags: ['Joueurs'],
+      summary: 'Ajouter un nouveau joueur',
+      security: bearer,
+      requestBody: {
+        required: true,
+        content: {
+          'application/json': {
+            schema: {
+              type: 'object',
+              required: ['player'],
+              properties: {
+                player: { type: 'string', example: 'Aspas' },
+                player_name: { type: 'string' },
+                team: { type: 'string' },
+                agents: { type: 'string' },
+                rounds: { type: 'integer' },
+                rating: { type: 'number' },
+                acs: { type: 'number' },
+              },
+            },
+          },
+        },
+      },
+      responses: {
+        201: { description: 'Joueur ajouté', content: playerContent },
+        400: { description: 'Champs obligatoires manquants', content: errorContent },
+        401: { description: 'Non authentifié', content: errorContent },
+      },
+    },
   },
   '/players/{id}': {
     get: {
@@ -57,6 +89,82 @@ export const playersPaths = {
       responses: {
         200: { description: 'Stats du joueur', content: playerContent },
         400: { description: 'ID invalide', content: errorContent },
+        404: { description: 'Joueur non trouvé', content: errorContent },
+      },
+    },
+    put: {
+      tags: ['Joueurs'],
+      summary: 'Remplacer les données d’un joueur',
+      security: bearer,
+      parameters: [
+        { name: 'id', in: 'path', required: true, schema: { type: 'integer' }, example: 1 },
+      ],
+      requestBody: {
+        required: true,
+        content: {
+          'application/json': {
+            schema: {
+              type: 'object',
+              required: ['player'],
+              properties: {
+                player: { type: 'string' },
+                team: { type: 'string' },
+                rating: { type: 'number' },
+              },
+            },
+          },
+        },
+      },
+      responses: {
+        200: { description: 'Joueur mis à jour', content: playerContent },
+        400: { description: 'ID invalide ou champs manquants', content: errorContent },
+        401: { description: 'Non authentifié', content: errorContent },
+        404: { description: 'Joueur non trouvé', content: errorContent },
+      },
+    },
+    patch: {
+      tags: ['Joueurs'],
+      summary: 'Mettre à jour partiellement un joueur',
+      security: bearer,
+      parameters: [
+        { name: 'id', in: 'path', required: true, schema: { type: 'integer' }, example: 1 },
+      ],
+      requestBody: {
+        content: {
+          'application/json': {
+            schema: {
+              type: 'object',
+              properties: {
+                team: { type: 'string' },
+                rating: { type: 'number' },
+              },
+            },
+          },
+        },
+      },
+      responses: {
+        200: { description: 'Joueur mis à jour partiellement', content: playerContent },
+        401: { description: 'Non authentifié', content: errorContent },
+        404: { description: 'Joueur non trouvé', content: errorContent },
+      },
+    },
+    delete: {
+      tags: ['Joueurs'],
+      summary: 'Supprimer un joueur',
+      security: bearer,
+      parameters: [
+        { name: 'id', in: 'path', required: true, schema: { type: 'integer' }, example: 1 },
+      ],
+      responses: {
+        200: {
+          description: 'Joueur supprimé',
+          content: {
+            'application/json': {
+              schema: { type: 'object', properties: { message: { type: 'string' } } },
+            },
+          },
+        },
+        401: { description: 'Non authentifié', content: errorContent },
         404: { description: 'Joueur non trouvé', content: errorContent },
       },
     },
