@@ -41,6 +41,8 @@ services:
       - "traefik.http.routers.${NAME}_api.tls=true"
       - "traefik.http.routers.${NAME}_api.tls.certresolver=myresolver"
       - "traefik.http.services.${NAME}_api.loadbalancer.server.port=3070"
+    environment:
+      - WATCHPACK_POLLING=true
 
   web:
     container_name: ${NAME}_web
