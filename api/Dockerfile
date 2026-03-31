@@ -2,16 +2,16 @@ FROM node:20-alpine
 
 WORKDIR /app
 
-# On installe les dépendances au build de l'image
 COPY package*.json ./
 RUN npm install
 
-# Copie de tout le projet
 COPY . .
 
-# La génération Prisma et le démarrage sont gérés par le docker-compose
-# pour permettre la synchronisation dynamique avec les volumes.
+# Ajout d'une DATABASE_URL factice pour le build
+ENV DATABASE_URL="postgresql://user:pass@localhost:5432/db"
+RUN npx prisma generate
+RUN npm run build
 
 EXPOSE 3070
 
-CMD ["npm", "run", "dev"]
+CMD ["node", "dist/index.js"]
