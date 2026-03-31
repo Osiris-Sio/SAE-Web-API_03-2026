@@ -1,33 +1,17 @@
-# Build
-FROM node:20-alpine AS builder
+FROM node:20-alpine
 
 WORKDIR /app
 
-# Installation des dépendances
+# On installe les dépendances au build de l'image
 COPY package*.json ./
 RUN npm install
 
-# Copie du reste des fichiers
+# Copie de tout le projet
 COPY . .
 
-# Génération du client Prisma
-RUN npx prisma generate
-
-# Compilation TypeScript
-RUN npm run build
-
-# Runtime
-FROM node:20-alpine AS runtime
-
-WORKDIR /app
-
-# Copie uniquement du nécessaire depuis le builder
-COPY --from=builder /app/package*.json ./
-COPY --from=builder /app/node_modules ./node_modules
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/prisma ./prisma
+# La génération Prisma et le démarrage sont gérés par le docker-compose
+# pour permettre la synchronisation dynamique avec les volumes.
 
 EXPOSE 3070
 
-# La synchronisation finale (migrate/push) est assurée par le docker-compose
-CMD ["node", "dist/index.js"]
+CMD ["npm", "run", "dev"]
