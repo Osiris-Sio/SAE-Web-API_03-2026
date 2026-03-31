@@ -27,7 +27,7 @@ services:
     volumes:
       - ./api:/app
       - /app/node_modules
-    command: sh -c "npx prisma generate && npx prisma db push --accept-data-loss && npx prisma db seed && npm run dev"
+    command: sh -c "npx prisma generate && npx prisma db push --accept-data-loss && npx prisma db seed && npm run start"
     depends_on:
       db:
         condition: service_healthy

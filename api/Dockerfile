@@ -9,9 +9,10 @@ RUN npm install
 # Copie de tout le projet
 COPY . .
 
-# La génération Prisma et le démarrage sont gérés par le docker-compose
-# pour permettre la synchronisation dynamique avec les volumes.
+# Build TypeScript (et Prisma client)
+RUN npm run build
 
 EXPOSE 3070
 
-CMD ["npm", "run", "dev"]
+# Lancement en mode production (Node.js pur)
+CMD ["npm", "run", "start"]
